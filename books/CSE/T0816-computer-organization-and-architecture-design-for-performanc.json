@@ -1,0 +1,118 @@
+{
+  "title_id": "T0816",
+  "title": "Computer Organization and Architecture: Design for Performance",
+  "authors": "William Stallings",
+  "verification": "partial",
+  "edition_note": "The library copy is a Pearson Education India printing (2014, ISBN 9788131732458), probably an Indian reprint of the 8th or 9th edition. The chapters below are from the 11th edition. Older editions cover the same material in fewer chapters (for example, cache and memory hierarchy combined, and no separate 'Performance Concepts' chapter).",
+  "sources": [
+    "https://thuvienso.hoasen.edu.vn/bitstream/handle/123456789/11972/Contents.pdf?sequence=5",
+    "https://www.flipkart.com/computer-organization-architecture-designing-performance/p/itme8mw7nf287jdf"
+  ],
+  "summary": "William Stallings' textbook is one of the two standard Computer Organization and Architecture texts, alongside Hamacher. It explains a computer from the system level down: how CPU, memory and I/O connect, the memory hierarchy and caches, internal and external memory (DRAM, disks, SSDs, RAID), I/O and OS support, computer arithmetic, instruction sets and addressing modes, processor structure and pipelining, RISC, superscalar processors, the control unit, and parallel and multicore systems. Stallings uses real processors (Intel x86 and ARM) as running examples, so the concepts connect to actual chips.",
+  "chapters": [
+    "1. Basic Concepts and Computer Evolution",
+    "2. Performance Concepts",
+    "3. A Top-Level View of Computer Function and Interconnection",
+    "4. The Memory Hierarchy: Locality and Performance",
+    "5. Cache Memory",
+    "6. Internal Memory",
+    "7. External Memory",
+    "8. Input/Output",
+    "9. Operating System Support",
+    "10. Number Systems",
+    "11. Computer Arithmetic",
+    "12. Digital Logic",
+    "13. Instruction Sets: Characteristics and Functions",
+    "14. Instruction Sets: Addressing Modes and Formats",
+    "15. Assembly Language and Related Topics",
+    "16. Processor Structure and Function",
+    "17. Reduced Instruction Set Computers",
+    "18. Instruction-Level Parallelism and Superscalar Processors",
+    "19. Control Unit Operation and Microprogrammed Control",
+    "20. Parallel Processing",
+    "21. Multicore Computers"
+  ],
+  "key_topics": [
+    "Von Neumann architecture and bus interconnection",
+    "Performance metrics (MIPS, Amdahl's law)",
+    "Cache mapping and replacement policies",
+    "DRAM, SRAM, disks, SSD and RAID",
+    "Interrupts, DMA and I/O modules",
+    "Integer and floating-point (IEEE 754) arithmetic",
+    "Instruction formats and addressing modes",
+    "Instruction pipelining and hazards",
+    "RISC vs CISC, superscalar execution",
+    "Hardwired vs microprogrammed control, multicore"
+  ],
+  "prerequisites": [
+    "Digital Logic / Digital Principles",
+    "Basic programming"
+  ],
+  "difficulty": "Intermediate",
+  "subjects_served": [
+    "Computer Organization and Architecture",
+    "Computer Architecture",
+    "Microprocessors (background)"
+  ],
+  "best_for": "CSE/IT/ECE students taking COA who want a clear, systems-level explanation with real Intel and ARM examples. It is also a strong GATE reference.",
+  "hook": "Your CPU guesses the future billions of times a second, and it is usually right.",
+  "mood_tags": [
+    "classic",
+    "conceptual",
+    "GATE-prep"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Locality makes caches work",
+      "reel_angle": "Loop through a 2D array row-wise and then column-wise in C and time both. Same work, very different speed, because one pattern follows the cache."
+    },
+    {
+      "concept": "Pipelining is a laundry line",
+      "reel_angle": "Wash, dry, fold: overlapping loads of laundry finish much faster in total. Then show how a dependent instruction stalls the line."
+    },
+    {
+      "concept": "Amdahl's law",
+      "reel_angle": "Make 90% of a program infinitely fast and the total speed-up is still capped at 10x. It explains why adding cores has limits."
+    },
+    {
+      "concept": "IEEE 754 floating point",
+      "reel_angle": "Split a float into sign, exponent and mantissa bits live. It explains why 0.1 cannot be stored exactly."
+    },
+    {
+      "concept": "RAID levels",
+      "reel_angle": "Pull one disk out of a RAID 5 array and show the data rebuilt from parity using XOR."
+    }
+  ],
+  "interesting_facts": [
+    "The book has gone through 11 editions, and William Stallings has won the Text and Academic Authors Association award for best computer science textbook several times."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T0813",
+      "title": "Computer Organization"
+    },
+    {
+      "title_id": "T1642",
+      "title": "Computer Organization and Design"
+    },
+    {
+      "title_id": "T0778",
+      "title": "Computer Architecture: A Quantitative Approach"
+    },
+    {
+      "title_id": "T0833",
+      "title": "Computer System Architecture"
+    }
+  ],
+  "notes": "The edition of the library copy is not confirmed. The awards fact comes from general knowledge.",
+  "catalog": {
+    "title": "Computer Organization and Architecture: Design for Performance",
+    "authors": "William Stallings",
+    "publisher": "Pearson Education",
+    "year": "2014",
+    "edition": "Indian",
+    "department": "CSE",
+    "isbn13": "9788131732458",
+    "total_copies": "23"
+  }
+}

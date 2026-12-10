@@ -1,0 +1,127 @@
+{
+  "title_id": "T2640",
+  "title": "Modern Power System Analysis",
+  "authors": "Kothari D P; Nagrath J; Saket R K",
+  "verification": "verified",
+  "edition_note": "McGraw Hill Education (India), 5th edition, 2022, ISBN 9789354600968 — first edition with R. K. Saket as co-author. Library record says 2012, but the ISBN is the 2022 5th edition; chapters below are for that edition.",
+  "sources": [
+    "https://www.mheducation.co.in/modern-power-system-analysis-9789354600968-india"
+  ],
+  "summary": "Kothari and Nagrath's Modern Power System Analysis is the core Indian textbook for the power system analysis course in EEE. It starts by modelling transmission lines (inductance, capacitance, performance) and power system components, then covers the big analysis studies engineers run on a grid: load flow, economic dispatch, automatic generation and voltage control, symmetrical and unsymmetrical faults, and stability. Later chapters go into transients, HVDC, security, voltage stability, state estimation, compensation and load forecasting, and the 5th edition adds chapters on reliability and the future grid plus MATLAB/SIMULINK programs. Lots of solved examples, unsolved problems and MCQs make it useful for both semester exams and GATE/ESE preparation.",
+  "chapters": [
+    "1. Introduction",
+    "2. Inductance and Resistance of Transmission Lines",
+    "3. Capacitance of Transmission Lines",
+    "4. Representation of Power System Components",
+    "5. Characteristics and Performance of Power Transmission Lines",
+    "6. Load Flow Studies",
+    "7. Optimal System Operation",
+    "8. Automatic Generation and Voltage Control",
+    "9. Symmetrical Fault Analysis",
+    "10. Symmetrical Components",
+    "11. Unsymmetrical Fault Analysis",
+    "12. Power System Stability",
+    "13. Power System Transients",
+    "14. High Voltage DC (HVDC) Transmission",
+    "15. Power System Security",
+    "16. Voltage Stability",
+    "17. State Estimation of Power Systems",
+    "18. Compensation in Power Systems",
+    "19. Load Forecasting Technique",
+    "20. Modern Aspects of Future Grid",
+    "21. Power System Reliability"
+  ],
+  "key_topics": [
+    "Per-unit system and single-line diagrams",
+    "Transmission line parameters and ABCD constants",
+    "Bus admittance matrix and load flow (Gauss-Seidel, Newton-Raphson)",
+    "Economic load dispatch",
+    "Load frequency control",
+    "Symmetrical components and fault analysis",
+    "Swing equation and equal-area criterion",
+    "HVDC transmission",
+    "State estimation and security analysis",
+    "Smart/future grid and reliability"
+  ],
+  "prerequisites": [
+    "Electric circuit analysis",
+    "Electrical machines",
+    "Matrices and numerical methods",
+    "Basic power systems (generation, transmission)"
+  ],
+  "difficulty": "Advanced",
+  "subjects_served": [
+    "Power System Analysis",
+    "Power System Operation and Control",
+    "Power System Stability",
+    "Transmission and Distribution",
+    "HVDC Transmission"
+  ],
+  "best_for": "EEE students in the power system analysis and operation semesters, and GATE/ESE aspirants needing solved problems.",
+  "hook": "Keeping a country's lights on is a giant real-time maths problem — this book teaches you to solve it.",
+  "mood_tags": [
+    "classic",
+    "deep-dive",
+    "GATE-prep",
+    "problem-practice"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Load flow: solving a whole grid's voltages at once",
+      "reel_angle": "Show a 5-bus grid map, then animate Newton-Raphson iterations converging on each bus voltage in just a few steps."
+    },
+    {
+      "concept": "Equal-area criterion for stability",
+      "reel_angle": "Plot the power-angle curve, shade the accelerating and decelerating areas after a fault, and show the generator staying in step only if the second area is big enough."
+    },
+    {
+      "concept": "Why grid frequency is a live health check",
+      "reel_angle": "Show India's grid frequency hovering near 50 Hz, then a big plant tripping and frequency dipping until governors and AGC pull it back."
+    },
+    {
+      "concept": "Symmetrical components untangle faults",
+      "reel_angle": "Take three unbalanced phasors from a line-to-ground fault and split them into positive, negative and zero sequence sets that are easy to analyse."
+    },
+    {
+      "concept": "HVDC for long distances",
+      "reel_angle": "Compare losses and tower sizes for AC vs DC over 1000+ km, and mention India's long HVDC links carrying power across regions."
+    }
+  ],
+  "interesting_facts": [
+    "D. P. Kothari is a former director of IIT Delhi and has co-authored many power and electrical engineering textbooks with I. J. Nagrath.",
+    "The 5th edition (2022) added R. K. Saket as a co-author and introduced new chapters on power system reliability and the future grid."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T2685",
+      "title": "Power System Analysis"
+    },
+    {
+      "title_id": "T2554",
+      "title": "Electrical Power Systems"
+    },
+    {
+      "title_id": "T2691",
+      "title": "Power System Analysis"
+    },
+    {
+      "title_id": "T2711",
+      "title": "Power System Stability and Control"
+    },
+    {
+      "title_id": "T2697",
+      "title": "Power System Engineering"
+    }
+  ],
+  "notes": "Catalog year (2012) and ISBN (2022 5th edition) disagree; ISBN followed.",
+  "catalog": {
+    "title": "Modern Power System Analysis",
+    "authors": "Kothari D P; Nagrath J; Saket R K",
+    "publisher": "Tata McGraw Hill Publications",
+    "year": "2012",
+    "edition": "Indian",
+    "department": "EEE",
+    "isbn13": "9789354600968",
+    "total_copies": "30"
+  }
+}

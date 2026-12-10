@@ -1,0 +1,76 @@
+{
+  "title_id": "T0067",
+  "title": "Engineering Chemistry I",
+  "authors": "Rangarajan K",
+  "verification": "unverified",
+  "edition_note": "Library record: Dhanpat Rai Publications, 2009, no ISBN. No publisher page, listing or table of contents for this title could be found online.",
+  "sources": [],
+  "summary": "A first-year engineering chemistry textbook by K. Rangarajan, published by Dhanpat Rai, the publisher behind several standard Indian chemistry texts. The 'I' in the title and the 2009 date suggest it was written for the first-semester Engineering Chemistry I paper of the Anna University syllabus of that time, but its exact contents could not be confirmed. Books of this kind usually give short theory sections, worked examples and university-style questions on topics such as water treatment, polymers, surface chemistry, energy sources and engineering materials. Treat it as a compact exam-oriented companion to a fuller textbook.",
+  "chapters": [],
+  "key_topics": [
+    "Water technology and hardness",
+    "Polymers and plastics",
+    "Surface chemistry and adsorption",
+    "Energy sources and storage devices",
+    "Engineering materials such as refractories and lubricants"
+  ],
+  "prerequisites": [
+    "Higher-secondary (Class 12) chemistry"
+  ],
+  "difficulty": "Beginner",
+  "subjects_served": [
+    "Engineering Chemistry I",
+    "Engineering Chemistry"
+  ],
+  "best_for": "First-year students who want an exam-oriented chemistry book aimed at the older Anna University first-semester paper; check the contents against your current syllabus before relying on it.",
+  "hook": "The chemistry that keeps a boiler from scaling and a battery from dying is the chemistry you meet in first year.",
+  "mood_tags": [
+    "exam-saver",
+    "first-year",
+    "quick-revision"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Hard water and why boilers hate it",
+      "reel_angle": "Show a kettle full of white scale, then explain in 30 seconds how calcium and magnesium salts deposit and why power plants soften their water first."
+    },
+    {
+      "concept": "Langmuir adsorption: a surface can only hold one layer",
+      "reel_angle": "Use a parking lot analogy: molecules park on surface sites until every spot is full, then the graph flattens out."
+    },
+    {
+      "concept": "Vulcanisation turns sticky rubber into tyres",
+      "reel_angle": "Compare a soft raw rubber band with a tyre and show how sulfur cross-links act like rungs on a ladder."
+    }
+  ],
+  "interesting_facts": [],
+  "similar_in_library": [
+    {
+      "title_id": "T0057",
+      "title": "Engineering Chemistry"
+    },
+    {
+      "title_id": "T0040",
+      "title": "A Textbook of Engineering Chemistry"
+    },
+    {
+      "title_id": "T0061",
+      "title": "Engineering Chemistry"
+    },
+    {
+      "title_id": "T0069",
+      "title": "Engineering Chemistry II"
+    }
+  ],
+  "notes": "Could not find any online record of this book (no ISBN). Key topics are those typical of an Anna University Engineering Chemistry I paper; syllabus versions differ, and one online copy of the 2008 syllabus lists water technology, polymers, surface chemistry, energy sources and engineering materials, but this could not be cross-checked against the book itself.",
+  "catalog": {
+    "title": "Engineering Chemistry I",
+    "authors": "Rangarajan K",
+    "publisher": "Dhanpat Rai Publications",
+    "year": "2009",
+    "edition": "Indian",
+    "department": "Chemistry",
+    "isbn13": "",
+    "total_copies": "20"
+  }
+}

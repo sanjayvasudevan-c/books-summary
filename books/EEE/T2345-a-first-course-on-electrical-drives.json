@@ -1,0 +1,96 @@
+{
+  "title_id": "T2345",
+  "title": "A First Course on Electrical Drives",
+  "authors": "Pillai S K",
+  "verification": "partial",
+  "edition_note": "New Age International (formerly Wiley Eastern) Indian edition, ISBN 9788122401660 (81-224-0166-X). Only some chapter titles were confirmed, from the FOSSEE (IIT Bombay) textbook-companion page for this ISBN, which lists just the chapters that have worked examples.",
+  "sources": [
+    "https://tbc-python.fossee.in/book-details/645"
+  ],
+  "summary": "A compact, classic Indian introduction to electric drives: how to choose and control an electric motor for a mechanical load. It covers the dynamics of a motor-load system (torque balance, load torque types, stable operating points), speed-torque characteristics of DC and AC motors, starting methods, electric braking (plugging, dynamic and regenerative), and how to rate a motor from heating, cooling and duty cycle. Its focus is on conventional drive principles rather than heavy power electronics, which makes it a gentle first book before Dubey or Krishnan. Many solved numericals follow Indian university exam patterns.",
+  "chapters": [
+    "2. Dynamics of Electrical Drives",
+    "4. Characteristics of AC Motors",
+    "5. Starting",
+    "6. Electric Braking",
+    "7. Rating and Heating of Motors"
+  ],
+  "key_topics": [
+    "Components and advantages of electric drives",
+    "Motor-load dynamics and the fundamental torque equation",
+    "Types of load torque and steady-state stability",
+    "Speed-torque characteristics of DC and AC motors",
+    "Starting methods and starters",
+    "Electric braking: plugging, dynamic and regenerative",
+    "Motor heating, cooling curves and time constants",
+    "Duty cycles and choosing motor rating"
+  ],
+  "prerequisites": [
+    "Electrical machines (DC, induction, synchronous)",
+    "Basic mechanics: torque, inertia, power"
+  ],
+  "difficulty": "Intermediate",
+  "subjects_served": [
+    "Electrical Drives and Control",
+    "Electric Drives",
+    "Utilization of Electrical Energy",
+    "Solid State Drives (foundations)"
+  ],
+  "best_for": "EEE third-years starting Electrical Drives who want the basics of motor selection, starting and braking before power-electronic control.",
+  "hook": "Choosing the right motor isn't about power alone - it's about how the load fights back.",
+  "mood_tags": [
+    "classic",
+    "compact",
+    "exam-saver"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Regenerative braking",
+      "reel_angle": "Show a metro train slowing down while its motors act as generators and push energy back into the overhead line, with an energy meter counting up."
+    },
+    {
+      "concept": "Plugging: braking by reversing the motor",
+      "reel_angle": "Swap two supply phases of a running induction motor and it brakes violently. Explain why it has to be disconnected at zero speed or it will reverse."
+    },
+    {
+      "concept": "Stable vs unstable operating points",
+      "reel_angle": "Plot motor torque and load torque curves, nudge the speed slightly, and show whether it returns (stable) or runs away (unstable)."
+    },
+    {
+      "concept": "Motor heating time constant",
+      "reel_angle": "Thermal camera on a motor running a duty cycle: temperature climbs on an exponential curve. That's why a small motor can handle short heavy loads."
+    }
+  ],
+  "interesting_facts": [
+    "The book was first published by Wiley Eastern and later continued under New Age International, and has been a standard drives text in Indian EEE syllabi for decades."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T2596",
+      "title": "Fundamentals of Electrical Drives"
+    },
+    {
+      "title_id": "T2489",
+      "title": "Electric Drives: Concepts and Applications"
+    },
+    {
+      "title_id": "T2497",
+      "title": "Electric Motor Drives: Modeling Analysis and Control"
+    },
+    {
+      "title_id": "T2487",
+      "title": "Electric Drives"
+    }
+  ],
+  "notes": "Chapter list is incomplete: only chapters confirmed by the FOSSEE companion page are listed (chapters 1 and 3, likely introduction and DC motor characteristics, were not confirmed). The edition number of the library copy wasn't confirmed.",
+  "catalog": {
+    "title": "A First Course on Electrical Drives",
+    "authors": "Pillai S K",
+    "publisher": "New Age International Publishers",
+    "year": "2012",
+    "edition": "Indian",
+    "department": "EEE",
+    "isbn13": "9788122401660",
+    "total_copies": "25"
+  }
+}

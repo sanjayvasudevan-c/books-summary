@@ -1,0 +1,91 @@
+{
+  "title_id": "T0141",
+  "title": "A Textbook of Railway Engineering",
+  "authors": "Saxena S C; Arora S P",
+  "verification": "partial",
+  "edition_note": "Dhanpat Rai Publishing Co. paperback (ISBN 9788189928834). Book identified via the retailer listing; no table of contents was available online, so chapters are not listed.",
+  "sources": [
+    "https://www.flipkart.com/textbook-railway-engineering/p/itmdyv65g2vxbhaz"
+  ],
+  "summary": "A long-running Indian textbook on railway engineering by S. C. Saxena and S. P. Arora, written around Indian Railways practice. It covers how a railway track is built and maintained — gauges, rails, sleepers, ballast and formation — and goes on to geometric design, points and crossings, stations and yards, signalling and interlocking, and track maintenance. Because it uses Indian standards and terminology, it fits the railway portion of B.E. Civil transportation courses well. It is commonly used alongside highway and airport texts in the 'Railways, Airports, Docks and Harbour Engineering' paper.",
+  "chapters": [],
+  "key_topics": [
+    "Railway gauges and their history in India",
+    "Rails, rail joints and creep",
+    "Sleepers and sleeper density",
+    "Ballast and formation",
+    "Geometric design: curves, superelevation and cant deficiency",
+    "Points and crossings (turnouts)",
+    "Stations and yards",
+    "Signalling and interlocking",
+    "Track maintenance"
+  ],
+  "prerequisites": [
+    "Basic surveying (curves and levelling)",
+    "Engineering mechanics"
+  ],
+  "difficulty": "Intermediate",
+  "subjects_served": [
+    "Railways, Airports, Docks and Harbour Engineering",
+    "Transportation Engineering II",
+    "Railway Engineering"
+  ],
+  "best_for": "Civil students in the transportation-engineering semester who want an India-focused railway text with Indian Railways standards.",
+  "hook": "A train turning a corner at speed is a quiet argument between gravity, friction and a few millimetres of rail tilt.",
+  "mood_tags": [
+    "exam-saver",
+    "india-focused",
+    "practical",
+    "reference"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Superelevation (cant): why the outer rail sits higher on curves",
+      "reel_angle": "Show a train video on a curve, then the simple formula that links speed, radius and how much the outer rail must be raised."
+    },
+    {
+      "concept": "Coned wheels let trains steer themselves",
+      "reel_angle": "Roll two paper cups taped mouth-to-mouth on two rulers — they self-centre and turn, just like a wheelset on a curve."
+    },
+    {
+      "concept": "Points and crossings: how a train changes tracks",
+      "reel_angle": "Animate the tongue rails sliding across, label the switch, crossing and check rails in 30 seconds."
+    },
+    {
+      "concept": "Creep of rails",
+      "reel_angle": "Explain why rails slowly 'walk' forward under traffic and braking, and what anchors stop them."
+    }
+  ],
+  "interesting_facts": [
+    "India's railways historically ran on several gauges (broad, metre and narrow); Project Unigauge, started in the 1990s, has converted most routes to the 1676 mm broad gauge."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T0435",
+      "title": "Railway Engineering"
+    },
+    {
+      "title_id": "T0434",
+      "title": "Railway Engineering"
+    },
+    {
+      "title_id": "T0436",
+      "title": "Railway Track Engineering"
+    },
+    {
+      "title_id": "T0352",
+      "title": "Highway Railway Airport and Harbour Engineering"
+    }
+  ],
+  "notes": "Topic list is based on standard railway engineering coverage and the book's known scope; exact chapter titles and edition year were not confirmed online.",
+  "catalog": {
+    "title": "A Textbook of Railway Engineering",
+    "authors": "Saxena S C; Arora S P",
+    "publisher": "Dhanpat Rai Publications",
+    "year": "2014",
+    "edition": "Indian",
+    "department": "Civil",
+    "isbn13": "9788189928834",
+    "total_copies": "18"
+  }
+}

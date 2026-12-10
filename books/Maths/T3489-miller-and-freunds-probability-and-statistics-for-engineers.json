@@ -1,0 +1,124 @@
+{
+  "title_id": "T3489",
+  "title": "Miller and Freunds Probability and Statistics for Engineers",
+  "authors": "Johnson Richard A; Miller Irwin",
+  "verification": "verified",
+  "edition_note": "Pearson India, 9th edition (ISBN 9789353945237, about 560 pp), by Richard A. Johnson, based on the original book by Irwin Miller and John Freund.",
+  "sources": [
+    "https://pearsoned.co.in/web/books/9789353945237_Miller-and-Freunds-Probability-and-Statistics-for-Engineering_Richard-A-Johnson.aspx"
+  ],
+  "summary": "A long-standing engineering statistics textbook that teaches probability and statistics through real engineering and science data, much of it from the author's consulting work. It starts with describing data and basic probability, moves through discrete and continuous distributions and sampling distributions, and then spends most of its pages on inference: confidence intervals and tests for means, variances and proportions, regression, ANOVA and factorial experiments. The closing chapters on nonparametric tests, quality improvement and reliability show where statistics shows up in industry. The 9th edition adds R commands, so students can try the analyses on a computer.",
+  "chapters": [
+    "1. Introduction",
+    "2. Organization and Description of Data",
+    "3. Probability",
+    "4. Probability Distributions",
+    "5. Probability Densities",
+    "6. Sampling Distributions",
+    "7. Inferences Concerning a Mean",
+    "8. Comparing Two Treatments",
+    "9. Inferences Concerning Variances",
+    "10. Inferences Concerning Proportions",
+    "11. Regression Analysis",
+    "12. Analysis of Variance",
+    "13. Factorial Experimentation",
+    "14. Nonparametric Tests",
+    "15. The Statistical Content of Quality-Improvement Programs",
+    "16. Application to Reliability and Life Testing",
+    "Appendix A: Bibliography",
+    "Appendix B: Statistical Tables",
+    "Appendix C: Using the R Software Program",
+    "Appendix D: Answers to Odd-Numbered Exercises"
+  ],
+  "key_topics": [
+    "Descriptive statistics and data plots",
+    "Probability rules and Bayes' theorem",
+    "Binomial, Poisson, normal and other distributions",
+    "Sampling distributions and the central limit theorem",
+    "Confidence intervals and hypothesis testing",
+    "t, chi-square and F tests",
+    "Linear regression and correlation",
+    "ANOVA and factorial designs",
+    "Control charts and quality improvement",
+    "Reliability and life testing"
+  ],
+  "prerequisites": [
+    "Single-variable calculus (integration)",
+    "Basic algebra and set theory"
+  ],
+  "difficulty": "Intermediate",
+  "subjects_served": [
+    "Probability and Statistics",
+    "Statistics and Numerical Methods",
+    "Probability and Queueing Theory",
+    "Design of Experiments",
+    "Data Science foundations"
+  ],
+  "best_for": "Engineering students (especially CSE/AI-DS and mech) who need statistics they can actually apply to data, from the maths paper through project work.",
+  "hook": "Data never lies, but it loves to mislead — statistics is how engineers catch it.",
+  "mood_tags": [
+    "classic",
+    "practical",
+    "exam-saver",
+    "data-science-foundation"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Central limit theorem",
+      "reel_angle": "Roll one die (flat histogram), then average 2, 5 and 30 dice many times and watch the histogram morph into a bell curve."
+    },
+    {
+      "concept": "p-value is not the probability the hypothesis is true",
+      "reel_angle": "Bust the common myth with a coin-flip test: show what the p-value actually measures and what it does not."
+    },
+    {
+      "concept": "Regression to the mean",
+      "reel_angle": "Students who top one test usually score a bit lower on the next — show why this happens with no change in ability."
+    },
+    {
+      "concept": "Control charts in a factory",
+      "reel_angle": "Plot bolt diameters over a shift with upper and lower control limits and flag the moment a machine drifts before it makes scrap."
+    },
+    {
+      "concept": "Bathtub curve of reliability",
+      "reel_angle": "Show failure rate over a product's life: early failures, a flat useful life, then wear-out — and why companies burn-in electronics."
+    }
+  ],
+  "interesting_facts": [
+    "The book is named after Irwin Miller and John E. Freund, who wrote the original; Richard A. Johnson has revised it through several editions.",
+    "The 9th edition includes an appendix on using the free R software for statistical analysis."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T3345",
+      "title": "Applied Statistics and Probability for Engineers"
+    },
+    {
+      "title_id": "T3456",
+      "title": "Probability and Statistics for Engineers and Scientists"
+    },
+    {
+      "title_id": "T3460",
+      "title": "Probability and Statistics: Schaums Outline"
+    },
+    {
+      "title_id": "T3457",
+      "title": "Probability and Statistics in Engineers"
+    },
+    {
+      "title_id": "T3455",
+      "title": "Probability and Statistics for Engineers"
+    }
+  ],
+  "notes": "",
+  "catalog": {
+    "title": "Miller and Freunds Probability and Statistics for Engineers",
+    "authors": "Johnson Richard A; Miller Irwin",
+    "publisher": "Pearson Education",
+    "year": "2022",
+    "edition": "Indian",
+    "department": "Maths; CSE; S&H",
+    "isbn13": "9789353945237",
+    "total_copies": "32"
+  }
+}

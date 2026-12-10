@@ -1,0 +1,114 @@
+{
+  "title_id": "T2123",
+  "title": "Optical Fiber Communications",
+  "authors": "Keiser Gerd",
+  "verification": "partial",
+  "edition_note": "Library ISBN 9780070648104 is the Tata McGraw-Hill Indian printing of the 4th edition. Chapter list is from the McGraw-Hill international 4th edition (c. 2010-2011); the Indian printing has the same 14-chapter structure as far as known, but a few chapter titles may be worded differently.",
+  "sources": [
+    "https://www.slideshare.net/slideshow/gerd-keiser-optical-fiber-communicationsmcgrawhill-education-2010pdf/252502760",
+    "https://booksrun.com/9780073380711-optical-fiber-communications-4th-edition"
+  ],
+  "summary": "Gerd Keiser's Optical Fiber Communications is the go-to textbook for the optical communication course in ECE. It explains how light is guided in a fibre, why signals weaken and spread (attenuation and dispersion), how LEDs and laser diodes launch light and photodiodes detect it, and how receivers recover bits from a faint, noisy signal. Later chapters design complete digital and analog links, then cover WDM, optical amplifiers such as EDFAs, nonlinear effects, optical networks and performance testing. The book balances physics with practical system design and includes many worked examples and problems.",
+  "chapters": [
+    "1. Overview of Optical Fiber Communications",
+    "2. Optical Fibers: Structures, Waveguiding, and Fabrication",
+    "3. Attenuation and Dispersion",
+    "4. Optical Sources",
+    "5. Power Launching and Coupling",
+    "6. Photodetectors",
+    "7. Optical Receiver Operation",
+    "8. Digital Links",
+    "9. Analog Links",
+    "10. WDM Concepts and Components",
+    "11. Optical Amplifiers",
+    "12. Nonlinear Effects",
+    "13. Optical Networks",
+    "14. Performance Measurement and Monitoring"
+  ],
+  "key_topics": [
+    "Total internal reflection and numerical aperture",
+    "Step-index vs graded-index, single-mode vs multimode fibres",
+    "Attenuation, scattering and dispersion",
+    "LEDs and laser diodes",
+    "PIN and avalanche photodiodes",
+    "Receiver noise and bit error rate",
+    "Link power and rise-time budgets",
+    "Wavelength-division multiplexing",
+    "Erbium-doped fibre amplifiers",
+    "Optical networks (SONET/SDH, PON)"
+  ],
+  "prerequisites": [
+    "Electromagnetic fields and waves",
+    "Semiconductor devices",
+    "Basic communication theory"
+  ],
+  "difficulty": "Advanced",
+  "subjects_served": [
+    "Optical Communication",
+    "Optical Communication and Networks",
+    "Fiber Optic Communication",
+    "Photonics"
+  ],
+  "best_for": "ECE students in the optical communication semester, and anyone curious about how the internet's backbone actually carries data.",
+  "hook": "The internet is mostly light, bouncing down glass threads thinner than a hair across oceans.",
+  "mood_tags": [
+    "classic",
+    "deep-dive",
+    "reference"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Total internal reflection traps light",
+      "reel_angle": "Shine a laser into a stream of water from a bottle and watch the light follow the curving stream — the same physics as a fibre."
+    },
+    {
+      "concept": "WDM: many colours, one fibre",
+      "reel_angle": "Show red, green and blue lasers merged into one fibre and split apart at the other end by a prism — each colour is a separate data channel."
+    },
+    {
+      "concept": "Why 1550 nm is the magic wavelength",
+      "reel_angle": "Plot fibre loss vs wavelength and point to the dip near 1550 nm, which is why long-haul links and EDFAs work there."
+    },
+    {
+      "concept": "Dispersion smears pulses",
+      "reel_angle": "Animate sharp light pulses entering a fibre and coming out wider until they overlap, limiting how fast you can send bits."
+    },
+    {
+      "concept": "Optical amplifier with no electronics",
+      "reel_angle": "Show a weak signal entering an erbium-doped fibre pumped by a laser and leaving stronger, without ever becoming an electrical signal."
+    }
+  ],
+  "interesting_facts": [
+    "Charles Kao's 1966 proposal that glass fibre loss could be cut low enough for communication earned him a share of the 2009 Nobel Prize in Physics.",
+    "Gerd Keiser's textbook has gone through several editions and is widely prescribed for optical communication courses in Indian universities."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T2124",
+      "title": "Optical Fiber Communications: Principles and Practice"
+    },
+    {
+      "title_id": "T1950",
+      "title": "Fiber Optic Communication System"
+    },
+    {
+      "title_id": "T1951",
+      "title": "Fiber Optic Communications"
+    },
+    {
+      "title_id": "T2127",
+      "title": "Optical Networks"
+    }
+  ],
+  "notes": "Indian-printing chapter titles not directly confirmed.",
+  "catalog": {
+    "title": "Optical Fiber Communications",
+    "authors": "Keiser Gerd",
+    "publisher": "Tata McGraw Hill Publications",
+    "year": "2012",
+    "edition": "Indian",
+    "department": "ECE",
+    "isbn13": "9780070648104",
+    "total_copies": "30"
+  }
+}

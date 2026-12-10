@@ -1,0 +1,96 @@
+{
+  "title_id": "T3662",
+  "title": "Design Data: Databook of Engineers",
+  "authors": "PSG",
+  "verification": "partial",
+  "edition_note": "Compiled by the Faculty of Mechanical Engineering, PSG College of Technology, Coimbatore; published by Kalaikathir Achchagam (the library copy is a 2013 printing, ISBN 9788187721208). Full contents page not seen.",
+  "sources": [
+    "https://manuals.plus/asin/8192735508",
+    "https://www.studocu.com/in/document/terna-engineering-college/mechanical-engineering/design-data-book/59402377"
+  ],
+  "summary": "The famous 'PSG Design Data Book' — a thick reference compiled by PSG College of Technology faculty that collects the material properties, standard dimensions, formulas, charts and Indian Standard data you need to design machine elements. Instead of explaining theory, it gives you the numbers: allowable stresses, stress concentration factors, standard sizes and selection data for parts like shafts, keys, springs, gears, bearings, belts and fasteners. It is used alongside textbooks in Design of Machine Elements and Design of Transmission Systems, and students learn to navigate it page by page. Knowing where things are in this book is a real exam skill.",
+  "chapters": [],
+  "key_topics": [
+    "Engineering materials and IS designations",
+    "Allowable stresses and factor of safety",
+    "Stress concentration and endurance limit data",
+    "Shafts, keys and couplings",
+    "Springs",
+    "Gears (spur, helical, bevel, worm)",
+    "Rolling contact and sliding bearings",
+    "Belts, chains and ropes",
+    "Fasteners and welded joints",
+    "Fits and tolerances"
+  ],
+  "prerequisites": [
+    "Engineering Mechanics",
+    "Strength of Materials",
+    "Engineering Graphics / Machine Drawing"
+  ],
+  "difficulty": "Intermediate",
+  "subjects_served": [
+    "Design of Machine Elements",
+    "Design of Transmission Systems",
+    "Machine Drawing",
+    "Mechanical design projects"
+  ],
+  "best_for": "Mechanical and Mechatronics students from the 5th semester onward — borrow it for design courses, the exam hall (where permitted) and final-year design projects.",
+  "hook": "Every gear, shaft and bearing you'll ever design starts with a page number in this book.",
+  "mood_tags": [
+    "exam-saver",
+    "reference",
+    "must-carry",
+    "classic"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Stress concentration: a tiny hole or fillet can multiply the stress in a shaft",
+      "reel_angle": "Show a shaft with a sharp shoulder vs a rounded fillet, read the factor from the chart, and show the design stress jump."
+    },
+    {
+      "concept": "Endurance limit: why parts fail at loads far below their breaking strength",
+      "reel_angle": "Bend a paper clip back and forth until it snaps — then show how the data book's endurance limit numbers account for this fatigue."
+    },
+    {
+      "concept": "Selecting a ball bearing from a catalogue table using dynamic load rating",
+      "reel_angle": "Pick a motor shaft load and speed, compute required life, and land on a real bearing number in 30 seconds."
+    },
+    {
+      "concept": "Standard sizes: you don't design any random diameter — you pick from preferred numbers",
+      "reel_angle": "Show a calculated shaft diameter of 37.4 mm getting rounded up to a standard size and explain why industry insists on it."
+    }
+  ],
+  "interesting_facts": [
+    "It is compiled by the mechanical engineering faculty of PSG College of Technology, Coimbatore, and published by the Coimbatore-based Kalaikathir Achchagam.",
+    "Anna University has issued exam guidance allowing the PSG Design Data Book in its Design of Machine Elements examination, which is why it is so heavily stocked in Tamil Nadu college libraries."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T3661",
+      "title": "Design Data Handbook for Mechanical Engineer"
+    },
+    {
+      "title_id": "T3860",
+      "title": "Machine Design Date Book"
+    },
+    {
+      "title_id": "T3664",
+      "title": "Design of Machine Elements"
+    },
+    {
+      "title_id": "T3561",
+      "title": "A Textbook of Machine Design: SI Units"
+    }
+  ],
+  "notes": "Book identified confidently as the PSG College of Technology design data book, but no reliable contents page was available online, so chapters are left empty. Key topics reflect the standard machine-element data sections this book is used for. Library also holds other copies/printings (T3659, T3660).",
+  "catalog": {
+    "title": "Design Data: Databook of Engineers",
+    "authors": "PSG",
+    "publisher": "Kalai Kathir Publications",
+    "year": "2013",
+    "edition": "Indian",
+    "department": "Mech",
+    "isbn13": "9788187721208",
+    "total_copies": "141"
+  }
+}

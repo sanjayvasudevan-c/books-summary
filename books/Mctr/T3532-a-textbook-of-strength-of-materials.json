@@ -1,0 +1,102 @@
+{
+  "title_id": "T3532",
+  "title": "A Textbook of Strength of Materials",
+  "authors": "Bansal R K",
+  "verification": "partial",
+  "edition_note": "Laxmi Publications; library copy is a 2009 printing (ISBN 9788131808146), full title 'A Textbook of Strength of Materials (Mechanics of Solids) in S.I. Units'. Several later revised editions exist (e.g. 6th edition; 2023 printing). Contents page not seen.",
+  "sources": [
+    "https://tuklas.up.edu.ph/Record/UP-8027390931316334866/Details"
+  ],
+  "summary": "R.K. Bansal's Strength of Materials (also called Mechanics of Solids) is one of the most popular Indian textbooks for this core subject, aimed at degree courses as well as UPSC Engineering Services and GATE. It explains how materials and structural members respond to loads: stresses and strains, elastic constants, shear force and bending moment diagrams, bending and shear stresses in beams, deflection, torsion of shafts, springs, columns, thin and thick cylinders, and principal stresses with Mohr's circle. Its strength is the huge number of fully solved numerical problems with step-by-step working, in SI units. Many students use it as their main problem book alongside lectures.",
+  "chapters": [],
+  "key_topics": [
+    "Simple stresses and strains, elastic constants",
+    "Thermal stresses and strain energy",
+    "Principal stresses and Mohr's circle",
+    "Shear force and bending moment diagrams",
+    "Bending and shear stresses in beams",
+    "Deflection of beams (double integration, Macaulay's method)",
+    "Torsion of shafts",
+    "Springs",
+    "Columns and struts (Euler and Rankine)",
+    "Thin and thick cylinders"
+  ],
+  "prerequisites": [
+    "Engineering Mechanics",
+    "Engineering Mathematics (calculus)"
+  ],
+  "difficulty": "Intermediate",
+  "subjects_served": [
+    "Strength of Materials",
+    "Mechanics of Solids",
+    "Strength of Materials Laboratory",
+    "GATE / ESE Mechanical & Civil"
+  ],
+  "best_for": "Mechanical, Mechatronics and Civil students in their Strength of Materials semester who need many solved numericals — and GATE/ESE aspirants revising the subject.",
+  "hook": "Why bridges sag, shafts twist and pillars buckle — and the maths that stops them from failing.",
+  "mood_tags": [
+    "classic",
+    "exam-saver",
+    "problem-practice",
+    "competitive-exam"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Bending stress is zero at the middle (neutral axis) and maximum at the top and bottom",
+      "reel_angle": "Bend a foam beam with lines drawn on it — top lines squeeze, bottom lines stretch, middle stays the same."
+    },
+    {
+      "concept": "Shear force and bending moment diagrams tell you where a beam will break",
+      "reel_angle": "Load a simply supported scale with a weight and sketch the SFD/BMD live, highlighting the max bending point."
+    },
+    {
+      "concept": "Euler buckling: a long thin column fails long before it crushes",
+      "reel_angle": "Press down on a spaghetti stick vs a short piece — the long one bows sideways first."
+    },
+    {
+      "concept": "Hollow shafts are lighter yet almost as strong in torsion",
+      "reel_angle": "Compare torque capacity of solid vs hollow shafts of the same weight — why bicycle frames and drive shafts are tubes."
+    },
+    {
+      "concept": "Mohr's circle: one circle shows stress on every possible plane",
+      "reel_angle": "Rotate a stress element and trace the point moving around the circle to find the maximum stress."
+    }
+  ],
+  "interesting_facts": [
+    "R.K. Bansal also wrote 'A Textbook of Fluid Mechanics and Hydraulic Machines', another Laxmi Publications title that is a staple for Indian mechanical and civil students.",
+    "The book's subtitle targets degree students as well as UPSC Engineering Services and GATE aspirants, which explains its large bank of objective and numerical problems."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T4058",
+      "title": "Strength of Materials"
+    },
+    {
+      "title_id": "T3501",
+      "title": "Mechanics of Materials in SI Units"
+    },
+    {
+      "title_id": "T3540",
+      "title": "Mechanics of Materials"
+    },
+    {
+      "title_id": "T3536",
+      "title": "Engineering Mechanics of Solids"
+    },
+    {
+      "title_id": "T4068",
+      "title": "Strength of Materials: Mechanics of Solids SI Units"
+    }
+  ],
+  "notes": "Book identified confidently, but no table of contents was found online; chapters left empty. Key topics reflect the standard coverage of this well-known text, not a checked chapter list.",
+  "catalog": {
+    "title": "A Textbook of Strength of Materials",
+    "authors": "Bansal R K",
+    "publisher": "Laxmi Publications (P) Ltd",
+    "year": "2009",
+    "edition": "Indian",
+    "department": "Mctr; Mech",
+    "isbn13": "9788131808146",
+    "total_copies": "36"
+  }
+}

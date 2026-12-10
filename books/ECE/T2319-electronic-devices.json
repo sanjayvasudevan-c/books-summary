@@ -1,0 +1,93 @@
+{
+  "title_id": "T2319",
+  "title": "Electronic Devices",
+  "authors": "Srinivasan K S",
+  "verification": "unverified",
+  "edition_note": "Anuradha Publications (library record: 2014, ISBN 9788184722543). No publisher page or contents found online. Year and title suggest it was written for Anna University's Regulation 2013 course EC6201 Electronic Devices, but this was not confirmed.",
+  "sources": [
+    "https://tnupdater.blogspot.com/2013/12/ec6201-electronic-devices-anna.html"
+  ],
+  "summary": "A local Tamil Nadu exam-oriented textbook on electronic devices from Anuradha Publications, a publisher known for books written around Anna University syllabi. No description or contents could be found online. If, as the title and 2014 date suggest, it follows Anna University's EC6201 Electronic Devices course, it would be organised around that course's five units: semiconductor diodes, bipolar junction transistors, field-effect transistors, special semiconductor devices, and power and display devices. Books of this type typically give short theory explanations, derivations and university question-paper style answers, which makes them handy for quick revision before exams.",
+  "chapters": [],
+  "key_topics": [
+    "PN junction diode and its characteristics",
+    "Bipolar junction transistor configurations and models",
+    "JFET and MOSFET operation",
+    "Zener, varactor, tunnel and Schottky diodes",
+    "SCR, DIAC, TRIAC and UJT",
+    "LED, LCD, photodiodes, opto-couplers and solar cells"
+  ],
+  "prerequisites": [
+    "Class 12 physics (semiconductors)",
+    "Basic circuit theory"
+  ],
+  "difficulty": "Beginner",
+  "subjects_served": [
+    "Electronic Devices",
+    "Electron Devices",
+    "Electronic Devices and Circuits"
+  ],
+  "best_for": "ECE/EEE students who want a quick, exam-style revision book for the Electronic Devices paper alongside a standard text.",
+  "hook": "Every chip in your phone is built from a handful of devices you can learn in one semester.",
+  "mood_tags": [
+    "exam-saver",
+    "quick-revision",
+    "syllabus-aligned"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "The PN junction's built-in wall",
+      "reel_angle": "Animate electrons and holes diffusing across a junction until a depletion region forms, then show forward bias collapsing it and reverse bias widening it."
+    },
+    {
+      "concept": "A transistor as a tap for current",
+      "reel_angle": "Compare a small base current to a hand on a tap controlling a big collector current, then show it switching an LED on and off."
+    },
+    {
+      "concept": "MOSFET: controlling current with no current",
+      "reel_angle": "Show the gate voltage creating a channel under an insulating oxide, so almost no gate current flows — the reason billions fit on a chip."
+    },
+    {
+      "concept": "Solar cell: a diode run backwards",
+      "reel_angle": "Shine a torch on a small solar cell connected to a multimeter and show voltage rise, then link it to the photo-generated current in a PN junction."
+    },
+    {
+      "concept": "SCR latching",
+      "reel_angle": "Trigger an SCR with a brief gate pulse and show it stays ON even after the pulse is gone, the trick behind light dimmers and motor controls."
+    }
+  ],
+  "interesting_facts": [],
+  "similar_in_library": [
+    {
+      "title_id": "T1909",
+      "title": "Electronic Devices and Circuits"
+    },
+    {
+      "title_id": "T2320",
+      "title": "Electronic Devices and Circuit Theory"
+    },
+    {
+      "title_id": "T1896",
+      "title": "Electronic Devices"
+    },
+    {
+      "title_id": "T2080",
+      "title": "Millmans Electronic Devices and Circuits"
+    },
+    {
+      "title_id": "T2321",
+      "title": "Electronic Devices and Circuits"
+    }
+  ],
+  "notes": "Could not confirm contents, edition or syllabus mapping online. Key topics describe the likely Anna University EC6201 coverage, not a seen table of contents.",
+  "catalog": {
+    "title": "Electronic Devices",
+    "authors": "Srinivasan K S",
+    "publisher": "Anuradha Publication",
+    "year": "2014",
+    "edition": "Indian",
+    "department": "ECE; EEE",
+    "isbn13": "9788184722543",
+    "total_copies": "29"
+  }
+}

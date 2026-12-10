@@ -1,0 +1,92 @@
+{
+  "title_id": "T2842",
+  "title": "English for Engineers and Technologists",
+  "authors": "Anna University",
+  "verification": "partial",
+  "edition_note": "Orient Blackswan (Orient Longman), combined edition of Volumes 1 and 2, ISBN 9788125030195, first published c. 2006, about 240 pp, large format. Prepared by Anna University's English faculty; no individual editors named on listings. Table of contents not found.",
+  "sources": [
+    "https://bookswagon.com/book/english-engineers-technologists-combined-edition/9788125030195",
+    "https://www.bestbookmart.com/bookinfo/340675/English-for-Engineers-and-Technologists-Combined-edition"
+  ],
+  "summary": "The English coursebook produced by Anna University for its engineering students and long used in Technical English classes across Tamil Nadu colleges. Instead of grammar drills in isolation, it is organised into thematic units on topics engineers care about — natural and human resources, energy (solar, wind, nuclear), mass communication, computing, artificial intelligence, BPOs, rainwater harvesting, e-learning and internet culture. Each unit uses a reading passage on the theme to practise listening, speaking, reading and writing tasks, with grammar points such as modals and phrasal verbs and practical skills like writing emails woven in. The combined edition has photographs and illustrations and updated exercises.",
+  "chapters": [],
+  "key_topics": [
+    "Reading comprehension on technical themes",
+    "Vocabulary building and word formation",
+    "Grammar in context: modals, phrasal verbs, tenses",
+    "Email and formal letter writing",
+    "Describing processes and technical items",
+    "Speaking and discussion tasks",
+    "Themes: energy, resources, computing, AI, communication"
+  ],
+  "prerequisites": [
+    "School-level English"
+  ],
+  "difficulty": "Beginner",
+  "subjects_served": [
+    "Technical English",
+    "Communicative English",
+    "Professional Communication"
+  ],
+  "best_for": "First-year students in Technical English classes who want practice material built around engineering topics.",
+  "hook": "Great engineers do not just build things; they explain them so others can follow.",
+  "mood_tags": [
+    "first-year-essential",
+    "skill-builder",
+    "practical"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Writing an email that actually gets a reply",
+      "reel_angle": "Show a vague email to a professor next to a clear one with a subject line, one ask and a polite close — then reveal which one gets answered."
+    },
+    {
+      "concept": "Phrasal verbs engineers use daily",
+      "reel_angle": "Quick-fire 'set up', 'shut down', 'carry out', 'break down' with a picture of each in a lab or factory."
+    },
+    {
+      "concept": "Rainwater harvesting as a reading theme",
+      "reel_angle": "Show a Chennai rooftop harvesting system, then turn it into a 30-second 'describe the process' speaking exercise using sequence words."
+    },
+    {
+      "concept": "Modals for polite requests",
+      "reel_angle": "Compare 'Give me the report' with 'Could you share the report?' and show how one word changes the tone in workplace English."
+    }
+  ],
+  "interesting_facts": [
+    "The book was prepared by Anna University itself and published by Orient Longman (now Orient Blackswan), so it was used as the common English text in many Tamil Nadu engineering colleges."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T2846",
+      "title": "English for Technologists and Engineers"
+    },
+    {
+      "title_id": "T2860",
+      "title": "Mindscapes: English for Engineers Technologists"
+    },
+    {
+      "title_id": "T2881",
+      "title": "Technical Communication"
+    },
+    {
+      "title_id": "T2838",
+      "title": "Effective Technical Communication"
+    },
+    {
+      "title_id": "T2844",
+      "title": "English for Technical Communication"
+    }
+  ],
+  "notes": "Listings describe themes and new features but give no table of contents; chapters left empty.",
+  "catalog": {
+    "title": "English for Engineers and Technologists",
+    "authors": "Anna University",
+    "publisher": "Orient Blackswan",
+    "year": "2009",
+    "edition": "Indian",
+    "department": "English",
+    "isbn13": "9788125030195",
+    "total_copies": "30"
+  }
+}

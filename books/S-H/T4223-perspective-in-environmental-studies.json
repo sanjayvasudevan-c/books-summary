@@ -1,0 +1,97 @@
+{
+  "title_id": "T4223",
+  "title": "Perspective in Environmental Studies",
+  "authors": "Anubha Kaushik; Kaushik C P",
+  "verification": "partial",
+  "edition_note": "Chapters below are from the 2nd edition (New Age International, 2006). The library holds a 2022 New Age printing (ISBN 9788195175529), which is a later edition. That edition keeps the same UGC eight-unit structure but may have updated content.",
+  "sources": [
+    "https://biblioteca.izt.uam.mx/vufind/Record/EBOOKCENTRAL_ocn437212156/TOC"
+  ],
+  "summary": "A widely used Indian textbook for the compulsory Environmental Studies course, organised around the UGC core-module syllabus that most universities follow. It moves from why environmental studies spans many disciplines, through natural resources, ecosystems and biodiversity, to pollution, social issues, population and a field-work unit. The writing is simple, with Indian examples such as Chipko, Narmada and the Bhopal gas tragedy, plus objective-type questions for each unit. It works well both for exam preparation and for understanding real environmental news.",
+  "chapters": [
+    "1. Environmental Studies: A Multidisciplinary Subject",
+    "2. Natural Resources",
+    "3. Ecosystems",
+    "4. Biodiversity and its Conservation",
+    "5. Environmental Pollution",
+    "6. Social Issues and the Environment",
+    "7. Human Population and the Environment",
+    "8. Field Work"
+  ],
+  "key_topics": [
+    "Forest, water, mineral, food, energy and land resources",
+    "Ecosystem structure, food chains and energy flow",
+    "Biodiversity hotspots and conservation",
+    "Air, water, soil, noise, marine and nuclear pollution",
+    "Solid waste management and disaster management",
+    "Climate change, acid rain and ozone depletion",
+    "Environmental laws and EIA in India",
+    "Population growth, environment and human health"
+  ],
+  "prerequisites": [
+    "None; school-level science is enough"
+  ],
+  "difficulty": "Beginner",
+  "subjects_served": [
+    "Environmental Science and Engineering",
+    "Environmental Studies",
+    "Environmental Science and Sustainability"
+  ],
+  "best_for": "Any first- or second-year student taking the compulsory environmental science paper who wants clear notes with Indian case studies.",
+  "hook": "India holds parts of four of the world's biodiversity hotspots. Here is why that matters to an engineer.",
+  "mood_tags": [
+    "exam-saver",
+    "easy-read",
+    "eye-opening"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "The 10% rule of energy flow",
+      "reel_angle": "Stack a food pyramid of grass, deer and tiger and show that only about a tenth of the energy passes up each level. That is why top predators are rare."
+    },
+    {
+      "concept": "Biomagnification",
+      "reel_angle": "Follow a pesticide from water to plankton to fish to birds, with its concentration multiplying at every step. DDT and thin eagle eggshells is the classic example."
+    },
+    {
+      "concept": "Chipko movement",
+      "reel_angle": "Villagers in the Himalayas hugged trees to stop them being cut. Show how one local protest shaped Indian forest policy."
+    },
+    {
+      "concept": "Ozone hole vs global warming",
+      "reel_angle": "Clear up a common mix-up in 30 seconds: CFCs thin the ozone layer, which lets in UV, while CO2 traps heat. They are two different problems."
+    }
+  ],
+  "interesting_facts": [
+    "The book's chapters match the eight units of the UGC core-module syllabus for the undergraduate environmental studies course that Indian universities were directed to make compulsory."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T3205",
+      "title": "Environmental Science and Engineering"
+    },
+    {
+      "title_id": "T0086",
+      "title": "Environmental Science and Engineering"
+    },
+    {
+      "title_id": "T0118",
+      "title": "Introduction to Environmental Engineering and Science"
+    },
+    {
+      "title_id": "T0094",
+      "title": "Environmental Studies: From Crisis to Cure"
+    }
+  ],
+  "notes": "",
+  "catalog": {
+    "title": "Perspective in Environmental Studies",
+    "authors": "Anubha Kaushik; Kaushik C P",
+    "publisher": "New Age International Publishers",
+    "year": "2022",
+    "edition": "Indian",
+    "department": "S&H; Chemistry",
+    "isbn13": "9788195175529",
+    "total_copies": "25"
+  }
+}

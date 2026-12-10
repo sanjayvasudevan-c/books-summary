@@ -1,0 +1,120 @@
+{
+  "title_id": "T2229",
+  "title": "The 8051 Microcontroller and Embedded Systems Using Assembly and C",
+  "authors": "Mazidi Muhammad Ali; Mazidi Janice Gillispie; McKINLAY Rolin",
+  "verification": "verified",
+  "edition_note": "Pearson Education India, 2nd edition (ISBN 9788131710265); chapters from Pearson India's page for this ISBN.",
+  "sources": [
+    "https://pearsoned.co.in/web/books/9788131710265_The-8051-Microcontroller-and-Embedded-Systems-Using-Assembly-and-C_Rolin-McKinlay.aspx"
+  ],
+  "summary": "The go-to book for learning the 8051 microcontroller, teaching every topic in both assembly and embedded C side by side. It begins with the 8051 architecture, assembly programming, jumps and calls, I/O ports, addressing modes and arithmetic/logic instructions, then switches to C programming for the 8051. The second half covers the on-chip peripherals (timers, serial port, interrupts) and real-world interfacing: LCDs, keypads, ADC/DAC and sensors, external memory, the 8255, a real-time clock, relays, PWM, and DC and stepper motors. It's full of short, tested example programs, which makes it ideal alongside a microcontroller lab or project.",
+  "chapters": [
+    "1. The 8051 Microcontroller",
+    "2. 8051 Assembly Language Programming",
+    "3. Jump, Loop, and Call Instructions",
+    "4. I/O Port Programming",
+    "5. 8051 Addressing Modes",
+    "6. Arithmetic and Logic Instructions and Programs",
+    "7. 8051 Programming in C",
+    "8. 8051 Hardware Connection and Intel Hex File",
+    "9. 8051 Timer Programming in Assembly and C",
+    "10. 8051 Serial Port Programming in Assembly and C",
+    "11. Interrupts Programming in Assembly and C",
+    "12. LCD and Keyboard Interfacing",
+    "13. ADC, DAC, and Sensor Interfacing",
+    "14. 8051 Interfacing to External Memory",
+    "15. 8051 Interfacing with the 8255",
+    "16. DS12887 RTC Interfacing and Programming",
+    "17. Motor Control: Relay, PWM, DC, and Stepper Motors"
+  ],
+  "key_topics": [
+    "8051 architecture, registers and memory map",
+    "Assembly instructions and addressing modes",
+    "Embedded C for the 8051",
+    "Timers and counters",
+    "Serial (UART) communication",
+    "Interrupts",
+    "LCD and keypad interfacing",
+    "ADC/DAC and sensor interfacing",
+    "External memory and 8255 PPI",
+    "PWM, DC and stepper motor control"
+  ],
+  "prerequisites": [
+    "Digital electronics (number systems, logic gates)",
+    "Basic C programming"
+  ],
+  "difficulty": "Intermediate",
+  "subjects_served": [
+    "Microprocessors and Microcontrollers",
+    "Embedded Systems",
+    "Microcontroller Based System Design",
+    "Microprocessors and Microcontrollers Laboratory"
+  ],
+  "best_for": "ECE/EEE/Mechatronics students in their microcontroller semester, and anyone writing firmware for a mini-project.",
+  "hook": "Before Arduino made it easy, this book taught India's engineers to talk to hardware register by register.",
+  "mood_tags": [
+    "classic",
+    "lab-friendly",
+    "hands-on",
+    "exam-saver"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Generating an exact delay with a timer",
+      "reel_angle": "Work out the timer reload value for a 1 ms delay from an 11.0592 MHz crystal, then show an LED blinking at exactly 1 Hz on a scope."
+    },
+    {
+      "concept": "Why 11.0592 MHz crystals?",
+      "reel_angle": "Show that this odd frequency divides evenly into standard baud rates like 9600, so serial communication has zero error. A nice 'aha' moment."
+    },
+    {
+      "concept": "Interrupts vs polling",
+      "reel_angle": "A chef who keeps checking the oven (polling) vs one who waits for the timer to ding (interrupt). Then show the same thing in 8051 code."
+    },
+    {
+      "concept": "PWM motor speed control",
+      "reel_angle": "Vary the duty cycle from 10% to 90% and watch a DC fan speed up, with the waveform shown next to it."
+    },
+    {
+      "concept": "Same task in assembly and C",
+      "reel_angle": "Toggle a port pin both ways and compare code size and readability side by side. That's why the industry moved to C."
+    }
+  ],
+  "interesting_facts": [
+    "The 8051 was introduced by Intel in 1980, and 8051-compatible cores are still built into many low-cost chips today.",
+    "Muhammad Ali Mazidi is also known for widely used textbooks on the x86 PC, AVR and ARM microcontrollers."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T1660",
+      "title": "8051 Microcontroller Architecture Programming and Application"
+    },
+    {
+      "title_id": "T2064",
+      "title": "Microprocessors and Microcontrollers"
+    },
+    {
+      "title_id": "T0601",
+      "title": "An Embedded Software Primer"
+    },
+    {
+      "title_id": "T1946",
+      "title": "Embedded Systems Architecture Programming and Design"
+    },
+    {
+      "title_id": "T2301",
+      "title": "Microprocessors and Interfacing: Programming and Hardware"
+    }
+  ],
+  "notes": "",
+  "catalog": {
+    "title": "The 8051 Microcontroller and Embedded Systems Using Assembly and C",
+    "authors": "Mazidi Muhammad Ali; Mazidi Janice Gillispie; McKINLAY Rolin",
+    "publisher": "",
+    "year": "2009",
+    "edition": "Indian",
+    "department": "ECE",
+    "isbn13": "9788131710265",
+    "total_copies": "26"
+  }
+}

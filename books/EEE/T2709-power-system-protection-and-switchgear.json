@@ -1,0 +1,93 @@
+{
+  "title_id": "T2709",
+  "title": "Power System Protection and Switchgear",
+  "authors": "Ravindranath B; Chandar M",
+  "verification": "partial",
+  "edition_note": "New Age International reprint (ISBN 9788122430325) of the book first published by Wiley Eastern / John Wiley in 1977 (about 444 pages). No chapter list was found online.",
+  "sources": [
+    "https://www.abebooks.com/9780470993118/Power-System-Protection-Switchgear-0470993111/plp",
+    "https://www.bagchee.com/books/BB60191/power-system-protection-and-switchgear"
+  ],
+  "summary": "A classic Indian text on keeping power systems safe when faults happen: how relays detect a fault and how circuit breakers interrupt it. Its distinctive approach is to build one general mathematical model of a 'comparator' and then derive the different relay types (overcurrent, directional, distance, differential) from it, rather than treating each relay separately. It then covers protection schemes for generators, transformers, lines and busbars, and the theory and design of circuit breakers. It covers static (electronic) relays in more depth than most books of its time. It suits final-year EEE undergraduates and also works for a first postgraduate course.",
+  "chapters": [],
+  "key_topics": [
+    "Relay comparators: amplitude and phase comparison",
+    "Overcurrent and directional relays",
+    "Distance protection of transmission lines",
+    "Differential protection of transformers and generators",
+    "Static relays",
+    "Busbar and feeder protection",
+    "Arc interruption theory and restriking voltage",
+    "Types of circuit breakers (air, oil, SF6, vacuum)",
+    "Circuit breaker testing and ratings"
+  ],
+  "prerequisites": [
+    "Power system analysis (fault calculations, symmetrical components)",
+    "Electrical machines and transformers",
+    "Basic electronics"
+  ],
+  "difficulty": "Advanced",
+  "subjects_served": [
+    "Protection and Switchgear",
+    "Power System Protection",
+    "Switchgear and Protective Devices"
+  ],
+  "best_for": "Final-year EEE students taking Protection and Switchgear who want to understand relay theory properly, not just memorise schemes.",
+  "hook": "A fault lasts milliseconds - this is the book about the devices fast enough to catch it.",
+  "mood_tags": [
+    "deep-dive",
+    "classic",
+    "theory-heavy"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Distance relays measure impedance, not current",
+      "reel_angle": "Draw a transmission line with a fault partway along. Show the relay computing V/I and tripping only if the fault falls inside its 'zone', using an R-X diagram with a mho circle."
+    },
+    {
+      "concept": "Restriking voltage when a breaker opens",
+      "reel_angle": "Slow-motion arc between breaker contacts, then an oscilloscope-style plot of the voltage spike that tries to re-ignite it."
+    },
+    {
+      "concept": "Differential protection: what goes in must come out",
+      "reel_angle": "Show CTs on both sides of a transformer, with currents that match during normal load. Then add an internal fault, the currents stop matching, and the relay trips."
+    },
+    {
+      "concept": "SF6 vs vacuum breakers",
+      "reel_angle": "Side-by-side: an SF6 gas puffer quenching an arc vs contacts in a vacuum bottle. Why each wins at different voltage levels."
+    }
+  ],
+  "interesting_facts": [
+    "The book first came out in 1977 and was notable for covering static (solid-state) relays early and in depth, when they were still an emerging technology.",
+    "Its central idea is a general comparator equation from which many relay characteristics can be derived."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T2800",
+      "title": "Power System Protection and Switchgear"
+    },
+    {
+      "title_id": "T2605",
+      "title": "Fundamentals of Power System Protection"
+    },
+    {
+      "title_id": "T2754",
+      "title": "Switchgear Protection and Power Systems"
+    },
+    {
+      "title_id": "T2727",
+      "title": "Principles of Power System: Including Generation Transmission Distribution Switchgear and Protection"
+    }
+  ],
+  "notes": "No table of contents was found online, so chapters are left empty. The key topics come from the publisher descriptions and the standard scope of this subject, not from a confirmed TOC.",
+  "catalog": {
+    "title": "Power System Protection and Switchgear",
+    "authors": "Ravindranath B; Chandar M",
+    "publisher": "New Age International Publishers",
+    "year": "2012",
+    "edition": "Indian",
+    "department": "EEE",
+    "isbn13": "9788122430325",
+    "total_copies": "27"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "title_id": "T2388",
+  "title": "Basic Electrical and Electronics Engineering",
+  "authors": "D P Kothari; I J Nagrath",
+  "verification": "verified",
+  "edition_note": "2nd edition, McGraw Hill Education India (ISBN 9789389811247, first published July 2020); library copy is a 2022 printing. TOC from the publisher's page.",
+  "sources": [
+    "https://www.mheducation.co.in/basic-electrical-and-electronics-engineering-9789389811247-india"
+  ],
+  "summary": "A one-volume introduction to both electrical and electronics engineering by two of India's best-known textbook authors. The first half covers circuits (DC, AC, three-phase), magnetic circuits, transformers, DC, synchronous, induction and small motors, power systems and domestic wiring; the second half covers semiconductors, diodes, BJTs and FETs, amplifiers, op-amps, oscillators and power supplies, digital logic through counters and converters, transducers, measuring instruments and communication engineering. The 2nd edition adds practical topics like domestic wiring, electrical installations, instrument transformers and batteries. With around 400 solved examples and hundreds of review questions, problems and MCQs, it works both as a textbook and a practice book for the first-year BEEE paper.",
+  "chapters": [
+    "1. Elementary Concepts and Definitions",
+    "2. Fundamentals of Resistive Circuits",
+    "3. Steady State Analysis for Sinusoidal Excitation",
+    "4. Three-Phase Circuits",
+    "5. Magnetic Circuits",
+    "6. Transformers",
+    "7. DC Machines",
+    "8. Synchronous Machine—Generator (Alternator) and Motor",
+    "9. Induction Motor",
+    "10. Fractional-kW Motors",
+    "11. Power Systems",
+    "12. Domestic Wiring",
+    "13. Semiconductors",
+    "14. Diodes and Applications",
+    "15. Bipolar Junction Transistor (BJT) and Other Devices",
+    "16. Field Effect Transistors (FETs)",
+    "17. Small-Signal Model of Transistors and Amplifiers",
+    "18. Op-Amp",
+    "19. Feedback Amplifiers and Oscillators",
+    "20. Regulated Power Supplies",
+    "21. Digital Logic",
+    "22. Digital Electronics",
+    "23. Flip-Flops",
+    "24. Registers and Counters",
+    "25. Digital to Analog (D/A) and Analog to Digital (A/D) Converters",
+    "26. Transducers",
+    "27. Measuring Instruments",
+    "28. Communication Engineering",
+    "Appendix A: Resistance",
+    "Appendix B: Electrical Safety",
+    "Appendix C: Applications of Electric Motors"
+  ],
+  "key_topics": [
+    "DC and AC circuit analysis",
+    "Three-phase circuits",
+    "Magnetic circuits and transformers",
+    "DC, synchronous and induction machines",
+    "Power systems and domestic wiring",
+    "Diodes, BJTs and FETs",
+    "Op-amps, oscillators and regulated power supplies",
+    "Digital logic, flip-flops and counters",
+    "Transducers and measuring instruments",
+    "Communication engineering basics"
+  ],
+  "prerequisites": [
+    "Higher-secondary physics (electricity and magnetism)",
+    "Basic algebra, trigonometry and complex numbers"
+  ],
+  "difficulty": "Beginner",
+  "subjects_served": [
+    "Basic Electrical and Electronics Engineering",
+    "Basic Electrical Engineering",
+    "Electrical Machines (intro)",
+    "Electronic Devices (intro)"
+  ],
+  "best_for": "First-year students of any branch taking the BEEE paper who want one reliable book with clear theory and lots of solved examples.",
+  "hook": "From the fan above your head to the phone in your hand — one book wires it all together.",
+  "mood_tags": [
+    "foundational",
+    "exam-saver",
+    "first-year",
+    "classic"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Induction motor: no electrical connection to the rotor, yet it spins",
+      "reel_angle": "Show a rotating magnetic field 'dragging' an aluminium can on a pivot — the same trick that runs every ceiling fan and pump."
+    },
+    {
+      "concept": "Why your home has a fuse/MCB and an earth wire",
+      "reel_angle": "Use the domestic wiring and electrical safety content to show what happens on a short circuit with and without an MCB."
+    },
+    {
+      "concept": "A transistor is a tiny switch and amplifier",
+      "reel_angle": "Use a small base current from a touch sensor to light an LED with a much larger collector current."
+    },
+    {
+      "concept": "Alternators in power plants and your bike are the same idea",
+      "reel_angle": "Spin a magnet near a coil connected to an LED, then zoom out to a turbo-alternator at a power station."
+    },
+    {
+      "concept": "ADC: how your phone turns your voice into numbers",
+      "reel_angle": "Sample a sine wave at intervals and show the staircase of binary values it becomes."
+    }
+  ],
+  "interesting_facts": [
+    "D.P. Kothari and I.J. Nagrath are among India's most prolific engineering textbook authors; together they also wrote 'Electric Machines' and 'Modern Power System Analysis'.",
+    "The 2nd edition includes more than 400 solved examples, 500 review questions, 300 problems and 300 MCQs."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T2403",
+      "title": "Basic Electrical Engineering"
+    },
+    {
+      "title_id": "T2350",
+      "title": "A Textbook of Electrical Technology I: Basic Electrical Engineering"
+    },
+    {
+      "title_id": "T2394",
+      "title": "Basic Electrical and Electronics Engineering"
+    },
+    {
+      "title_id": "T2786",
+      "title": "Basic Electrical and Electronics Engineering"
+    }
+  ],
+  "notes": "Catalog lists publisher as Tata McGraw Hill (now McGraw Hill Education India). Web-supplement appendices D and E not listed.",
+  "catalog": {
+    "title": "Basic Electrical and Electronics Engineering",
+    "authors": "D P Kothari; I J Nagrath",
+    "publisher": "Tata McGraw Hill Publications",
+    "year": "2022",
+    "edition": "Indian",
+    "department": "EEE",
+    "isbn13": "9789389811247",
+    "total_copies": "35"
+  }
+}

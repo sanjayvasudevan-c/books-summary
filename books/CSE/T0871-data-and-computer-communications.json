@@ -1,0 +1,127 @@
+{
+  "title_id": "T0871",
+  "title": "Data and Computer Communications",
+  "authors": "Stallings Williams",
+  "verification": "verified",
+  "edition_note": "Pearson Education India edition, ISBN 9789332586932 (912 pages). Its chapter list matches the 10th edition. The catalog's year (2012) may be a reprint date; chapters below are from Pearson India's page for this ISBN.",
+  "sources": [
+    "https://pearsoned.co.in/web/books/9789332586932_Data-and-Computer-Communications_William-Stallings.aspx",
+    "https://www.pearson.com/store/en-ca/p/data-and-computer-communications/P200000003353"
+  ],
+  "summary": "A complete, bottom-up guide to how data actually moves, from signals on a wire up to email and the web. The first half covers the physical and data-link layers: transmission, media, signal encoding, error detection, data link control and multiplexing. The second half covers WANs, cellular and wireless networks, LANs and Ethernet, IP, transport protocols, routing, congestion control, quality of service, MPLS and application protocols. Stallings is known for thorough, standards-accurate explanations and good diagrams. It's denser than a quick-revision guide, but it's the book to use when you want to really understand networking.",
+  "chapters": [
+    "1. Data Communications, Data Networks, and the Internet",
+    "2. Protocol Architecture, TCP/IP, and Internet-Based Applications",
+    "3. Data Transmission",
+    "4. Transmission Media",
+    "5. Signal Encoding Techniques",
+    "6. Error Detection and Correction",
+    "7. Data Link Control Protocols",
+    "8. Multiplexing",
+    "9. WAN Technology and Protocols",
+    "10. Cellular Wireless Networks",
+    "11. Local Area Network Overview",
+    "12. Ethernet",
+    "13. Wireless LANs",
+    "14. The Internet Protocol",
+    "15. Transport Protocols",
+    "16. Advanced Data Communications Topics",
+    "17. Wireless Transmission Techniques",
+    "18. Wireless Networks",
+    "19. Routing",
+    "20. Congestion Control",
+    "21. Internetwork Operation",
+    "22. Internetwork Quality of Service",
+    "23. Multiprotocol Label Switching",
+    "24. Electronic Mail, DNS, and HTTP",
+    "25. Internet Multimedia Support",
+    "26. Computer and Network Security Threats (online)",
+    "27. Computer and Network Security Techniques (online)"
+  ],
+  "key_topics": [
+    "OSI and TCP/IP protocol architecture",
+    "Analog/digital transmission, bandwidth and channel capacity",
+    "Line coding and modulation",
+    "CRC and error-correcting codes",
+    "Flow and error control: sliding window, HDLC",
+    "FDM, TDM and multiplexing",
+    "Ethernet and Wi-Fi (IEEE 802.11)",
+    "IPv4/IPv6, TCP and UDP",
+    "Routing algorithms and congestion control",
+    "QoS, MPLS, DNS, HTTP and email"
+  ],
+  "prerequisites": [
+    "Basic digital electronics",
+    "Comfort with logarithms and basic probability",
+    "Some programming helps for understanding protocols"
+  ],
+  "difficulty": "Intermediate",
+  "subjects_served": [
+    "Computer Networks",
+    "Data Communication and Networks",
+    "Communication Networks",
+    "Wireless Networks"
+  ],
+  "best_for": "CSE/IT/ECE students in third year who want the full picture of networking from signals to applications, or anyone preparing for networking interviews or GATE.",
+  "hook": "Your WhatsApp message gets chopped, wrapped, routed and reassembled in milliseconds - here's every step.",
+  "mood_tags": [
+    "classic",
+    "deep-dive",
+    "reference"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Shannon capacity: every channel has a speed limit",
+      "reel_angle": "Show C = B log2(1+SNR) and plug in real numbers for a phone line vs Wi-Fi. That's why dial-up topped out around 56 kbps."
+    },
+    {
+      "concept": "CRC catches errors with polynomial division",
+      "reel_angle": "Flip one bit in a frame and watch the receiver's remainder go non-zero. It's the same check that runs on every Ethernet frame you send."
+    },
+    {
+      "concept": "Sliding window protocol",
+      "reel_angle": "Animate packets in flight with a window sliding forward as ACKs return, then show what Go-Back-N does after one loss."
+    },
+    {
+      "concept": "TCP congestion control",
+      "reel_angle": "Plot the sawtooth of the congestion window as it slowly grows and then halves on a loss. That's why big downloads ramp up gradually."
+    },
+    {
+      "concept": "Encapsulation like nested envelopes",
+      "reel_angle": "A letter goes in an envelope (TCP), in a parcel (IP), in a courier bag (Ethernet). Unwrap it layer by layer at the receiver."
+    }
+  ],
+  "interesting_facts": [
+    "William Stallings has written dozens of textbooks on networking, operating systems, computer architecture and security, and has won the Textbook and Academic Authors Association's best computer science textbook award many times.",
+    "Data and Computer Communications has been in print since the 1980s and has reached its 10th edition."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T1643",
+      "title": "Data Communications and Networking"
+    },
+    {
+      "title_id": "T0806",
+      "title": "Computer Networks"
+    },
+    {
+      "title_id": "T1641",
+      "title": "Computer Networking: A Top Down Approach Featuring the Internet"
+    },
+    {
+      "title_id": "T0809",
+      "title": "Computer Networks: A Systems Approach"
+    }
+  ],
+  "notes": "The publisher's page doesn't state the edition number; the chapter structure matches the 10th edition.",
+  "catalog": {
+    "title": "Data and Computer Communications",
+    "authors": "Stallings Williams",
+    "publisher": "Pearson Education",
+    "year": "2012",
+    "edition": "Indian",
+    "department": "CSE",
+    "isbn13": "9789332586932",
+    "total_copies": "26"
+  }
+}

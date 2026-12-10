@@ -1,0 +1,100 @@
+{
+  "title_id": "T0558",
+  "title": "Fluid Mechanics",
+  "authors": "Streeter Victor L; Wylie Benjamin E; Bedford Keith",
+  "verification": "partial",
+  "edition_note": "Indian reprint (Tata McGraw Hill, ISBN 9780070701403) of the 9th edition by Streeter, Wylie and Bedford (WCB/McGraw-Hill, 1998; about 740 pages). No chapter-level table of contents could be confirmed online.",
+  "sources": [
+    "https://librarysearch.aut.ac.nz/vufind/Record/1139057",
+    "https://catalog.hathitrust.org/Record/003270858/Cite",
+    "https://search.library.uitm.edu.my/Record/wils-261308/Description"
+  ],
+  "summary": "A long-running American fluid mechanics text, now in its ninth edition with Keith Bedford joining the original authors. It builds the subject from fluid properties and statics through the control-volume forms of mass, momentum and energy conservation, then moves on to dimensional analysis, viscous flow and boundary layers, and engineering applications such as pipe networks, open channels, turbomachines and unsteady flow (water hammer is a long-time strength of the Streeter-Wylie books). It is more rigorous and civil-engineering flavoured than the usual Indian exam texts, so it suits students who want to understand derivations rather than just memorise them. Use it alongside a local textbook for problem practice.",
+  "chapters": [],
+  "key_topics": [
+    "Fluid properties and viscosity",
+    "Hydrostatics and forces on submerged surfaces",
+    "Control-volume continuity, momentum and energy equations",
+    "Bernoulli equation and its limits",
+    "Dimensional analysis and similitude",
+    "Laminar and turbulent flow, boundary layers",
+    "Flow in pipes and pipe networks",
+    "Open-channel flow",
+    "Turbomachinery",
+    "Unsteady flow and water hammer"
+  ],
+  "prerequisites": [
+    "Engineering mechanics",
+    "Calculus including partial derivatives",
+    "Basic thermodynamics (for compressible flow)"
+  ],
+  "difficulty": "Intermediate",
+  "subjects_served": [
+    "Fluid Mechanics and Machinery",
+    "Mechanics of Fluids",
+    "Applied Hydraulic Engineering",
+    "Hydraulic Engineering"
+  ],
+  "best_for": "Civil and mechanical students in the fluids semester who want deeper derivations than their exam guide gives, especially for pipe flow and transients.",
+  "hook": "Shut a valve too fast and a pipe can bang like a hammer; this book tells you exactly why.",
+  "mood_tags": [
+    "classic",
+    "deep-dive",
+    "reference"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Water hammer: a pressure wave from sudden valve closure",
+      "reel_angle": "Slam a tap shut and record the 'thud' in the plumbing; then show the pressure-rise equation and why dams and pipelines have surge tanks."
+    },
+    {
+      "concept": "Reynolds number and the laminar-turbulent switch",
+      "reel_angle": "Slowly open a tap: the smooth glassy stream suddenly turns rough. One number, inertia over viscosity, predicts the switch."
+    },
+    {
+      "concept": "Hydrostatic paradox",
+      "reel_angle": "Three differently shaped vessels with the same water depth have the same pressure at the bottom; show it with a pressure gauge and food colouring."
+    },
+    {
+      "concept": "Dimensional analysis and model testing",
+      "reel_angle": "How a 1:50 scale model of a spillway in a lab channel predicts the real dam, by matching the Froude number."
+    }
+  ],
+  "interesting_facts": [
+    "Victor Streeter's Fluid Mechanics first appeared in 1951 and went through many editions, making it one of the longest-lived fluids textbooks.",
+    "E. Benjamin Wylie and Victor Streeter also co-wrote a well-known book on fluid transients (water hammer and surges in pipelines)."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T0559",
+      "title": "Fluid Mechanics"
+    },
+    {
+      "title_id": "T0367",
+      "title": "Introduction to Fluid Mechanics"
+    },
+    {
+      "title_id": "T0557",
+      "title": "A Textbook of Fluid Mechanics and Hydraulic Machines"
+    },
+    {
+      "title_id": "T3528",
+      "title": "Hydraulics and Fluid Mechanics Including Hydraulics Machines"
+    },
+    {
+      "title_id": "T0300",
+      "title": "Fluid Mechanics and Mechinery"
+    }
+  ],
+  "notes": "Book identified from ISBN and library records; chapter list could not be confirmed, so chapters are left empty and topics are described from the book's known coverage. Confirm the Indian reprint's contents from the physical copy.",
+  "catalog": {
+    "title": "Fluid Mechanics",
+    "authors": "Streeter Victor L; Wylie Benjamin E; Bedford Keith",
+    "publisher": "Tata McGraw Hill Publications",
+    "year": "2014",
+    "edition": "Indian",
+    "department": "Civil; Mech",
+    "isbn13": "9780070701403",
+    "total_copies": "19"
+  }
+}

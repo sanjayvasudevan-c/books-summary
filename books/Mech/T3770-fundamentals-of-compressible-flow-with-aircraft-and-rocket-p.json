@@ -1,0 +1,102 @@
+{
+  "title_id": "T3770",
+  "title": "Fundamentals of Compressible Flow with Aircraft and Rocket Propulsion",
+  "authors": "Yahya S M",
+  "verification": "partial",
+  "edition_note": "New Age International, ISBN 9788122426687 (revised edition, c. 2009-2012, about 557-576 pp) with 14 chapters plus an added chapter of miscellaneous problems. Exact chapter titles not found online.",
+  "sources": [
+    "https://www.bookswagon.com/book/fundamentals-compressible-flow-sm-yadav/9788122426687",
+    "https://bestbookmart.com/BookInfo/394249/Fundamentals-of-Compressible-Flow-with-Aircraft-and-Rocket-Propulsion"
+  ],
+  "summary": "S. M. Yahya's book is the standard Indian text for Gas Dynamics and Jet Propulsion, covering what happens when air moves fast enough for its density to change. It builds from the energy equation and control-volume rate equations to isentropic flow through nozzles and diffusers, flow with friction (Fanno) and heat transfer (Rayleigh) in ducts, and normal and oblique shock waves, then covers wave motion, measurement methods and wind tunnels. The final part applies the theory to aircraft and rocket propulsion — ramjets, turbojets, turbofans and rockets. Plenty of solved and unsolved problems, plus an extra chapter of exam-style problems, make it the book most students use alongside Yahya's gas tables.",
+  "chapters": [],
+  "key_topics": [
+    "Energy equation and stagnation properties",
+    "Mach number and speed of sound",
+    "Isentropic flow through variable-area ducts and nozzles",
+    "Fanno flow (friction) and Rayleigh flow (heat transfer)",
+    "Normal and oblique shock waves",
+    "Wave motion and expansion waves",
+    "Flow measurement and wind tunnels",
+    "Aircraft propulsion: ramjet, turbojet, turbofan, turboprop",
+    "Rocket propulsion"
+  ],
+  "prerequisites": [
+    "Engineering Thermodynamics",
+    "Fluid Mechanics",
+    "Calculus (differential equations)"
+  ],
+  "difficulty": "Advanced",
+  "subjects_served": [
+    "Gas Dynamics and Jet Propulsion",
+    "Compressible Flow",
+    "Aircraft Propulsion",
+    "Rocket Propulsion"
+  ],
+  "best_for": "Mechanical (and aeronautical) students in the Gas Dynamics and Jet Propulsion semester, used together with Yahya's gas tables.",
+  "hook": "Past the speed of sound, air stops getting out of the way and starts slamming into walls called shock waves.",
+  "mood_tags": [
+    "classic",
+    "exam-saver",
+    "problem-practice",
+    "deep-dive"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Why rocket nozzles narrow and then widen",
+      "reel_angle": "Show a converging-diverging nozzle: gas speeds up to Mach 1 at the throat, then the widening section makes supersonic gas go even faster — the opposite of what water does."
+    },
+    {
+      "concept": "Shock waves and the sonic boom",
+      "reel_angle": "Use footage of a jet's vapour cone and show how pressure, temperature and density jump almost instantly across a normal shock."
+    },
+    {
+      "concept": "Choked flow",
+      "reel_angle": "Lower the back pressure on a nozzle step by step and show mass flow rising, then freezing once the throat hits Mach 1 — no matter how hard you pull."
+    },
+    {
+      "concept": "Fanno flow: friction can speed gas up",
+      "reel_angle": "Show subsonic gas in a long pipe accelerating towards Mach 1 because of friction, a result that surprises everyone."
+    },
+    {
+      "concept": "Ramjet: an engine with no moving parts",
+      "reel_angle": "Animate a ramjet compressing air just by its own forward speed, then compare to a turbojet's compressor and turbine."
+    }
+  ],
+  "interesting_facts": [
+    "The library also holds Yahya's companion 'Gas Tables for Compressible Flow Calculations', which students are allowed to use in many gas dynamics exams alongside this book."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T3795",
+      "title": "Gas Tables for Compressible Flow Calculations"
+    },
+    {
+      "title_id": "T3794",
+      "title": "Gas Dynamics and Jet Propulsion"
+    },
+    {
+      "title_id": "T0393",
+      "title": "Modern Compressible Flow with Historical Perspective"
+    },
+    {
+      "title_id": "T3777",
+      "title": "Fundamentals of Gas Dynamics"
+    },
+    {
+      "title_id": "T4031",
+      "title": "Rocket Propulsion Elements"
+    }
+  ],
+  "notes": "Book clearly identified by ISBN; listings give topics and chapter count (14 + problems chapter) but not chapter titles, so chapters left empty. Key topics are from listing descriptions.",
+  "catalog": {
+    "title": "Fundamentals of Compressible Flow with Aircraft and Rocket Propulsion",
+    "authors": "Yahya S M",
+    "publisher": "New Age International Publishers",
+    "year": "2012",
+    "edition": "Indian",
+    "department": "Mech",
+    "isbn13": "9788122426687",
+    "total_copies": "32"
+  }
+}

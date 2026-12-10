@@ -1,0 +1,114 @@
+{
+  "title_id": "T1964",
+  "title": "Fundamentals of Digital Image Processing",
+  "authors": "Anil K Jain",
+  "verification": "verified",
+  "edition_note": "ISBN 9789332551916 is the Pearson Education India reprint (about 592 pp) of the original Prentice Hall edition (1989); the catalog lists PHI, which published earlier Indian reprints. Chapters as listed on Pearson India's page for this ISBN.",
+  "sources": [
+    "https://pearsoned.co.in/web/books/9789332551916_Fundamentals-of-Digital-Image-Processing_Anil-K-Jain.aspx"
+  ],
+  "summary": "Anil K. Jain's Fundamentals of Digital Image Processing is a classic, mathematically rigorous text that laid down much of how image processing is taught. It begins with two-dimensional systems theory and how humans perceive images, then covers sampling and quantisation, image transforms (DFT, DCT, KL, Hadamard and others), and stochastic image models. The core chapters deal with enhancement, filtering and restoration (including Wiener filtering), image analysis and computer vision, reconstruction from projections (the maths behind CT scanning), and image compression. It is more theoretical than newer texts, so it rewards students who want to understand why algorithms work, not just how to call them.",
+  "chapters": [
+    "Introduction",
+    "1. Two Dimensional Systems and Mathematical Preliminaries",
+    "2. Image Perception",
+    "3. Image Sampling and Quantization",
+    "4. Image Transforms",
+    "5. Image Representation by Stochastic Models",
+    "6. Image Enhancement",
+    "7. Image Filtering and Restoration",
+    "8. Image Analysis and Computer Vision",
+    "9. Image Reconstruction From Projections",
+    "10. Image Data Compression"
+  ],
+  "key_topics": [
+    "2D signals, systems and convolution",
+    "Human visual perception and colour",
+    "Sampling, aliasing and quantisation",
+    "DFT, DCT, KL and other image transforms",
+    "Histogram equalisation and spatial filtering",
+    "Inverse and Wiener filtering for restoration",
+    "Edge detection, segmentation and feature extraction",
+    "Radon transform and CT reconstruction",
+    "Transform coding and image compression"
+  ],
+  "prerequisites": [
+    "Signals and Systems",
+    "Linear algebra (matrices)",
+    "Probability and random processes"
+  ],
+  "difficulty": "Advanced",
+  "subjects_served": [
+    "Digital Image Processing",
+    "Image Processing and Computer Vision",
+    "Medical Imaging",
+    "Multimedia Compression"
+  ],
+  "best_for": "ECE/CSE students in the Digital Image Processing elective who want the theory behind the algorithms, and anyone heading into research or computer vision.",
+  "hook": "A photo is just a grid of numbers — learn the maths and you can sharpen, shrink or see inside it.",
+  "mood_tags": [
+    "classic",
+    "deep-dive",
+    "maths-heavy",
+    "reference"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "How JPEG throws away what you won't miss",
+      "reel_angle": "Split a photo into 8x8 blocks, show the DCT coefficients, zero out the high-frequency ones, and compare file size and visible quality."
+    },
+    {
+      "concept": "CT scans rebuild slices from shadows",
+      "reel_angle": "Shine 'X-rays' through an object from many angles, collect 1D shadows, then back-project them into a 2D slice image."
+    },
+    {
+      "concept": "Histogram equalisation",
+      "reel_angle": "Take a dull, low-contrast photo, show its squashed histogram, equalise it and watch hidden details pop out."
+    },
+    {
+      "concept": "Edge detection with gradients",
+      "reel_angle": "Run a Sobel filter on a photo of a campus building and show only the outlines remaining."
+    },
+    {
+      "concept": "Restoring a motion-blurred image",
+      "reel_angle": "Blur a number-plate image with a known motion, then recover it using inverse and Wiener filtering, showing why noise makes naive inversion fail."
+    }
+  ],
+  "interesting_facts": [
+    "The book was first published by Prentice Hall in 1989 and is still reprinted in India decades later.",
+    "The DCT covered in the transforms chapter is the same transform used in JPEG image compression."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T1806",
+      "title": "Digital Image Processing"
+    },
+    {
+      "title_id": "T1814",
+      "title": "Digital Image Processing Using MATLAB"
+    },
+    {
+      "title_id": "T1808",
+      "title": "Digital Image Processing"
+    },
+    {
+      "title_id": "T1812",
+      "title": "Digital Image Processing and Analysis"
+    },
+    {
+      "title_id": "T0840",
+      "title": "Computer Vision: A Modern Approach"
+    }
+  ],
+  "notes": "Catalog lists publisher as PHI; ISBN is Pearson India. Note: author is Anil K. Jain of the image processing field (UC Davis), not to be confused with Anil K. Jain of Michigan State (pattern recognition).",
+  "catalog": {
+    "title": "Fundamentals of Digital Image Processing",
+    "authors": "Anil K Jain",
+    "publisher": "PHI Learning Private Limited",
+    "year": "2013",
+    "edition": "Indian",
+    "department": "ECE",
+    "isbn13": "9789332551916",
+    "total_copies": "28"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "title_id": "T1589",
+  "title": "Think Python: How to Think Like a Computer Scientist",
+  "authors": "Downey Allen B",
+  "verification": "verified",
+  "edition_note": "2nd edition (Python 3), O'Reilly 2015; Indian reprint ISBN 9789352134755 is listed by retailers under Shroff/O'Reilly (catalog says Wiley India). Library copy is a 2023 reprint.",
+  "sources": [
+    "https://www.oreilly.com/library/view/think-python-2nd/9781491939406",
+    "https://www.flipkart.com/think-python-2nd-like-computer-scientist/p/itmerffnvazcgsgu",
+    "https://greenteapress.com/wp/?p=46"
+  ],
+  "summary": "A beginner-friendly introduction to programming using Python 3 that focuses on thinking like a computer scientist, not just memorising syntax. Short chapters move from variables and functions through conditionals, recursion, iteration, strings, lists, dictionaries and tuples, to files and object-oriented programming, with case studies (turtle-graphics interface design, word puzzles, choosing data structures) that show how to build real programs. It ends with chapters on debugging and analysis of algorithms. The book is also freely available online under a Creative Commons licence, so you can read along on your laptop while coding.",
+  "chapters": [
+    "1. The Way of the Program",
+    "2. Variables, Expressions and Statements",
+    "3. Functions",
+    "4. Case Study: Interface Design",
+    "5. Conditionals and Recursion",
+    "6. Fruitful Functions",
+    "7. Iteration",
+    "8. Strings",
+    "9. Case Study: Word Play",
+    "10. Lists",
+    "11. Dictionaries",
+    "12. Tuples",
+    "13. Case Study: Data Structure Selection",
+    "14. Files",
+    "15. Classes and Objects",
+    "16. Classes and Functions",
+    "17. Classes and Methods",
+    "18. Inheritance",
+    "19. The Goodies",
+    "20. Debugging",
+    "21. Analysis of Algorithms"
+  ],
+  "key_topics": [
+    "Variables, expressions and functions",
+    "Conditionals and recursion",
+    "Loops and iteration",
+    "Strings and string methods",
+    "Lists, dictionaries and tuples",
+    "File handling",
+    "Classes, objects and inheritance",
+    "Debugging strategies",
+    "Basic algorithm analysis"
+  ],
+  "prerequisites": [
+    "None — suitable for complete beginners",
+    "Basic school mathematics"
+  ],
+  "difficulty": "Beginner",
+  "subjects_served": [
+    "Problem Solving and Python Programming",
+    "Python Programming",
+    "Python Programming Laboratory",
+    "Introduction to Programming"
+  ],
+  "best_for": "First-year students of any branch starting Python, and anyone who wants to learn to code properly before DSA or machine learning.",
+  "hook": "Programming isn't about typing code — it's about thinking clearly, and Python is the friendliest place to learn that.",
+  "mood_tags": [
+    "beginner-friendly",
+    "classic",
+    "hands-on",
+    "first-year"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Recursion: a function that calls itself",
+      "reel_angle": "Draw a fractal tree with turtle graphics where each branch calls the same function — watch it grow on screen."
+    },
+    {
+      "concept": "Dictionaries make lookups instant",
+      "reel_angle": "Count word frequencies in a whole novel in five lines of Python and show the top 10 words."
+    },
+    {
+      "concept": "Aliasing: two names, one list",
+      "reel_angle": "Set b = a, change b, and watch a change too — then fix it with a copy. A classic beginner 'gotcha'."
+    },
+    {
+      "concept": "Debugging is detective work",
+      "reel_angle": "Show a buggy program, form a hypothesis, add one print, find the culprit — in 30 seconds."
+    },
+    {
+      "concept": "Word play puzzles with code",
+      "reel_angle": "Find all English words with no letter 'e' or with letters in alphabetical order using a word list — the book's own style of puzzle."
+    }
+  ],
+  "interesting_facts": [
+    "Allen B. Downey makes this book freely available under a Creative Commons licence through his Green Tea Press site.",
+    "It grew out of an earlier free book, 'How to Think Like a Computer Scientist', originally written for Java and later adapted to Python.",
+    "The 2nd edition was updated for Python 3."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T1432",
+      "title": "Python Crash Course"
+    },
+    {
+      "title_id": "T1130",
+      "title": "Introduction to Computation and Programming Using Python"
+    },
+    {
+      "title_id": "T1152",
+      "title": "Introduction to Programming in Python"
+    },
+    {
+      "title_id": "T0900",
+      "title": "Data Structures and Algorithms in Python"
+    }
+  ],
+  "notes": "Catalog lists the publisher as Wiley India; retailer data for this ISBN shows Shroff Publishers (O'Reilly imprint). Library also holds T0006 (another copy/edition of Think Python).",
+  "catalog": {
+    "title": "Think Python: How to Think Like a Computer Scientist",
+    "authors": "Downey Allen B",
+    "publisher": "Wiley India",
+    "year": "2023",
+    "edition": "Indian",
+    "department": "CSE",
+    "isbn13": "9789352134755",
+    "total_copies": "35"
+  }
+}

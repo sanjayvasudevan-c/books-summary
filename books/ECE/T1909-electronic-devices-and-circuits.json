@@ -1,0 +1,91 @@
+{
+  "title_id": "T1909",
+  "title": "Electronic Devices and Circuits",
+  "authors": "Salivahanan S; Suresh Kumar N; Vallavaraj",
+  "verification": "partial",
+  "edition_note": "Tata McGraw Hill Indian edition, 2008 (ISBN 9780070660496, probably the 2nd edition). No TOC was found for this ISBN. McGraw-Hill's page for a separate JNTU-specific version by the same authors (ISBN 0070084742) lists 8 syllabus chapters, but the general edition is longer and its chapters are not confirmed.",
+  "sources": [
+    "https://highered.mheducation.com/sites/0070084742/information_center_view0/table_of_contents.html"
+  ],
+  "summary": "A widely used Indian textbook for the first electronics course: semiconductor physics, PN and special diodes, rectifiers and regulators, BJTs and FETs, biasing, small-signal amplifiers, feedback amplifiers and oscillators. It's written by South Indian professors with Indian university exams in mind, so it has many solved numericals, step-by-step derivations, and review and objective questions after each chapter. Easier going than Millman or Boylestad, but it covers the same ground. A good main or backup text for ECE/EEE students in their first two years.",
+  "chapters": [],
+  "key_topics": [
+    "Semiconductor physics and the PN junction",
+    "Diode characteristics, Zener and special-purpose diodes",
+    "Rectifiers, filters and voltage regulators",
+    "BJT characteristics, biasing and thermal stability",
+    "FET and MOSFET characteristics",
+    "Small-signal amplifier analysis (h-parameters)",
+    "Multistage, power and tuned amplifiers",
+    "Feedback amplifiers",
+    "Oscillators (RC, LC, crystal)"
+  ],
+  "prerequisites": [
+    "12th-standard physics (current electricity, semiconductors)",
+    "Basic circuit theory"
+  ],
+  "difficulty": "Beginner",
+  "subjects_served": [
+    "Electronic Devices",
+    "Electronic Devices and Circuits",
+    "Electron Devices and Circuits",
+    "Electronic Circuits I"
+  ],
+  "best_for": "ECE/EEE students in first or second year who want a syllabus-friendly EDC book with lots of solved numericals.",
+  "hook": "A pinch of impurity in a silicon crystal - and suddenly you have every gadget on Earth.",
+  "mood_tags": [
+    "exam-saver",
+    "syllabus-aligned",
+    "problem-heavy"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Doping: how adding 1 atom in 10 crore changes everything",
+      "reel_angle": "Zoom into a silicon lattice, drop in a phosphorus atom with its extra electron, and show conductivity jumping by orders of magnitude."
+    },
+    {
+      "concept": "Zener diode as a voltage regulator",
+      "reel_angle": "Turn the input voltage knob up and down while the output stays steady at 5.1 V. That's breakdown used on purpose."
+    },
+    {
+      "concept": "Transistor as a switch vs amplifier",
+      "reel_angle": "Same BJT, two clips: driving an LED on/off from a microcontroller pin, and amplifying a mic signal. Show on the load line where each one operates."
+    },
+    {
+      "concept": "Barkhausen criterion: how an oscillator starts itself",
+      "reel_angle": "Mic-to-speaker howl as a real-life example of positive feedback with loop gain of at least 1, then show an RC phase-shift oscillator doing it on purpose."
+    }
+  ],
+  "interesting_facts": [
+    "Lead author S. Salivahanan served as Principal of SSN College of Engineering, Chennai, and has co-written several standard Indian electronics textbooks, including books on digital circuits and DSP."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T2320",
+      "title": "Electronic Devices and Circuit Theory"
+    },
+    {
+      "title_id": "T2080",
+      "title": "Millmans Electronic Devices and Circuits"
+    },
+    {
+      "title_id": "T2321",
+      "title": "Electronic Devices and Circuits"
+    },
+    {
+      "title_id": "T1869",
+      "title": "Electric Circuits and Electron Devices"
+    }
+  ],
+  "notes": "Chapters aren't listed because no TOC for this exact edition was found. Key topics reflect the standard EDC scope and the related JNTU edition's chapter titles.",
+  "catalog": {
+    "title": "Electronic Devices and Circuits",
+    "authors": "Salivahanan S; Suresh Kumar N; Vallavaraj",
+    "publisher": "Tata McGraw Hill Publications",
+    "year": "2008",
+    "edition": "Indian",
+    "department": "ECE",
+    "isbn13": "9780070660496",
+    "total_copies": "26"
+  }
+}

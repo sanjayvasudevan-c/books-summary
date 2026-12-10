@@ -1,0 +1,87 @@
+{
+  "title_id": "T2473",
+  "title": "Electric Circuit Analysis",
+  "authors": "Paranjothi S R",
+  "verification": "partial",
+  "edition_note": "New Age International, 4th edition, 2011 (ISBN 9788122431544), confirmed by the FOSSEE Scilab textbook-companion document for this ISBN. No table of contents was found.",
+  "sources": [
+    "https://git.fossee.in/Scilab-TBC-Uploads/.git/plain/latex/book_2879.pdf"
+  ],
+  "summary": "An Indian textbook on electric circuit analysis for the first circuits course in EEE, ECE and related branches, published by New Age International and now in its fourth edition. It's used for Circuit Theory courses at Tamil Nadu engineering colleges and covers the standard ground: DC and AC network analysis with mesh and nodal methods, network theorems, resonance, coupled circuits, three-phase circuits and transient analysis. The treatment is problem-oriented with many solved numericals. It was used for an IIT Bombay FOSSEE Scilab companion, so its worked examples can also be tried in software.",
+  "chapters": [],
+  "key_topics": [
+    "Kirchhoff's laws, mesh and nodal analysis",
+    "Network reduction and source transformation",
+    "Network theorems: Thevenin, Norton, superposition, maximum power transfer",
+    "AC circuits with phasors, power and power factor",
+    "Series and parallel resonance",
+    "Coupled circuits",
+    "Three-phase circuits and power measurement",
+    "Transient response of RL, RC and RLC circuits"
+  ],
+  "prerequisites": [
+    "Basic electricity",
+    "Calculus and complex numbers"
+  ],
+  "difficulty": "Beginner",
+  "subjects_served": [
+    "Circuit Theory",
+    "Electric Circuit Analysis",
+    "Electric Circuits and Networks"
+  ],
+  "best_for": "EEE/ECE first- and second-years who want an Indian-author circuits book with lots of solved numericals for Circuit Theory exams.",
+  "hook": "Mesh or nodal? Pick the right method and a 10-equation mess becomes a 2-line answer.",
+  "mood_tags": [
+    "exam-saver",
+    "problem-heavy",
+    "syllabus-aligned"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Mesh vs nodal: choose the method with fewer equations",
+      "reel_angle": "Same circuit solved twice: count the meshes vs the nodes first, then show the faster route winning in half the steps."
+    },
+    {
+      "concept": "Star-delta transformation",
+      "reel_angle": "Animate a bridge network that seems impossible to simplify. Convert one delta to a star and it collapses into simple series-parallel."
+    },
+    {
+      "concept": "Two-wattmeter method",
+      "reel_angle": "Show how just two wattmeters measure total three-phase power, and how their ratio gives away the power factor."
+    },
+    {
+      "concept": "RLC transient: overdamped, critically damped, underdamped",
+      "reel_angle": "Turn a resistor knob and watch the capacitor voltage go from slow creep to ringing oscillation, like car suspension."
+    }
+  ],
+  "interesting_facts": [],
+  "similar_in_library": [
+    {
+      "title_id": "T2429",
+      "title": "Circuit and Network: Analysis and Synthesis"
+    },
+    {
+      "title_id": "T2586",
+      "title": "Engineering Circuit Analysis"
+    },
+    {
+      "title_id": "T2437",
+      "title": "Circuit Theory"
+    },
+    {
+      "title_id": "T2743",
+      "title": "Schaums Outlines Electric Circuits"
+    }
+  ],
+  "notes": "The book and edition are identified, but no chapter list was found online, so chapters are empty. Key topics reflect the standard circuit-analysis scope of this kind of book and are not from a confirmed TOC.",
+  "catalog": {
+    "title": "Electric Circuit Analysis",
+    "authors": "Paranjothi S R",
+    "publisher": "New Age International Publishers",
+    "year": "2011",
+    "edition": "Indian",
+    "department": "EEE",
+    "isbn13": "9788122431544",
+    "total_copies": "25"
+  }
+}

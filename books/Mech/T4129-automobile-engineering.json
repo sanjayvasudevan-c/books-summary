@@ -1,0 +1,102 @@
+{
+  "title_id": "T4129",
+  "title": "Automobile Engineering",
+  "authors": "Jain K K; Asthana R B",
+  "verification": "partial",
+  "edition_note": "Tata McGraw-Hill, New Delhi (first published 2002; ISBN 007044529X / 9780070445291). No table of contents for this edition could be found online.",
+  "sources": [
+    "https://libmast.utm.my/Record/KOHA-OAI-TEST:388807/Details",
+    "https://sites.google.com/view/aubooks/books/mechanical/mech-sem-6-2017/me8091-automobile-engineering"
+  ],
+  "summary": "An Indian textbook on how a motor vehicle is built and how its systems work, written for mechanical and automobile engineering undergraduates. It is listed as the first prescribed textbook for Anna University's ME8091 Automobile Engineering course, so it lines up closely with what CIT students are examined on: vehicle structure and engine components, fuel supply and ignition, transmission, steering, brakes and suspension, and alternative fuels and emission control. It is a descriptive, diagram-heavy book that explains the purpose and working of each part rather than deep design calculations, which makes it good for theory answers and viva preparation.",
+  "chapters": [],
+  "key_topics": [
+    "Vehicle layout, chassis and body types",
+    "Engine components and their materials",
+    "Fuel supply systems, carburettor and fuel injection",
+    "Ignition systems and electrical equipment",
+    "Clutch, gearbox and propeller shaft",
+    "Differential and final drive",
+    "Steering geometry and steering mechanisms",
+    "Suspension systems",
+    "Braking systems",
+    "Alternative fuels and emission control"
+  ],
+  "prerequisites": [
+    "Basic thermodynamics",
+    "Internal combustion engine basics",
+    "Engineering drawing / mechanisms (helpful)"
+  ],
+  "difficulty": "Intermediate",
+  "subjects_served": [
+    "Automobile Engineering",
+    "Automotive Systems",
+    "Vehicle Technology"
+  ],
+  "best_for": "Mechanical and mechatronics students in the semester they take Automobile Engineering, especially for descriptive exam answers and viva.",
+  "hook": "Press the accelerator and a dozen clever systems start arguing about how fast you are allowed to go.",
+  "mood_tags": [
+    "exam-saver",
+    "syllabus-aligned",
+    "diagram-heavy",
+    "practical"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Why your car needs a differential",
+      "reel_angle": "Film a toy car turning a corner and show the outer wheel travels farther than the inner one; then show the differential's gears letting the two wheels spin at different speeds."
+    },
+    {
+      "concept": "Clutch: connecting a spinning engine to stopped wheels",
+      "reel_angle": "Use two spinning plates pressed together to show slip, friction and smooth engagement, then cut to the clutch pedal in a real car."
+    },
+    {
+      "concept": "Ackermann steering geometry",
+      "reel_angle": "Draw lines from both front wheels during a turn and show they meet at one point on the rear axle line, so no tyre scrubs sideways."
+    },
+    {
+      "concept": "Disc vs drum brakes",
+      "reel_angle": "Side-by-side animation: pads squeezing a disc vs shoes pushing out inside a drum, with a heat camera showing why discs cool faster."
+    },
+    {
+      "concept": "Carburettor to fuel injection",
+      "reel_angle": "Show how a carburettor uses airflow suction to draw fuel, then how an injector sprays an exact measured dose decided by a sensor-driven ECU."
+    }
+  ],
+  "interesting_facts": [
+    "Anna University lists Jain and Asthana as the first textbook for its ME8091 Automobile Engineering course, alongside Kirpal Singh's two-volume Automobile Engineering."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T3605",
+      "title": "Automobile Engineering: Automobile Engines Including Electrical and Electronic Equipment"
+    },
+    {
+      "title_id": "T3604",
+      "title": "Automobile Engineering: Automobile Chassis and Body Plus Miscellaneous Topics"
+    },
+    {
+      "title_id": "T3609",
+      "title": "Automotive Mechanics: Principles and Practices"
+    },
+    {
+      "title_id": "T3551",
+      "title": "A Textbook of Automobile Engineering"
+    },
+    {
+      "title_id": "T3580",
+      "title": "Advanced Vehicle Technology"
+    }
+  ],
+  "notes": "Book identified (authors, publisher, ISBN confirmed via a university library record). Chapter titles not found online, so chapters left empty; key topics follow the Anna University Automobile Engineering syllabus that this book is prescribed for, not a seen TOC.",
+  "catalog": {
+    "title": "Automobile Engineering",
+    "authors": "Jain K K; Asthana R B",
+    "publisher": "Tata McGraw Hill Publications",
+    "year": "2015",
+    "edition": "Indian",
+    "department": "Mech; Mctr",
+    "isbn13": "9780070445291",
+    "total_copies": "33"
+  }
+}

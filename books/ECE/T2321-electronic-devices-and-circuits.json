@@ -1,0 +1,119 @@
+{
+  "title_id": "T2321",
+  "title": "Electronic Devices and Circuits",
+  "authors": "Bell David A",
+  "verification": "verified",
+  "edition_note": "Oxford University Press India, 5th edition (first published by OUP India 2008; ISBN 9780195693409, about 1092 pp). Library copy is a 2022 reprint.",
+  "sources": [
+    "https://www.india.oup.com/product/electronic-devices-and-circuits-9780195693409"
+  ],
+  "summary": "David A. Bell's Electronic Devices and Circuits is a thorough, design-oriented textbook that takes students from semiconductor basics to complete analog circuits. Each device — diodes, BJTs, FETs, op-amps, thyristors and optoelectronic devices — is explained in terms of how it works, its characteristics and parameters, and how to use it in real circuits. What sets it apart is the emphasis on designing circuits with standard-value components, so you learn to pick actual resistor and capacitor values rather than just analyse. Later chapters cover feedback amplifiers, op-amp frequency response, oscillators, active filters, voltage regulators and power amplifiers, making it useful across two or three semesters of analog electronics.",
+  "chapters": [
+    "1. Basic Semiconductor and pn Junction Theory",
+    "2. Semiconductor Diodes",
+    "3. Diode Applications",
+    "4. Bipolar Junction Transistors (BJTs)",
+    "5. BJT Biasing",
+    "6. AC Analysis of BJT Circuits",
+    "7. Fabrication of Semiconductor Devices and Integrated Circuits",
+    "8. BJT Specifications and Performance",
+    "9. Field Effect Transistors",
+    "10. FET Biasing",
+    "11. AC Analysis of FET Circuits",
+    "12. Small Signal Amplifiers",
+    "13. Amplifiers with Negative Feedback",
+    "14. IC Operational Amplifiers and Basic Op-Amp Circuits",
+    "15. Operational Amplifier Frequency Response and Compensation",
+    "16. Signal Generators",
+    "17. Active Filters",
+    "18. Linear and Switching Voltage Regulators",
+    "19. Power Amplifiers",
+    "20. Thyristors",
+    "21. Optoelectronic Devices"
+  ],
+  "key_topics": [
+    "pn junction theory and diode models",
+    "Rectifiers, clippers and clampers",
+    "BJT and FET biasing and stability",
+    "Small-signal AC analysis and h-parameters",
+    "Multistage and feedback amplifiers",
+    "Op-amp circuits and frequency compensation",
+    "Oscillators and active filters",
+    "Linear and switching regulators",
+    "Power amplifiers (Class A, B, AB)",
+    "Thyristors and optoelectronic devices"
+  ],
+  "prerequisites": [
+    "Circuit theory (KVL, KCL, Thevenin)",
+    "Basic semiconductor physics"
+  ],
+  "difficulty": "Intermediate",
+  "subjects_served": [
+    "Electronic Devices and Circuits",
+    "Electronic Circuits I and II",
+    "Analog Electronics",
+    "Linear Integrated Circuits (op-amp basics)"
+  ],
+  "best_for": "ECE/EEE/EIE students who want to actually design amplifier and power-supply circuits, not just analyse them, across their analog electronics semesters.",
+  "hook": "Picking the right resistor is where electronics stops being theory and starts being engineering.",
+  "mood_tags": [
+    "classic",
+    "design-oriented",
+    "deep-dive",
+    "lab-companion"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Standard resistor values",
+      "reel_angle": "Show a calculation giving 4.73 kΩ, then reveal you can only buy 4.7 kΩ and walk through how Bell's design method handles that in real circuits."
+    },
+    {
+      "concept": "Why BJT bias needs stabilising",
+      "reel_angle": "Heat a transistor with a hair dryer in a fixed-bias circuit and watch the operating point drift, then repeat with voltage-divider bias and see it hold steady."
+    },
+    {
+      "concept": "Negative feedback trades gain for stability",
+      "reel_angle": "Show a high-gain amplifier that distorts, then add feedback: gain drops but the output becomes clean and predictable."
+    },
+    {
+      "concept": "Switching regulators vs linear regulators",
+      "reel_angle": "Compare a hot linear regulator and a cool buck converter powering the same load, with efficiency numbers on screen."
+    },
+    {
+      "concept": "Op-amp golden rules",
+      "reel_angle": "Use the two rules (no input current, inputs at equal voltage) to solve an inverting amplifier in 10 seconds."
+    }
+  ],
+  "interesting_facts": [
+    "David A. Bell taught electronics at Lambton College in Ontario, Canada, and has written several electronics textbooks used internationally."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T2320",
+      "title": "Electronic Devices and Circuit Theory"
+    },
+    {
+      "title_id": "T2080",
+      "title": "Millmans Electronic Devices and Circuits"
+    },
+    {
+      "title_id": "T1909",
+      "title": "Electronic Devices and Circuits"
+    },
+    {
+      "title_id": "T1896",
+      "title": "Electronic Devices"
+    }
+  ],
+  "notes": "",
+  "catalog": {
+    "title": "Electronic Devices and Circuits",
+    "authors": "Bell David A",
+    "publisher": "Oxford University Press",
+    "year": "2022",
+    "edition": "Indian",
+    "department": "ECE; EEE",
+    "isbn13": "9780195693409",
+    "total_copies": "29"
+  }
+}

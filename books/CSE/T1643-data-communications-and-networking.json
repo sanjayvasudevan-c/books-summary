@@ -1,0 +1,144 @@
+{
+  "title_id": "T1643",
+  "title": "Data Communications and Networking",
+  "authors": "Forouzan Behrouz A; Fegan Sophia Chu",
+  "verification": "verified",
+  "edition_note": "Tata McGraw-Hill Indian edition (library: 2010, ISBN 9780070499355), which credits Sophia Chung Fegan; this matches the 4th edition (McGraw-Hill 2007). Chapter list from the publisher's 4th-edition TOC. The ISBN-to-edition match is inferred from the date and co-author; the 5th edition (2012) is restructured.",
+  "sources": [
+    "https://highered.mheducation.com/sites/0072967757/information_center_view0/table_of_contents.html",
+    "https://highered.mheducation.com/sites/0072967757/information_center_view0"
+  ],
+  "summary": "Forouzan's Data Communications and Networking is the most popular first networking textbook in Indian engineering colleges, known for its many clear figures. It follows the layered model from the bottom up: signals, digital and analog transmission, multiplexing, media and switching at the physical layer; error control, data link protocols, multiple access, Ethernet, wireless LANs, cellular and SONET at the data link layer; IP addressing, IPv4/IPv6, ARP/ICMP and routing at the network layer; UDP, TCP, SCTP and congestion control at the transport layer; then DNS, email, FTP, HTTP, SNMP and multimedia, finishing with cryptography and network security. It is very readable and suits students meeting networking for the first time.",
+  "chapters": [
+    "Part 1: Overview",
+    "1. Introduction",
+    "2. Network Models",
+    "Part 2: Physical Layer and Media",
+    "3. Data and Signals",
+    "4. Digital Transmission",
+    "5. Analog Transmission",
+    "6. Bandwidth Utilization: Multiplexing and Spreading",
+    "7. Transmission Media",
+    "8. Switching",
+    "9. Using Telephone and Cable Networks for Data Transmission",
+    "Part 3: Data Link Layer",
+    "10. Error Detection and Correction",
+    "11. Data Link Control",
+    "12. Multiple Access",
+    "13. Wired LANs: Ethernet",
+    "14. Wireless LANs",
+    "15. Connecting LANs, Backbone Networks, and Virtual LANs",
+    "16. Wireless WANs: Cellular Telephone and Satellite Networks",
+    "17. SONET/SDH",
+    "18. Virtual-Circuit Networks: Frame Relay and ATM",
+    "Part 4: Network Layer",
+    "19. Network Layer: Logical Addressing",
+    "20. Network Layer: Internet Protocol",
+    "21. Network Layer: Address Mapping, Error Reporting, and Multicasting",
+    "22. Network Layer: Delivery, Forwarding, and Routing",
+    "Part 5: Transport Layer",
+    "23. Process-to-Process Delivery: UDP, TCP, and SCTP",
+    "24. Congestion Control and Quality of Service",
+    "Part 6: Application Layer",
+    "25. Domain Name System",
+    "26. Remote Logging, Electronic Mail, and File Transfer",
+    "27. WWW and HTTP",
+    "28. Network Management: SNMP",
+    "29. Multimedia",
+    "Part 7: Security",
+    "30. Cryptography",
+    "31. Network Security",
+    "32. Security in the Internet: IPSec, SSL/TLS, PGP, VPN, and Firewalls"
+  ],
+  "key_topics": [
+    "OSI and TCP/IP models",
+    "Line coding, modulation and multiplexing",
+    "Transmission media and switching",
+    "CRC, Hamming code and checksums",
+    "Stop-and-wait, Go-Back-N and Selective Repeat",
+    "CSMA/CD, CSMA/CA and Ethernet",
+    "IPv4 addressing, subnetting and IPv6",
+    "Routing (distance vector, link state)",
+    "TCP, UDP and congestion control",
+    "DNS, HTTP, email and network security"
+  ],
+  "prerequisites": [
+    "Basic computer fundamentals",
+    "Binary number systems",
+    "Some programming (helpful for socket labs)"
+  ],
+  "difficulty": "Beginner",
+  "subjects_served": [
+    "Computer Networks",
+    "Data Communications and Networking",
+    "Data Communication",
+    "Network Security (intro)"
+  ],
+  "best_for": "CSE/IT/ECE students meeting networking for the first time, and anyone revising subnetting and protocols for placement interviews.",
+  "hook": "Your message crosses dozens of machines in milliseconds, and each one only reads the envelope meant for it.",
+  "mood_tags": [
+    "classic",
+    "beginner-friendly",
+    "exam-saver",
+    "interview-prep"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Encapsulation: envelopes inside envelopes",
+      "reel_angle": "Wrap a letter (data) in a TCP envelope, then an IP envelope, then an Ethernet envelope, and unwrap them layer by layer at the receiver."
+    },
+    {
+      "concept": "Subnetting in 30 seconds",
+      "reel_angle": "Take 192.168.1.0/24, split it into four /26 subnets live on a whiteboard, and show the host ranges."
+    },
+    {
+      "concept": "TCP three-way handshake",
+      "reel_angle": "Act out SYN, SYN-ACK, ACK between two people, then show the same exchange in a Wireshark capture."
+    },
+    {
+      "concept": "CRC catches transmission errors",
+      "reel_angle": "Flip one bit in a frame and show the receiver's CRC remainder turning non-zero, flagging the error."
+    },
+    {
+      "concept": "DNS: the internet's phonebook",
+      "reel_angle": "Type a website name and trace the lookup from your laptop to a root server, TLD server and the site's own name server."
+    }
+  ],
+  "interesting_facts": [
+    "Behrouz Forouzan taught at De Anza College in California and also wrote the companion 'TCP/IP Protocol Suite', which the library also holds.",
+    "Forouzan's books are known for their very large number of figures; the visual style is a big reason they are popular with first-time learners."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T0806",
+      "title": "Computer Networks"
+    },
+    {
+      "title_id": "T1641",
+      "title": "Computer Networking: A Top Down Approach Featuring the Internet"
+    },
+    {
+      "title_id": "T0809",
+      "title": "Computer Networks: A Systems Approach"
+    },
+    {
+      "title_id": "T1545",
+      "title": "TCP/IP: Protocol Suite"
+    },
+    {
+      "title_id": "T1647",
+      "title": "Data Communications and Networking"
+    }
+  ],
+  "notes": "Edition inferred (see edition_note).",
+  "catalog": {
+    "title": "Data Communications and Networking",
+    "authors": "Forouzan Behrouz A; Fegan Sophia Chu",
+    "publisher": "Tata McGraw Hill Publications",
+    "year": "2010",
+    "edition": "Indian",
+    "department": "CSE; CSBS",
+    "isbn13": "9780070499355",
+    "total_copies": "28"
+  }
+}

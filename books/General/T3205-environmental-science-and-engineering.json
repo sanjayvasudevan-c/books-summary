@@ -1,0 +1,87 @@
+{
+  "title_id": "T3205",
+  "title": "Environmental Science and Engineering",
+  "authors": "Ravikrishnan A",
+  "verification": "unverified",
+  "edition_note": "Sri Krishna (Sri Krishna Hi-Tech Publishing), Chennai, 2012 printing, ISBN 9788190890809. Written for the Anna University Environmental Science and Engineering course (2008/2013 regulations); contents page not found online.",
+  "sources": [],
+  "summary": "A Chennai-published textbook by A. Ravikrishnan for the compulsory Environmental Science and Engineering course taken by all Anna University-affiliated engineering students. Books for this course follow the five syllabus units: environment, ecosystems and biodiversity; environmental pollution; natural resources; social issues and the environment; and human population and the environment. It is written in simple, exam-ready language with definitions, diagrams and short-answer material, which makes it popular for quick preparation. Good for students from any branch, since this paper is common to all departments.",
+  "chapters": [],
+  "key_topics": [
+    "Ecosystems, food chains and energy flow",
+    "Biodiversity and its conservation",
+    "Air, water, soil, noise and thermal pollution",
+    "Solid waste management",
+    "Natural resources: forest, water, mineral, food, energy",
+    "Sustainable development and rainwater harvesting",
+    "Climate change, acid rain and ozone depletion",
+    "Environmental laws and acts in India",
+    "Population growth and human health"
+  ],
+  "prerequisites": [
+    "Higher-secondary biology/chemistry basics (helpful, not required)"
+  ],
+  "difficulty": "Beginner",
+  "subjects_served": [
+    "Environmental Science and Engineering",
+    "Environmental Studies"
+  ],
+  "best_for": "Students of any branch preparing for the common Environmental Science and Engineering paper — especially for quick revision before internals and semesters.",
+  "hook": "Every engineer builds something — this subject asks what it costs the planet.",
+  "mood_tags": [
+    "exam-saver",
+    "quick-revision",
+    "common-paper",
+    "eye-opening"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Biomagnification: toxins get more concentrated as you move up the food chain",
+      "reel_angle": "Show a pesticide count climbing from plankton to fish to bird with numbers stacking up on screen."
+    },
+    {
+      "concept": "Rainwater harvesting — mandatory for buildings in Tamil Nadu since the early 2000s",
+      "reel_angle": "Show a rooftop, pipe and recharge pit, then the groundwater rise it caused in Chennai."
+    },
+    {
+      "concept": "Ozone hole vs greenhouse effect — two different problems people mix up",
+      "reel_angle": "Split screen: CFCs eating the UV shield up high vs CO2 trapping heat down low."
+    },
+    {
+      "concept": "India is one of the world's megadiverse countries with several biodiversity hotspots (including the Western Ghats)",
+      "reel_angle": "Map reel zooming into the Western Ghats with species counts popping up."
+    }
+  ],
+  "interesting_facts": [
+    "Environmental studies became a compulsory course for undergraduates in India following a Supreme Court direction in the M.C. Mehta case, which is why every engineering branch takes this paper."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T0086",
+      "title": "Environmental Science and Engineering"
+    },
+    {
+      "title_id": "T4222",
+      "title": "Textbook of Environmental Studies for Undergraduate Courses"
+    },
+    {
+      "title_id": "T4223",
+      "title": "Perspective in Environmental Studies"
+    },
+    {
+      "title_id": "T0118",
+      "title": "Introduction to Environmental Engineering and Science"
+    }
+  ],
+  "notes": "Local exam-oriented publication with no reliable online contents (search results were spam PDF pages). Chapters left empty; topics follow the standard Anna University Environmental Science and Engineering units, not a confirmed TOC.",
+  "catalog": {
+    "title": "Environmental Science and Engineering",
+    "authors": "Ravikrishnan A",
+    "publisher": "Sri Krishna",
+    "year": "2012",
+    "edition": "Indian",
+    "department": "General; Chemistry; Management",
+    "isbn13": "9788190890809",
+    "total_copies": "62"
+  }
+}

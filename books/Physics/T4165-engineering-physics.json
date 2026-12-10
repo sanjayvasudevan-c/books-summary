@@ -1,0 +1,110 @@
+{
+  "title_id": "T4165",
+  "title": "Engineering Physics",
+  "authors": "Rajendran V",
+  "verification": "partial",
+  "edition_note": "The chapters below are from the Tata McGraw Hill 2008 Anna University edition, ISBN 9780070261037 (27 chapters plus appendices, about 625 pages). The library ISBN (9780071070140) is different, so the library copy may be a reprint or variant of this edition.",
+  "sources": [
+    "https://www.uread.com/book/engineering-physics-v-rajendran/9780070261037",
+    "https://tbc-python.fossee.in/book-details/419"
+  ],
+  "summary": "A first-year engineering physics textbook by V. Rajendran, written for Anna University students and published by Tata McGraw Hill. It covers a very wide range: properties of matter (elasticity, viscosity), sound and ultrasonics with non-destructive testing, optics including lasers and fibre optics, solid-state physics and semiconductors, and modern engineering materials such as superconductors, magnetic and dielectric materials, shape memory alloys and nanomaterials. Because it closely follows the Anna University first-year physics syllabus, each unit maps neatly onto the exam units, with solved problems and short-answer questions.",
+  "chapters": [
+    "1. Elasticity",
+    "2. Viscosity",
+    "4. Acoustics",
+    "5. Ultrasonics",
+    "6. Non Destructive Testing",
+    "7. Interference",
+    "8. Polarisation",
+    "9. Photoelasticity",
+    "11. Laser",
+    "12. Fibre Optics",
+    "13. Crystal Structure",
+    "14. Waves and Particles",
+    "16. Electron Theory of Solids",
+    "17. Statistics and Band Theory of Solids",
+    "18. Transport Properties of Semiconductors",
+    "20. Magnetic Materials",
+    "21. Dielectric Materials"
+  ],
+  "key_topics": [
+    "Elasticity and moduli",
+    "Ultrasonics and non-destructive testing",
+    "Interference, polarisation and photoelasticity",
+    "Lasers and fibre optics",
+    "Crystal structure",
+    "Quantum ideas: waves and particles",
+    "Band theory and semiconductors",
+    "Superconducting, magnetic and dielectric materials",
+    "Shape memory alloys, metallic glasses and biomaterials",
+    "Nanomaterials and nanodevices"
+  ],
+  "prerequisites": [
+    "Class 12 physics",
+    "Basic calculus"
+  ],
+  "difficulty": "Beginner",
+  "subjects_served": [
+    "Engineering Physics",
+    "Physics for Engineers",
+    "Materials Science"
+  ],
+  "best_for": "First-year Anna University students who want one book covering every physics unit, from ultrasonics to nanomaterials.",
+  "hook": "From bats' echolocation to metals that remember their shape, first-year physics is stranger than it looks.",
+  "mood_tags": [
+    "exam-saver",
+    "syllabus-aligned",
+    "wide-coverage"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Shape memory alloys",
+      "reel_angle": "Bend a nitinol wire out of shape, dip it in hot water, and it springs back to its original form. Explain the martensite to austenite change in one line."
+    },
+    {
+      "concept": "Ultrasonic flaw detection",
+      "reel_angle": "Show a probe sending sound pulses into a steel block. An echo arriving early reveals a hidden crack, the same idea as a pregnancy scan."
+    },
+    {
+      "concept": "Photoelasticity",
+      "reel_angle": "Squeeze a clear plastic part between crossed polarisers and rainbow fringes appear wherever stress is concentrated. Engineers use this to find weak spots."
+    },
+    {
+      "concept": "Superconductor levitation",
+      "reel_angle": "Show a magnet floating above a liquid-nitrogen-cooled superconductor (the Meissner effect) and link it to maglev trains."
+    }
+  ],
+  "interesting_facts": [
+    "The book's chapter list was used by the FOSSEE (IIT Bombay) Textbook Companion project, which converts solved textbook examples into open-source Python/Scilab code."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T4161",
+      "title": "Engineering Physics"
+    },
+    {
+      "title_id": "T4157",
+      "title": "Engineering Physics"
+    },
+    {
+      "title_id": "T4160",
+      "title": "Engineering Physics"
+    },
+    {
+      "title_id": "T4184",
+      "title": "Kittels Introduction to Solid State Physics"
+    }
+  ],
+  "notes": "The source page skipped chapters 3, 10, 15 and 19, so they are left out here. Going by the publisher's coverage list, they probably cover vacuum techniques, optical instruments, classification of solids and superconducting materials, but this is not confirmed. Later chapters (22-27) on newer materials and nanotechnology are known only from the coverage summary.",
+  "catalog": {
+    "title": "Engineering Physics",
+    "authors": "Rajendran V",
+    "publisher": "Tata McGraw Hill Publications",
+    "year": "2008",
+    "edition": "Indian",
+    "department": "Physics",
+    "isbn13": "9780071070140",
+    "total_copies": "25"
+  }
+}
