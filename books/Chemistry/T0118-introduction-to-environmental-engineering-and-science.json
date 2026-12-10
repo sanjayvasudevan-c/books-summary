@@ -1,0 +1,111 @@
+{
+  "title_id": "T0118",
+  "title": "Introduction to Environmental Engineering and Science",
+  "authors": "Masters Gilbert M; Ela Wendell P",
+  "verification": "verified",
+  "edition_note": "PHI Learning Indian reprint (2009, ISBN 9788120336919) of the 3rd edition (Pearson Prentice Hall, 2008). Chapters from Pearson's 3rd-edition listing.",
+  "sources": [
+    "https://www.pearson.com/us/higher-education/program/Masters-Introduction-to-Environmental-Engineering-and-Science-3rd-Edition/PGM28340.html"
+  ],
+  "summary": "A well-known introductory environmental engineering textbook that treats pollution problems quantitatively rather than descriptively. It starts with the tools — mass and energy balances, environmental chemistry, growth mathematics and risk assessment — and then applies them to water pollution, water and wastewater treatment, air pollution, global atmospheric change (climate and ozone) and solid waste management. Every topic is backed by worked numerical examples, so students learn to estimate things like how much oxygen a river loses downstream of a sewage outfall or how a pollutant disperses from a chimney. It is more engineering-heavy than the usual environmental studies book and great for students who want real numbers.",
+  "chapters": [
+    "1. Mass and Energy Transfer",
+    "2. Environmental Chemistry",
+    "3. Mathematics for Growth",
+    "4. Risk Assessment",
+    "5. Water Pollution",
+    "6. Water Quality Control",
+    "7. Air Pollution",
+    "8. Global Atmospheric Change",
+    "9. Solid Waste Management and Resource Recovery"
+  ],
+  "key_topics": [
+    "Mass balance, steady state and reactor models",
+    "Environmental chemistry: pH, carbonate system, gas solubility",
+    "Exponential and logistic growth, population and resources",
+    "Toxicology and risk assessment",
+    "BOD, DO sag curve and river pollution",
+    "Drinking water and wastewater treatment",
+    "Air pollutants, dispersion and control",
+    "Climate change and ozone depletion",
+    "Solid waste, landfills, recycling and composting"
+  ],
+  "prerequisites": [
+    "Basic chemistry",
+    "Calculus (differential equations)",
+    "Basic physics"
+  ],
+  "difficulty": "Intermediate",
+  "subjects_served": [
+    "Environmental Science and Engineering",
+    "Environmental Engineering",
+    "Air Pollution and Control",
+    "Water and Wastewater Engineering"
+  ],
+  "best_for": "Students who want a numbers-driven understanding of environmental engineering beyond the first-year EVS paper, especially civil, chemical and mechanical branches.",
+  "hook": "Pollution is just a mass balance that went wrong — and engineers can fix maths.",
+  "mood_tags": [
+    "classic",
+    "quantitative",
+    "deep-dive",
+    "green-tech"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "The oxygen sag curve",
+      "reel_angle": "Follow a river downstream of a sewage outfall on a graph: dissolved oxygen dips, hits a critical low where fish die, then slowly recovers."
+    },
+    {
+      "concept": "Doubling time with the rule of 70",
+      "reel_angle": "Show that anything growing at 7 percent a year doubles in about 10 years, and apply it to India's electricity demand or city waste."
+    },
+    {
+      "concept": "Box model for city air pollution",
+      "reel_angle": "Draw an invisible box over a city, add emissions and wind, and estimate why winter inversions trap smog over Delhi."
+    },
+    {
+      "concept": "Carbonate chemistry and ocean acidification",
+      "reel_angle": "Bubble CO2 through water with a pH indicator and watch the colour change, then connect it to oceans absorbing CO2."
+    },
+    {
+      "concept": "Landfill vs recycling energy maths",
+      "reel_angle": "Compare the energy to make an aluminium can from ore versus recycling it — recycling saves the vast majority."
+    }
+  ],
+  "interesting_facts": [
+    "Gilbert M. Masters was a long-time professor of civil and environmental engineering at Stanford University; Wendell P. Ela of the University of Arizona joined him as co-author for the 3rd edition."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T0077",
+      "title": "Environmental Engineering Science"
+    },
+    {
+      "title_id": "T0081",
+      "title": "Environmental Pollution Control Engineering"
+    },
+    {
+      "title_id": "T3205",
+      "title": "Environmental Science and Engineering"
+    },
+    {
+      "title_id": "T0086",
+      "title": "Environmental Science and Engineering"
+    },
+    {
+      "title_id": "T4223",
+      "title": "Perspective in Environmental Studies"
+    }
+  ],
+  "notes": "",
+  "catalog": {
+    "title": "Introduction to Environmental Engineering and Science",
+    "authors": "Masters Gilbert M; Ela Wendell P",
+    "publisher": "PHI Learning Private Limited",
+    "year": "2009",
+    "edition": "Indian",
+    "department": "Chemistry; S&H",
+    "isbn13": "9788120336919",
+    "total_copies": "28"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "title_id": "T3542",
+  "title": "Theory of Machines: A Textbook for Engineering Students",
+  "authors": "Bevan Thomas",
+  "verification": "verified",
+  "edition_note": "Indian reprint by CBS Publishers (ISBN 81-239-0874-1 / 9788123908748, matching the library copy) of the 3rd edition (Longmans, Green and Co., 1956). The chapter list matches ProofWiki's record of the 3rd edition and the FOSSEE textbook-companion listing for this ISBN.",
+  "sources": [
+    "https://proofwiki.org/wiki/Book:Thomas_Bevan/The_Theory_of_Machines/Third_Edition",
+    "https://tbc-python.fossee.in/book-details/870/"
+  ],
+  "summary": "A British classic first published in 1939 and still reprinted in India for its clear, problem-based treatment of mechanisms and machine dynamics. It covers the whole Theory of Machines course: simple mechanisms, velocity and acceleration analysis, lower-pair mechanisms, valve gears, friction, belt, rope and chain drives, brakes and dynamometers, cams, gears and gear trains, turning-moment diagrams and flywheels, governors, balancing and vibrations. The units are old-fashioned in places, but its worked examples and graphical methods are still very good for building intuition.",
+  "chapters": [
+    "1. Definitions. Simple Mechanisms",
+    "2. Motion. Inertia",
+    "3. Velocity and Acceleration",
+    "4. Mechanisms with Lower Pairs",
+    "5. Valve Diagrams and Valve Gears",
+    "6. Friction",
+    "7. Belt, Rope and Chain Drives",
+    "8. Brakes and Dynamometers",
+    "9. Cams",
+    "10. Toothed Gearing",
+    "11. Gear Trains",
+    "12. Dynamics of Machines. Turning Moment. The Flywheel",
+    "13. Governors",
+    "14. Balancing",
+    "15. Vibrations"
+  ],
+  "key_topics": [
+    "Kinematic pairs, chains and inversions",
+    "Velocity and acceleration diagrams (including Coriolis component)",
+    "Straight-line and steering mechanisms",
+    "Friction, clutches and bearings",
+    "Belt and chain drives",
+    "Brakes and dynamometers",
+    "Cam profiles and follower motion",
+    "Gear tooth geometry and epicyclic gear trains",
+    "Flywheels and governors",
+    "Balancing of rotating/reciprocating masses and vibrations"
+  ],
+  "prerequisites": [
+    "Engineering Mechanics",
+    "Engineering Drawing (for graphical methods)"
+  ],
+  "difficulty": "Intermediate",
+  "subjects_served": [
+    "Kinematics of Machinery",
+    "Dynamics of Machinery",
+    "Theory of Machines",
+    "Mechanisms and Machine Dynamics"
+  ],
+  "best_for": "Mech/Mechatronics students who want classic graphical methods and tough worked problems for Kinematics and Dynamics of Machinery.",
+  "hook": "A textbook from 1939 that still explains gears, cams and governors as clearly as any newer one.",
+  "mood_tags": [
+    "classic",
+    "vintage",
+    "problem-heavy"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Four-bar chain inversions",
+      "reel_angle": "Fix a different link of the same four-bar chain each time and get a crank-rocker, a double-crank, or a double-rocker. One chain gives several different machines."
+    },
+    {
+      "concept": "Epicyclic gear trains",
+      "reel_angle": "Lock the sun, ring or carrier in turn and get three different speed ratios from one gear set. This is how automatic gearboxes and bicycle hub gears work."
+    },
+    {
+      "concept": "Flywheel smoothing an engine",
+      "reel_angle": "Plot the jagged turning-moment diagram of a single-cylinder engine, then show the flywheel storing energy in the peaks and releasing it in the dips."
+    },
+    {
+      "concept": "The centrifugal governor",
+      "reel_angle": "Show a Watt governor's balls flying outward as speed rises and closing the steam valve. It is one of the earliest feedback control systems."
+    },
+    {
+      "concept": "Why car wheels get balancing weights",
+      "reel_angle": "Spin an unbalanced wheel and watch it shake, add a small clip-on weight at the right angle, and it runs smoothly."
+    }
+  ],
+  "interesting_facts": [
+    "The first edition appeared in 1939, the second in 1943 and the third in 1956, which is the version still reprinted in India.",
+    "The FOSSEE project at IIT Bombay has converted the book's solved examples into Python code as a 'Textbook Companion'."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T4140",
+      "title": "Theory of Machines"
+    },
+    {
+      "title_id": "T3538",
+      "title": "Kinematics and Dynamics of Machinery"
+    },
+    {
+      "title_id": "T4141",
+      "title": "Theory of Machines"
+    },
+    {
+      "title_id": "T3539",
+      "title": "Mechanics of Machines"
+    }
+  ],
+  "notes": "The FOSSEE page lists the publisher as 'Dorling', but the ISBN matches the CBS reprint held by the library.",
+  "catalog": {
+    "title": "Theory of Machines: A Textbook for Engineering Students",
+    "authors": "Bevan Thomas",
+    "publisher": "CBS Publishers",
+    "year": "2005",
+    "edition": "Indian",
+    "department": "Mctr; Mech",
+    "isbn13": "9788123908748",
+    "total_copies": "23"
+  }
+}

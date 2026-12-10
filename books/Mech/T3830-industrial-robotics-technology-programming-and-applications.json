@@ -1,0 +1,129 @@
+{
+  "title_id": "T3830",
+  "title": "Industrial Robotics: Technology Programming and Applications",
+  "authors": "Groover Mikell P",
+  "verification": "verified",
+  "edition_note": "Tata McGraw Hill Special Indian Edition (ISBN 9780070265097). The 20-chapter, 7-part structure matches the original 1986 McGraw-Hill book by Groover, Weiss, Nagel and Odrey; the Indian edition was adapted with Ashish Dutta.",
+  "sources": [
+    "https://www.glbitm.org/library/img/bookstock/Industrial Robotics.pdf",
+    "https://lib.ecu.edu/catalog-preview/catalog/222524"
+  ],
+  "summary": "A classic textbook on robots as they are actually used in factories, rather than robots as a pure maths problem. It starts with the anatomy of an industrial robot (arm configurations, joints, drives, work envelope), then covers control systems, end effectors, sensors and machine vision. Later parts teach robot programming (lead-through and textual languages), how to design a robot work cell, how to justify a robot economically, and where robots are used: machine loading, welding, spray painting, assembly and inspection. It ends with implementation, safety and the social impact of automation, which makes it a well-rounded first book for Mechanical and Mechatronics students.",
+  "chapters": [
+    "Part 1: Fundamentals of Robotics",
+    "1. Introduction",
+    "2. Fundamentals of Robot Technology, Programming, and Applications",
+    "Part 2: Robot Technology: The Robot and its Peripherals",
+    "3. Control Systems and Components",
+    "4. Robot Motion Analysis and Control",
+    "5. Robot End Effectors",
+    "6. Sensors in Robotics",
+    "7. Machine Vision",
+    "Part 3: Robot Programming and Languages",
+    "8. Robot Programming",
+    "9. Robot Languages",
+    "10. Artificial Intelligence",
+    "Part 4: Applications Engineering for Manufacturing",
+    "11. Robot Cell Design and Control",
+    "12. Economic Analysis for Robotics",
+    "Part 5: Robot Applications in Manufacturing",
+    "13. Material Transfer and Machine Loading/Unloading",
+    "14. Processing Operations",
+    "15. Assembly and Inspection",
+    "Part 6: Implementation Principles and Issues",
+    "16. An Approach for Implementing Robotics",
+    "17. Safety, Training, Maintenance, and Quality",
+    "Part 7: Social Issues and the Future of Robotics",
+    "18. Social and Labor Issues",
+    "19. Robotics Technology of the Future",
+    "20. Future Applications"
+  ],
+  "key_topics": [
+    "Robot anatomy: Cartesian, cylindrical, polar, SCARA and articulated arms",
+    "Work envelope, precision, accuracy and repeatability",
+    "Drive systems and control components",
+    "Grippers and other end effectors",
+    "Robot sensors and machine vision",
+    "Lead-through and textual robot programming",
+    "Robot work cell design and interlocks",
+    "Economic justification of robots (payback period)",
+    "Applications: machine loading, welding, painting, assembly, inspection",
+    "Robot safety and implementation"
+  ],
+  "prerequisites": [
+    "Basic engineering mechanics",
+    "Introductory manufacturing processes",
+    "Basic matrices (for motion analysis)"
+  ],
+  "difficulty": "Beginner",
+  "subjects_served": [
+    "Robotics",
+    "Industrial Robotics",
+    "Robotics and Automation",
+    "Mechatronics",
+    "Computer Integrated Manufacturing"
+  ],
+  "best_for": "Mech and Mechatronics students taking Robotics who want the factory-floor view of robots before diving into heavy kinematics.",
+  "hook": "A robot arm that can't repeat the same spot to a fraction of a millimetre is just an expensive statue.",
+  "mood_tags": [
+    "classic",
+    "industry-oriented",
+    "syllabus-aligned"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Accuracy vs repeatability",
+      "reel_angle": "Throw darts: a tight cluster off-centre is high repeatability but poor accuracy. Most industrial robots are far better at repeating a point than at hitting a brand-new one, which is why teach-by-showing works."
+    },
+    {
+      "concept": "The five classic arm configurations",
+      "reel_angle": "Use animated stick-figure arms to show Cartesian, cylindrical, polar, SCARA and articulated robots, each sweeping out its own differently shaped work envelope."
+    },
+    {
+      "concept": "Lead-through programming",
+      "reel_angle": "Show an operator physically guiding a robot (or using a teach pendant) through a spray-painting path once, then the robot replaying it perfectly hundreds of times."
+    },
+    {
+      "concept": "Payback period of a robot",
+      "reel_angle": "Quick on-screen sum: robot cost divided by yearly labour and scrap savings gives the years to break even. Shows why factories buy robots for boring, dirty and dangerous jobs first."
+    },
+    {
+      "concept": "Work cell interlocks",
+      "reel_angle": "Show a robot waiting for a machine-done signal before reaching in. Without that interlock it would crash into a running machine."
+    }
+  ],
+  "interesting_facts": [
+    "The original edition was published by McGraw-Hill in 1986, when industrial robots were spreading through car factories, and it is still widely used as a textbook.",
+    "Mikell P. Groover taught industrial and systems engineering at Lehigh University and also wrote the well-known textbook 'Automation, Production Systems, and Computer-Integrated Manufacturing'.",
+    "The word 'robot' comes from Karel Capek's 1920 Czech play R.U.R., where it was linked to the word for forced labour."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T4135",
+      "title": "Introduction to Robotics Mechanics and Control"
+    },
+    {
+      "title_id": "T4029",
+      "title": "Robotics: Control Sensing Vision and Intelligence"
+    },
+    {
+      "title_id": "T4136",
+      "title": "Robotics and Control"
+    },
+    {
+      "title_id": "T4027",
+      "title": "Robotics Technology and Flexible Automation"
+    }
+  ],
+  "notes": "Chapter list taken from a library listing of the Special Indian Edition; individual chapter titles in the Dutta adaptation may have small additions (e.g. extra kinematics material) not shown in that listing.",
+  "catalog": {
+    "title": "Industrial Robotics: Technology Programming and Applications",
+    "authors": "Groover Mikell P",
+    "publisher": "Tata McGraw Hill Publications",
+    "year": "2009",
+    "edition": "Indian",
+    "department": "Mech",
+    "isbn13": "9780070265097",
+    "total_copies": "23"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "title_id": "T2400",
+  "title": "Basic Electrical Electronics and Measurement Engineering",
+  "authors": "Salivahanan S",
+  "verification": "partial",
+  "edition_note": "McGraw Hill Education (India), 2018, ISBN 9789387432406. No publisher page or table of contents was found online. The title matches Anna University's Regulation 2017 course BE8255 'Basic Electrical, Electronics and Measurement Engineering', and the description below follows that syllabus.",
+  "sources": [
+    "https://tnannauniv.blogspot.com/2017/08/be8255-basic-electrical-electronics-and.html",
+    "https://stucor.in/syllabus/s-be8255/"
+  ],
+  "summary": "A first-year textbook by S. Salivahanan whose title is identical to Anna University's BE8255 course (Regulation 2017), taken by mechanical and allied branches. That course covers five areas: circuit analysis with network theorems and three-phase supply; DC and AC machines, special motors and transformers; utilisation of electrical power (renewables, lighting, refrigerators, batteries, earthing and tariffs); electronic circuits (diodes, transistors, op-amps, ADC/DAC, 555 timer, regulators); and electrical measurement with meters, transducers and the CRO. Salivahanan is a well-known author of Tamil Nadu-oriented electronics textbooks, so the book is likely to be closely matched to the syllabus and exam pattern.",
+  "chapters": [],
+  "key_topics": [
+    "Ohm's and Kirchhoff's laws, mesh and nodal analysis",
+    "Network theorems and three-phase circuits",
+    "DC machines, induction motors and transformers",
+    "Stepper and brushless DC motors",
+    "Renewable sources, lamps, batteries and domestic tariffs",
+    "Diodes, Zener diodes and transistor amplifiers",
+    "Op-amp applications, ADC/DAC and 555 timer",
+    "Moving coil and moving iron instruments, energy meters",
+    "Transducers (RTD, strain gauge, LVDT) and the CRO"
+  ],
+  "prerequisites": [
+    "Class 12 physics (electricity and magnetism)",
+    "Basic algebra and complex numbers"
+  ],
+  "difficulty": "Beginner",
+  "subjects_served": [
+    "Basic Electrical, Electronics and Measurement Engineering",
+    "Basic Electrical and Electronics Engineering",
+    "Electrical Measurements (introductory)"
+  ],
+  "best_for": "Mechanical and allied first-year students taking the Basic Electrical, Electronics and Measurement Engineering paper.",
+  "hook": "Before you can measure the world, you need to know what your multimeter is actually doing.",
+  "mood_tags": [
+    "exam-saver",
+    "first-year-essential",
+    "syllabus-aligned"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "How your electricity bill is calculated",
+      "reel_angle": "Take a hostel room's fan, lights, laptop and AC, compute kWh per month, then apply slab tariffs to show where the money actually goes."
+    },
+    {
+      "concept": "Earthing: the third pin that saves lives",
+      "reel_angle": "Show a metal appliance with a loose live wire touching its body, with and without earthing, and where the fault current goes each time."
+    },
+    {
+      "concept": "Strain gauge: measuring stretch with resistance",
+      "reel_angle": "Bend a beam with a strain gauge glued on and show its resistance change on a meter, then show the same idea in a digital weighing scale."
+    },
+    {
+      "concept": "555 timer: the chip that blinks everything",
+      "reel_angle": "Build a blinking LED circuit, then change one resistor and watch the blink rate change."
+    },
+    {
+      "concept": "Stepper motors move in exact steps",
+      "reel_angle": "Show a 3D printer head moving exact distances as a stepper motor clicks through 200 steps per revolution."
+    }
+  ],
+  "interesting_facts": [
+    "S. Salivahanan has co-authored several widely used Indian textbooks, including 'Electronic Devices and Circuits' and 'Digital Signal Processing' with McGraw Hill."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T2388",
+      "title": "Basic Electrical and Electronics Engineering"
+    },
+    {
+      "title_id": "T2395",
+      "title": "Basic Electrical and Electronics Engineering"
+    },
+    {
+      "title_id": "T2396",
+      "title": "Basic Electrical and Electronics Engineering"
+    },
+    {
+      "title_id": "T2786",
+      "title": "Basic Electrical and Electronics Engineering"
+    }
+  ],
+  "notes": "Contents not seen; the syllabus mapping to BE8255 is inferred from the identical title and the 2018 publication date. Chapters left empty.",
+  "catalog": {
+    "title": "Basic Electrical Electronics and Measurement Engineering",
+    "authors": "Salivahanan S",
+    "publisher": "Tata McGraw Hill Publications",
+    "year": "2018",
+    "edition": "Indian",
+    "department": "EEE",
+    "isbn13": "9789387432406",
+    "total_copies": "30"
+  }
+}

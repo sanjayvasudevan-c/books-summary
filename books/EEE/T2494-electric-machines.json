@@ -1,0 +1,125 @@
+{
+  "title_id": "T2494",
+  "title": "Electric Machines",
+  "authors": "Kothari D P; Nagrath I J",
+  "verification": "verified",
+  "edition_note": "McGraw Hill Education India, 5th edition (ISBN 9789352606405, first published 2017; library copy is a 2022 printing). Chapters from the publisher's page for this ISBN.",
+  "sources": [
+    "https://www.mheducation.co.in/electric-machines-9789352606405-india",
+    "https://highered.mheducation.com/sites/0070699674/information_center_view0/salient_features.html"
+  ],
+  "summary": "One of the main Indian textbooks on electrical machines, covering magnetic circuits, transformers, the physics of electromechanical energy conversion, windings, and DC, synchronous and induction machines in depth. It goes beyond a typical first course, with chapters on fractional-kW motors, the generalized theory of machines and motor control with power converters, plus appendices on cross-field and AC commutator machines and electric drives. The treatment is rigorous and math-backed with many worked examples and university-style problems. It works as both an exam text and a reference for the whole machines sequence.",
+  "chapters": [
+    "1. Introduction",
+    "2. Magnetic Circuits and Induction",
+    "3. Transformers",
+    "4. Principle of Electromechanical Energy Conversion",
+    "5. Basic Concepts in Rotating Machines",
+    "6. Armature Windings",
+    "7. DC Machines",
+    "8. Synchronous Machines",
+    "9. Induction Machines",
+    "10. Fractional Kilowatt Motors",
+    "11. Generalized Theory of Electric Machines",
+    "12. Motor Control by Static Power Converters",
+    "Appendix I: ac Steady-State Circuit Analysis",
+    "Appendix II: Three-Phase Systems",
+    "Appendix III: Special Topics in Transformers",
+    "Appendix IV: Cross-Field Machines",
+    "Appendix V: ac Commutator Machines",
+    "Appendix VI: Resistance",
+    "Appendix VII: Table of Constants and Unit Conversion",
+    "Appendix VIII: Electric Drives"
+  ],
+  "key_topics": [
+    "Magnetic circuits, hysteresis and eddy-current loss",
+    "Transformer equivalent circuit, regulation and efficiency",
+    "Three-phase transformers and autotransformers",
+    "Energy and co-energy in electromechanical conversion",
+    "Armature windings and EMF equation",
+    "DC generator and motor characteristics, commutation",
+    "Synchronous machines: phasor diagram, regulation, V-curves",
+    "Induction motors: equivalent circuit, torque-slip, starting",
+    "Single-phase and fractional-kW motors",
+    "dq generalized machine theory and converter-fed drives"
+  ],
+  "prerequisites": [
+    "Electric circuit analysis (AC phasors, three-phase)",
+    "Basic electromagnetism",
+    "Calculus"
+  ],
+  "difficulty": "Intermediate",
+  "subjects_served": [
+    "Electrical Machines I",
+    "Electrical Machines II",
+    "DC Machines and Transformers",
+    "Synchronous and Induction Machines"
+  ],
+  "best_for": "EEE students across the two machines semesters who want one rigorous book to keep for both.",
+  "hook": "Every fan, lift and metro train runs on one trick: magnetic fields that refuse to stay still.",
+  "mood_tags": [
+    "classic",
+    "deep-dive",
+    "reference",
+    "exam-saver"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Rotating magnetic field from three stationary coils",
+      "reel_angle": "Animate three sinusoidal currents in coils 120 degrees apart and show their combined field spinning smoothly. Nothing physically rotates, yet the field does."
+    },
+    {
+      "concept": "Slip: an induction motor can never catch up",
+      "reel_angle": "Show the rotor chasing the rotating field. If it ever matched speed, induced current and torque would drop to zero, so it always runs a little behind."
+    },
+    {
+      "concept": "Transformer no-load vs full-load",
+      "reel_angle": "Show the near-constant core flux whether the load is on or off. The primary current rises only to cancel the secondary's MMF."
+    },
+    {
+      "concept": "Synchronous motor V-curves",
+      "reel_angle": "Turn the field current knob and watch the armature current dip then rise, switching from lagging to leading power factor. It's how industries correct PF."
+    },
+    {
+      "concept": "Why DC motors spark at the commutator",
+      "reel_angle": "Slow-motion clip of brushes on a commutator, linked to armature reaction and reactance voltage. Then show how interpoles fix it."
+    }
+  ],
+  "interesting_facts": [
+    "D. P. Kothari is a former Director (in charge) of IIT Delhi and Vice-Chancellor of VIT, and with I. J. Nagrath has written several standard Indian texts, including 'Modern Power System Analysis' and 'Power System Engineering'.",
+    "Earlier editions were published simply as 'Electric Machines' by Nagrath and Kothari and have been standard in Indian EEE departments for decades."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T2493",
+      "title": "Electric Machinery"
+    },
+    {
+      "title_id": "T2527",
+      "title": "Electrical Machinery Fundamentals"
+    },
+    {
+      "title_id": "T2720",
+      "title": "Principles of Electric Machines and Power Electronics"
+    },
+    {
+      "title_id": "T2602",
+      "title": "Fundamentals of Electrical Machines"
+    },
+    {
+      "title_id": "T2351",
+      "title": "A Textbook of Electrical Technology II: AC and DC Machines"
+    }
+  ],
+  "notes": "The publisher page lists only D. P. Kothari as author for this edition; the catalog lists both Kothari and Nagrath.",
+  "catalog": {
+    "title": "Electric Machines",
+    "authors": "Kothari D P; Nagrath I J",
+    "publisher": "Tata McGraw Hill Publications",
+    "year": "2022",
+    "edition": "Indian",
+    "department": "EEE",
+    "isbn13": "9789352606405",
+    "total_copies": "26"
+  }
+}

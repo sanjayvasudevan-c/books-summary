@@ -1,0 +1,100 @@
+{
+  "title_id": "T2348",
+  "title": "A Textbook of Control Systems Engineering",
+  "authors": "Nagrath I J; Gopal",
+  "verification": "partial",
+  "edition_note": "New Age International; ISBN 9788122420081 corresponds to the 4th edition of Nagrath & Gopal's 'Control Systems Engineering' (library copy dated 2012, a reprint). Later editions (5th, 6th — e.g. ISBN 9789386070111, 2016) exist. Full contents page not seen.",
+  "sources": [
+    "https://www.allbookstores.com/Control-Systems-Principles-Design-4th/9788122420081",
+    "https://www.bookswagon.com/book/control-systems-engineering-ij-nagrath/9789386070111"
+  ],
+  "summary": "One of India's best-known control systems textbooks, by I.J. Nagrath and M. Gopal. It covers both continuous-time and discrete-time systems: modelling physical systems with transfer functions, feedback, time response, stability (Routh-Hurwitz), root locus, frequency response (Bode, Nyquist), and compensator design. Later chapters move to second-course material — state variables, digital control, Lyapunov stability, nonlinear systems, optimal and adaptive/fuzzy/neural control — so the same book can serve undergraduate and postgraduate courses. Examples are drawn from electrical, mechanical and process systems, which makes it popular across EEE, ECE, EIE and Mechatronics.",
+  "chapters": [],
+  "key_topics": [
+    "Mathematical modelling and transfer functions",
+    "Block diagram reduction and signal flow graphs",
+    "Time response and steady-state error",
+    "Routh-Hurwitz stability criterion",
+    "Root locus technique",
+    "Bode plots and Nyquist criterion",
+    "Lead, lag and PID compensation",
+    "State variable analysis, controllability and observability",
+    "Digital control systems",
+    "Lyapunov stability and nonlinear systems"
+  ],
+  "prerequisites": [
+    "Engineering Mathematics (Laplace transforms, matrices)",
+    "Circuit Theory / basic mechanics",
+    "Signals and Systems (helpful)"
+  ],
+  "difficulty": "Intermediate",
+  "subjects_served": [
+    "Control Systems",
+    "Control Systems Engineering",
+    "Modern Control Theory",
+    "Digital Control",
+    "Mechatronics"
+  ],
+  "best_for": "EEE, ECE, EIE and Mechatronics students in their Control Systems course, and later for state-space and digital control electives.",
+  "hook": "Cruise control, autopilots and your AC thermostat all obey one idea: measure, compare, correct.",
+  "mood_tags": [
+    "classic",
+    "deep-dive",
+    "exam-saver",
+    "foundational"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Negative feedback: measure the output and correct the input",
+      "reel_angle": "Show a person balancing a stick on their palm — constant small corrections — then map it to a feedback block diagram."
+    },
+    {
+      "concept": "Root locus: watch the closed-loop poles move as you turn up the gain",
+      "reel_angle": "Animate poles sliding across the s-plane as gain rises, and show the system going from sluggish to oscillating to unstable."
+    },
+    {
+      "concept": "Overshoot and settling time: why a cheap thermostat makes the room too hot then too cold",
+      "reel_angle": "Plot a step response with labelled overshoot and settling time, then tune damping to fix it."
+    },
+    {
+      "concept": "Bode plot: understand a system by how it responds to different frequencies",
+      "reel_angle": "Feed slow and fast sine waves to a filter and show the output shrinking — that's the magnitude plot."
+    },
+    {
+      "concept": "PID control: Proportional, Integral, Derivative explained with a car parking",
+      "reel_angle": "P pushes toward the target, I fixes the leftover error, D brakes before overshooting — show each on a toy car."
+    }
+  ],
+  "interesting_facts": [
+    "Both authors, I.J. Nagrath and M. Gopal, are well-known Indian control engineering authors; M. Gopal also wrote 'Digital Control and State Variable Methods' and 'Modern Control System Theory', which are also in this library."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T2454",
+      "title": "Control Systems Engineering"
+    },
+    {
+      "title_id": "T2371",
+      "title": "Automatic Control Systems"
+    },
+    {
+      "title_id": "T2802",
+      "title": "Modern Control Systems"
+    },
+    {
+      "title_id": "T2462",
+      "title": "Digital Control and State Variable Methods: Conventional and Intelligent Control Systems"
+    }
+  ],
+  "notes": "Book identified by ISBN as Nagrath & Gopal's Control Systems Engineering (4th edition); one retailer page mislabels the ISBN as 'Control Systems: Principles and Design'. No full TOC found, so chapters left empty; topics come from publisher/retailer descriptions. Library also holds T1769 (same authors, likely another edition).",
+  "catalog": {
+    "title": "A Textbook of Control Systems Engineering",
+    "authors": "Nagrath I J; Gopal",
+    "publisher": "New Age International Publishers",
+    "year": "2012",
+    "edition": "Indian",
+    "department": "EEE",
+    "isbn13": "9788122420081",
+    "total_copies": "42"
+  }
+}

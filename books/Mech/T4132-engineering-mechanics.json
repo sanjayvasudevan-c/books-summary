@@ -1,0 +1,85 @@
+{
+  "title_id": "T4132",
+  "title": "Engineering Mechanics",
+  "authors": "N Janaki Manohar",
+  "verification": "unverified",
+  "edition_note": "Maruthi Publications, 2016 printing (ISBN 9789380757599). A 2016 printing most likely follows the Anna University Regulation 2013 Engineering Mechanics syllabus (GE6253), but no contents page was found.",
+  "sources": [],
+  "summary": "A locally published Engineering Mechanics textbook aimed at Anna University-affiliated first-year students. Books in this category are organised around the five syllabus units — statics of particles, equilibrium of rigid bodies, properties of surfaces and solids (centroid and moment of inertia), dynamics of particles, and friction with basic rigid body dynamics — and lean heavily on solved numericals in the university exam pattern. It suits students who want lots of worked examples with free-body diagrams before moving to heavier texts like Beer & Johnston or Hibbeler.",
+  "chapters": [],
+  "key_topics": [
+    "Resultant of forces and resolution of forces",
+    "Free-body diagrams and equilibrium",
+    "Moments, couples and support reactions",
+    "Centroid and centre of gravity",
+    "Area and mass moment of inertia",
+    "Kinematics and kinetics of particles",
+    "Work-energy and impulse-momentum",
+    "Friction: ladder, wedge and belt friction"
+  ],
+  "prerequisites": [
+    "Higher-secondary physics (Newton's laws)",
+    "Vectors and basic trigonometry",
+    "Basic calculus"
+  ],
+  "difficulty": "Beginner",
+  "subjects_served": [
+    "Engineering Mechanics",
+    "Strength of Materials (foundation)"
+  ],
+  "best_for": "First-year Mechanical, Mechatronics and Civil students who need solved Anna University-style problems before internals and semester exams.",
+  "hook": "Draw the free-body diagram right and half the problem solves itself.",
+  "mood_tags": [
+    "exam-saver",
+    "first-year",
+    "problem-practice"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Free-body diagram: isolate the object and show every force acting on it",
+      "reel_angle": "Take a ladder leaning on a wall, 'cut it out' of the scene and add the four forces one by one — the equations write themselves."
+    },
+    {
+      "concept": "Belt friction: a few turns of rope can hold a huge load",
+      "reel_angle": "Wrap a rope around a pole 1, 2, 3 times and show how the holding force multiplies exponentially (T1/T2 = e^(μθ)) — why ships tie up on bollards."
+    },
+    {
+      "concept": "Moment of inertia: why I-beams are shaped like an I",
+      "reel_angle": "Bend a ruler flat vs on its edge — same material, huge stiffness difference — then show the I-section formula."
+    },
+    {
+      "concept": "Centre of gravity of composite shapes",
+      "reel_angle": "Balance an irregular cardboard L-shape on a pencil tip at the point you calculated."
+    }
+  ],
+  "interesting_facts": [],
+  "similar_in_library": [
+    {
+      "title_id": "T4107",
+      "title": "Vector Mechanics for Engineers: Statics and Dynamics"
+    },
+    {
+      "title_id": "T3729",
+      "title": "Engineering Mechanics: Statics and Dynamics"
+    },
+    {
+      "title_id": "T3712",
+      "title": "Engineering Mechanics"
+    },
+    {
+      "title_id": "T3730",
+      "title": "Engineering Mechanics: Statics and Dynamics"
+    }
+  ],
+  "notes": "No online information found for this book (searched title, author, publisher and ISBN). Chapters left empty; topics reflect the standard Anna University Engineering Mechanics units, not a confirmed TOC.",
+  "catalog": {
+    "title": "Engineering Mechanics",
+    "authors": "N Janaki Manohar",
+    "publisher": "Maruthi Publications",
+    "year": "2016",
+    "edition": "Indian",
+    "department": "Mech; Mctr",
+    "isbn13": "9789380757599",
+    "total_copies": "63"
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "title_id": "T3536",
+  "title": "Engineering Mechanics of Solids",
+  "authors": "Popov Egor P; Balan Toad",
+  "verification": "verified",
+  "edition_note": "2nd edition (Prentice Hall 1998/1999; Indian reprint by PHI Learning, ISBN 9788120321076, ~864 pages). TOC from the Texas A&M library catalogue record of the 2nd edition.",
+  "sources": [
+    "https://libcat.library.tamu.edu/Record/in00004818650/TOC",
+    "https://library.bracu.ac.bd/vufind/Record/1075/Description"
+  ],
+  "summary": "A rigorous mechanics of solids textbook by E.P. Popov, the Berkeley professor whose books shaped how strength of materials is taught worldwide, revised with Toader Balan. It builds from stress and strain through axial loading, torsion and beam bending (including unsymmetric bending), to stress transformation, yield and fracture criteria, deflections, column buckling, energy methods and plastic limit analysis. Compared with typical Indian problem books it puts more weight on physical understanding, derivations and careful engineering reasoning. It is ideal for students who want to really understand mechanics of materials or are heading to design, structural or postgraduate work.",
+  "chapters": [
+    "1. Stress",
+    "2. Strain",
+    "3. Axial Deformation of Bars: Statically Determinate Systems",
+    "4. Axial Deformation of Bars: Statically Indeterminate Systems",
+    "5. Generalized Hooke's Law: Pressure Vessels",
+    "6. Torsion",
+    "7. Beam Statics",
+    "8. Symmetric Beam Bending",
+    "9. Unsymmetric (Skew) Beam Bending",
+    "10. Shear Stresses in Beams",
+    "11. Stress and Strain Transformation",
+    "12. Yield and Fracture Criteria",
+    "13. Elastic Stress Analysis",
+    "14. Beam Deflections by Direct Integration",
+    "15. Beam Deflections by the Moment-Area Method",
+    "16. Columns",
+    "17. Energy and Virtual Work",
+    "18. Classical Energy Methods",
+    "19. Elastic Analysis of Systems",
+    "20. Plastic Limit Analysis"
+  ],
+  "key_topics": [
+    "Stress and strain tensors",
+    "Statically indeterminate axial problems",
+    "Generalized Hooke's law and pressure vessels",
+    "Torsion of circular and thin-walled sections",
+    "Symmetric and unsymmetric bending",
+    "Stress transformation and Mohr's circle",
+    "Yield criteria (Tresca, von Mises) and fracture",
+    "Beam deflection: integration and moment-area methods",
+    "Column buckling",
+    "Energy methods, virtual work and plastic limit analysis"
+  ],
+  "prerequisites": [
+    "Engineering Mechanics (statics)",
+    "Engineering Mathematics (calculus, differential equations)",
+    "Basic linear algebra"
+  ],
+  "difficulty": "Advanced",
+  "subjects_served": [
+    "Strength of Materials",
+    "Mechanics of Solids",
+    "Advanced Strength of Materials",
+    "Design of Machine Elements (foundation)",
+    "Structural Analysis (foundation)"
+  ],
+  "best_for": "Mechanical, Mechatronics and Civil students who want deep understanding beyond exam problems — great for toppers, design-minded students and future M.E./M.Tech aspirants.",
+  "hook": "Most books tell you the formula; Popov shows you why the material agrees with it.",
+  "mood_tags": [
+    "classic",
+    "deep-dive",
+    "rigorous"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Unsymmetric bending: load a Z or angle section straight down and it bends sideways too",
+      "reel_angle": "Push down on an aluminium angle strip and film it twisting off to one side — then show the skew-bending explanation."
+    },
+    {
+      "concept": "Von Mises yield criterion: predicting failure under combined loads",
+      "reel_angle": "Show a shaft under bending + torsion and compare the 'safe' vs 'yielding' zone on a von Mises ellipse."
+    },
+    {
+      "concept": "Pressure vessels: hoop stress is twice the longitudinal stress",
+      "reel_angle": "Overcook a sausage — it splits lengthwise, not around — because hoop stress is double."
+    },
+    {
+      "concept": "Plastic hinge: a steel beam can carry more load after it starts yielding",
+      "reel_angle": "Animate a fixed beam forming hinges one by one before collapse — the idea behind earthquake-resistant design."
+    },
+    {
+      "concept": "Energy methods find deflections without solving differential equations",
+      "reel_angle": "Use Castigliano's theorem to get a cantilever tip deflection in three lines."
+    }
+  ],
+  "interesting_facts": [
+    "Egor P. Popov (1913-2001) was a long-time professor of civil engineering at the University of California, Berkeley, and a pioneer of earthquake-resistant steel structure research.",
+    "Popov's mechanics of materials textbooks have been used for decades; this 2nd edition was revised with Toader A. Balan."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T3939",
+      "title": "Mechanics of Materials"
+    },
+    {
+      "title_id": "T3501",
+      "title": "Mechanics of Materials in SI Units"
+    },
+    {
+      "title_id": "T4065",
+      "title": "Strength of Materials: Advanced Theory and Problems"
+    },
+    {
+      "title_id": "T3532",
+      "title": "A Textbook of Strength of Materials"
+    }
+  ],
+  "notes": "Catalog spells the co-author as 'Balan Toad'; the correct name is Toader A. Balan.",
+  "catalog": {
+    "title": "Engineering Mechanics of Solids",
+    "authors": "Popov Egor P; Balan Toad",
+    "publisher": "PHI Learning Private Limited",
+    "year": "2014",
+    "edition": "Indian",
+    "department": "Mctr; Mech",
+    "isbn13": "9788120321076",
+    "total_copies": "36"
+  }
+}

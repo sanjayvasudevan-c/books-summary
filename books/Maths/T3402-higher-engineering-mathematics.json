@@ -1,0 +1,93 @@
+{
+  "title_id": "T3402",
+  "title": "Higher Engineering Mathematics",
+  "authors": "Grewal B S",
+  "verification": "partial",
+  "edition_note": "Khanna Publishers, Delhi; library copy is a 2009 printing (ISBN 9788174091956). The book has gone through 40+ editions (a 44th edition is catalogued). Full contents page for this printing not seen.",
+  "sources": [
+    "https://krishi.icar.gov.in/ohs-2.3.1/index.php/record/view/469503"
+  ],
+  "summary": "B.S. Grewal's Higher Engineering Mathematics is probably the most widely owned maths book among Indian engineering students — a single thick volume covering nearly all the mathematics in a B.E./B.Tech programme. It spans calculus, matrices, differential equations, vector calculus, complex variables, Fourier series, Laplace, Fourier and Z-transforms, partial differential equations, numerical methods, and probability and statistics. Each topic has a short theory section followed by a large number of solved examples and exercise problems drawn from university papers. Its breadth makes it the go-to backup reference for every maths paper across all four years, and it is also used for GATE and other competitive exams.",
+  "chapters": [],
+  "key_topics": [
+    "Differential and integral calculus",
+    "Matrices, eigenvalues and eigenvectors",
+    "Ordinary and partial differential equations",
+    "Vector calculus",
+    "Complex variables and conformal mapping",
+    "Fourier series",
+    "Laplace, Fourier and Z-transforms",
+    "Numerical methods",
+    "Probability and statistics",
+    "Special functions"
+  ],
+  "prerequisites": [
+    "Higher-secondary mathematics (calculus, algebra, trigonometry)"
+  ],
+  "difficulty": "Intermediate",
+  "subjects_served": [
+    "Engineering Mathematics I-IV",
+    "Transforms and Partial Differential Equations",
+    "Numerical Methods",
+    "Probability and Statistics",
+    "GATE Engineering Mathematics"
+  ],
+  "best_for": "Any branch, any semester with a maths paper — borrow it when your class notes run out of solved examples, and again for GATE prep.",
+  "hook": "Four years of engineering maths, one brick of a book — and more solved examples than you'll ever need.",
+  "mood_tags": [
+    "classic",
+    "exam-saver",
+    "problem-practice",
+    "reference"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Fourier series: any periodic wave is a sum of sines",
+      "reel_angle": "Add sine waves one by one on screen and watch them build a square wave — the 'aha' of signal processing."
+    },
+    {
+      "concept": "Eigenvectors: directions a matrix only stretches, never turns",
+      "reel_angle": "Apply a 2x2 matrix to a grid of arrows; most rotate, but two special arrows just get longer."
+    },
+    {
+      "concept": "Newton-Raphson finds roots in a few steps",
+      "reel_angle": "Start with a rough guess for √2 and show the answer correct to 6 decimals in 3 iterations."
+    },
+    {
+      "concept": "Normal distribution shows up everywhere",
+      "reel_angle": "Plot heights or exam marks of a class and watch the bell curve appear; mention the 68-95-99.7 rule."
+    }
+  ],
+  "interesting_facts": [
+    "The book has been revised through more than forty editions by Khanna Publishers, making it one of the longest-running engineering textbooks in India."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T3337",
+      "title": "Advanced Engineering Mathematics"
+    },
+    {
+      "title_id": "T3403",
+      "title": "Higher Engineering Mathematics"
+    },
+    {
+      "title_id": "T3336",
+      "title": "Advanced Engineering Mathematics"
+    },
+    {
+      "title_id": "T3376",
+      "title": "Engineering Mathematics for Semesters I and II"
+    }
+  ],
+  "notes": "Book identified confidently, but no reliable table of contents for the 2009 printing was found online, so chapters are left empty. Key topics reflect the book's well-known broad coverage, not a checked chapter list.",
+  "catalog": {
+    "title": "Higher Engineering Mathematics",
+    "authors": "Grewal B S",
+    "publisher": "Khanna Publishers",
+    "year": "2009",
+    "edition": "Indian",
+    "department": "Maths",
+    "isbn13": "9788174091956",
+    "total_copies": "37"
+  }
+}

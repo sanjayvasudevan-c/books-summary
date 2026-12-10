@@ -1,0 +1,110 @@
+{
+  "title_id": "T0978",
+  "title": "Distributed Operating Systems",
+  "authors": "Tanenbaum Andrew S",
+  "verification": "verified",
+  "edition_note": "Pearson Education India reprint (ISBN 9788177581799) of the 1995 Prentice Hall book (original ISBN 9780132199087). There is only one edition, so the contents should match.",
+  "sources": [
+    "https://www.informit.com/store/distributed-operating-systems-9780132199087",
+    "https://find.library.upatras.gr/Record/85258/TOC?lng=en"
+  ],
+  "summary": "Tanenbaum's classic on how to make many networked computers behave like one system. It started as an expanded version of the distributed-systems part of his Modern Operating Systems. It covers communication (client-server, RPC, group communication), synchronization (clocks, mutual exclusion, elections, transactions, deadlock), processes and processor allocation, distributed file systems and distributed shared memory. Four case-study chapters then look at real research and industry systems: Amoeba, Mach, Chorus and OSF/DCE. The examples are from the 1990s, but the core ideas behind today's cloud, Kubernetes and big-data systems are explained here very clearly.",
+  "chapters": [
+    "1. Introduction to Distributed Systems",
+    "2. Communication in Distributed Systems",
+    "3. Synchronization in Distributed Systems",
+    "4. Processes and Processors in Distributed Systems",
+    "5. Distributed File Systems",
+    "6. Distributed Shared Memory",
+    "7. Case Study I: Amoeba",
+    "8. Case Study II: Mach",
+    "9. Case Study III: Chorus",
+    "10. Case Study IV: DCE"
+  ],
+  "key_topics": [
+    "Transparency and design goals of distributed systems",
+    "Client-server model and remote procedure call (RPC)",
+    "Group communication",
+    "Logical clocks (Lamport) and clock synchronization",
+    "Distributed mutual exclusion and election algorithms",
+    "Atomic transactions and distributed deadlock",
+    "Threads and processor allocation",
+    "Distributed file system design",
+    "Distributed shared memory and consistency models",
+    "Microkernel case studies: Amoeba, Mach, Chorus, DCE"
+  ],
+  "prerequisites": [
+    "Operating systems basics (processes, memory, file systems)",
+    "Computer networks basics"
+  ],
+  "difficulty": "Advanced",
+  "subjects_served": [
+    "Distributed Systems",
+    "Distributed Operating Systems",
+    "Advanced Operating Systems",
+    "Cloud Computing (foundations)"
+  ],
+  "best_for": "CSE final-years and PG students taking Distributed Systems, or anyone heading into cloud/DevOps who wants the theory behind it.",
+  "hook": "Many computers, one illusion - this book shows how that illusion is built and where it breaks.",
+  "mood_tags": [
+    "classic",
+    "deep-dive",
+    "theory-heavy"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Lamport clocks: ordering events without a shared clock",
+      "reel_angle": "Three machines exchange messages and each stamps a counter. Show how the counters give a consistent event order even when the wall clocks disagree."
+    },
+    {
+      "concept": "The bully election algorithm",
+      "reel_angle": "Act it out: the coordinator crashes, and the node with the highest ID 'bullies' its way into charge. It's how clusters pick a leader."
+    },
+    {
+      "concept": "RPC makes a network call look like a function call",
+      "reel_angle": "Split screen: a local add(2,3) next to the same call being marshalled, sent, executed and returned over the network. Then list what can go wrong."
+    },
+    {
+      "concept": "Consistency models in shared memory",
+      "reel_angle": "Two people edit the same shared doc on laggy connections. Show the difference between strict, sequential and eventual consistency."
+    }
+  ],
+  "interesting_facts": [
+    "Andrew Tanenbaum is also the creator of MINIX, the teaching operating system that inspired Linus Torvalds to write Linux.",
+    "Amoeba, one of the four case studies, was Tanenbaum's own distributed OS research project at Vrije Universiteit Amsterdam, and the Python language was first developed for it.",
+    "The book is officially out of print in the US; its ideas continue in Tanenbaum and van Steen's later book 'Distributed Systems: Principles and Paradigms'."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T0980",
+      "title": "Distributed Systems"
+    },
+    {
+      "title_id": "T0979",
+      "title": "Distributed Operating Systems: Concepts and Design"
+    },
+    {
+      "title_id": "T0594",
+      "title": "Advanced Concepts in Operating Systems: Distributed Database and Multiprocessor Operating Systems"
+    },
+    {
+      "title_id": "T0567",
+      "title": "Distributed Computing"
+    },
+    {
+      "title_id": "T1261",
+      "title": "Modern Operating System"
+    }
+  ],
+  "notes": "",
+  "catalog": {
+    "title": "Distributed Operating Systems",
+    "authors": "Tanenbaum Andrew S",
+    "publisher": "",
+    "year": "2013",
+    "edition": "Indian",
+    "department": "CSE",
+    "isbn13": "9788177581799",
+    "total_copies": "26"
+  }
+}

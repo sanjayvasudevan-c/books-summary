@@ -1,0 +1,119 @@
+{
+  "title_id": "T2647",
+  "title": "Non Conventional Energy Sources",
+  "authors": "Rai G D",
+  "verification": "verified",
+  "edition_note": "Khanna Publishers, Delhi (ISBN 9788174090737). Chapter list from the 6th edition (about 713 pp); Khanna keeps the same ISBN across reprints, so the exact edition of the 2020 library copy is not certain.",
+  "sources": [
+    "https://kopykitab.com/Non-conventional-Energy-Sources-Sixth-Edition-by-G-D-Rai",
+    "https://www.kopykitab.com/Non-Conventional-Energy-Sources-eBook-By-G-D-Rai-isbn-9788174090737"
+  ],
+  "summary": "G. D. Rai's Non-Conventional Energy Sources is one of the most widely used Indian textbooks on renewable and alternative energy. It opens with an overview of energy sources, then gives solar energy five full chapters — radiation and its measurement, collectors, storage and applications — before moving to wind, biomass and biogas, geothermal and ocean energy (tidal, wave, OTEC). Later chapters cover chemical sources such as fuel cells, hydrogen, MHD generation, thermoelectric and thermionic converters and fusion, ending with energy storage, distribution and conservation. The simple style and many solved examples make it a dependable exam text for the renewable energy elective.",
+  "chapters": [
+    "1. An Introduction to Energy Sources",
+    "2. Solar Radiation and its Measurement",
+    "3. Solar Energy Collectors",
+    "4. Solar Energy Storage",
+    "5. Applications of Solar Energy",
+    "6. Wind Energy",
+    "7. Energy from Biomass",
+    "8. Geothermal Energy",
+    "9. Energy from the Oceans",
+    "10. Chemical Energy Sources",
+    "11. Hydrogen Energy",
+    "12. Magneto Hydro Dynamic (MHD) Power Generation",
+    "13. Thermo Electric Power",
+    "14. Thermionic Generation",
+    "15. Thermonuclear Fusion Energy",
+    "16. Energy Storage and Distribution",
+    "17. Energy Conservation"
+  ],
+  "key_topics": [
+    "Solar radiation geometry and measurement",
+    "Flat-plate and concentrating collectors",
+    "Solar thermal storage and applications",
+    "Wind turbine types and power extraction",
+    "Biogas plants and biomass conversion",
+    "Geothermal, tidal, wave and OTEC power",
+    "Fuel cells and hydrogen energy",
+    "MHD, thermoelectric and thermionic generation",
+    "Energy storage and conservation"
+  ],
+  "prerequisites": [
+    "Basic thermodynamics",
+    "Basic electrical engineering"
+  ],
+  "difficulty": "Beginner",
+  "subjects_served": [
+    "Renewable Energy Sources",
+    "Non-Conventional Energy Sources",
+    "Renewable Energy Systems",
+    "Energy Conservation and Management"
+  ],
+  "best_for": "EEE and mechanical students taking the renewable energy elective, and anyone starting a solar, wind or biogas project.",
+  "hook": "The sun delivers more energy to Earth in an hour than humanity uses in a year — the hard part is catching it.",
+  "mood_tags": [
+    "classic",
+    "exam-saver",
+    "green-tech",
+    "practical"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Betz limit: no wind turbine can catch all the wind",
+      "reel_angle": "Show that if a turbine stopped the air completely, no new air could flow through; the theoretical best is about 59 percent of the wind's energy."
+    },
+    {
+      "concept": "Tilting solar panels to your latitude",
+      "reel_angle": "Compare output from a flat panel and one tilted at Chennai's latitude (about 13 degrees) over a day."
+    },
+    {
+      "concept": "Biogas from cow dung",
+      "reel_angle": "Show a village biogas digester: waste goes in, methane comes out to cook food, and the leftover slurry becomes fertiliser."
+    },
+    {
+      "concept": "OTEC: power from warm and cold sea water",
+      "reel_angle": "Explain running a heat engine between warm surface water and cold deep water, and why the small temperature difference makes it tricky."
+    },
+    {
+      "concept": "Fuel cell: a battery you refuel",
+      "reel_angle": "Show hydrogen and oxygen combining in a fuel cell to make electricity with only water as exhaust."
+    }
+  ],
+  "interesting_facts": [
+    "The theoretical maximum fraction of wind energy any turbine can extract, about 16/27 (59.3 percent), is known as the Betz limit after Albert Betz, who published it in 1919."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T2782",
+      "title": "Renewable Energy Resources"
+    },
+    {
+      "title_id": "T4035",
+      "title": "Solar Energy: Principles of Thermal Collection and Storage"
+    },
+    {
+      "title_id": "T0447",
+      "title": "Renewable Energy"
+    },
+    {
+      "title_id": "T0315",
+      "title": "Fundamentals of Renewable Energy Systems"
+    },
+    {
+      "title_id": "T0467",
+      "title": "Solar Energy Utilisation"
+    }
+  ],
+  "notes": "",
+  "catalog": {
+    "title": "Non Conventional Energy Sources",
+    "authors": "Rai G D",
+    "publisher": "Khanna Publishers",
+    "year": "2020",
+    "edition": "Indian",
+    "department": "EEE",
+    "isbn13": "9788174090737",
+    "total_copies": "29"
+  }
+}

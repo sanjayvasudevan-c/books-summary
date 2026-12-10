@@ -1,0 +1,90 @@
+{
+  "title_id": "T3605",
+  "title": "Automobile Engineering: Automobile Engines Including Electrical and Electronic Equipment",
+  "authors": "Kirpaln Singh",
+  "verification": "partial",
+  "edition_note": "Standard Publishers / Standard Book House, Delhi (ISBN 9788180141249), library copy dated 2011. This is Volume 2 of Dr. Kirpal Singh's two-volume Automobile Engineering. Volume 1 covers chassis and body (also in the library as T3604). The editions are revised often and no table of contents was found.",
+  "sources": [
+    "https://textshala.com/?p=770",
+    "https://schoolchamp.net/automobile-engineering-vol-2-by-kripal-singh"
+  ],
+  "summary": "The second volume of Dr. Kirpal Singh's Automobile Engineering, one of the most widely used Indian textbooks on vehicles for both diploma and degree students. As the subtitle says, this volume deals with the engine and the vehicle's electrical and electronic systems: how the engine is built and works, how fuel, air, cooling and lubrication are supplied, how emissions are controlled, and the battery, starting, charging, ignition, lighting and electronic control equipment. It is descriptive and heavily illustrated, and it suits students who want to know what each part of a vehicle does and how it is serviced.",
+  "chapters": [],
+  "key_topics": [
+    "Engine construction and working (petrol and diesel)",
+    "Fuel supply, carburetion and fuel injection",
+    "Cooling and lubrication systems",
+    "Ignition systems",
+    "Battery, starting and charging systems",
+    "Lighting and electrical accessories",
+    "Electronic engine controls and sensors",
+    "Emissions and their control"
+  ],
+  "prerequisites": [
+    "Basic thermodynamics / IC engine cycles",
+    "Basic electrical engineering"
+  ],
+  "difficulty": "Beginner",
+  "subjects_served": [
+    "Automobile Engineering",
+    "Automotive Electrical and Electronics",
+    "IC Engines"
+  ],
+  "best_for": "Mech/Mechatronics students taking Automobile Engineering, or anyone joining a motorsport/SAE team who needs to understand engine and electrical systems.",
+  "hook": "Open the bonnet and know what every part does.",
+  "mood_tags": [
+    "practical",
+    "illustrated",
+    "classic"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Carburettor vs fuel injection",
+      "reel_angle": "Show an old carburettor that sucks fuel by venturi pressure drop next to an injector that sprays a precisely timed mist controlled by an ECU."
+    },
+    {
+      "concept": "How an alternator keeps your battery alive",
+      "reel_angle": "Spin a magnet inside coils, rectify with diodes, regulate to about 14 V, and show the headlights staying bright while the engine runs."
+    },
+    {
+      "concept": "The oxygen sensor and closed-loop control",
+      "reel_angle": "A small sensor in the exhaust tells the ECU whether the mixture is rich or lean many times a second. Show this feedback loop as a seesaw."
+    },
+    {
+      "concept": "Why diesel engines need no spark plug",
+      "reel_angle": "Compress air until it is hot enough to ignite fuel on contact. Use a fire-piston demo to show compression ignition."
+    }
+  ],
+  "interesting_facts": [
+    "The two volumes split the vehicle: Volume 1 covers chassis, transmission and body, and Volume 2 covers engines and electrical/electronic equipment."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T3604",
+      "title": "Automobile Engineering: Automobile Chassis and Body Plus Miscellaneous Topics"
+    },
+    {
+      "title_id": "T4129",
+      "title": "Automobile Engineering"
+    },
+    {
+      "title_id": "T3833",
+      "title": "Internal Combustion Engines"
+    },
+    {
+      "title_id": "T3607",
+      "title": "Automotive Mechanics"
+    }
+  ],
+  "notes": "The catalogue spells the author 'Kirpaln Singh'; the author is Dr. Kirpal Singh. Retail descriptions found online were generic and partly contradicted the volume split, so the key topics are based on the book's own subtitle (engines plus electrical and electronic equipment). No chapter list was confirmed.",
+  "catalog": {
+    "title": "Automobile Engineering: Automobile Engines Including Electrical and Electronic Equipment",
+    "authors": "Kirpaln Singh",
+    "publisher": "Standard Book House",
+    "year": "2011",
+    "edition": "Indian",
+    "department": "Mech",
+    "isbn13": "9788180141249",
+    "total_copies": "24"
+  }
+}

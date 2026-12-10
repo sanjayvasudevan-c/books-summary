@@ -1,0 +1,107 @@
+{
+  "title_id": "T1551",
+  "title": "The C Programming Language",
+  "authors": "Kernighan Brian W; Ritchie Dennis M",
+  "verification": "verified",
+  "edition_note": "2nd edition (ANSI C), Pearson Education India, ISBN 9789332549449, 284 pages; library copy is a 2023 reprint. TOC from Pearson India's page (appendices, including the reference manual, not itemised there).",
+  "sources": [
+    "https://pearsoned.co.in/web/books/9789332549449_The-C-Programming-Language_Brian-W-Kernighan.aspx"
+  ],
+  "summary": "Known simply as 'K&R', this is the book on C written by the language's creator Dennis Ritchie together with Brian Kernighan. In under 300 pages it teaches ANSI C through complete, tested example programs: types and operators, control flow, functions and program structure, pointers and arrays, structures, I/O, and how C programs talk to the UNIX system (files, system calls, memory allocation). It also includes a compact language reference manual. It assumes you already know basic programming ideas, so it's dense — but every page teaches something, and the exercises are famous for building real skill.",
+  "chapters": [
+    "1. A Tutorial Introduction",
+    "2. Types, Operators, and Expressions",
+    "3. Control Flow",
+    "4. Functions and Program Structure",
+    "5. Pointers and Arrays",
+    "6. Structures",
+    "7. Input and Output",
+    "8. The UNIX System Interface"
+  ],
+  "key_topics": [
+    "Data types, operators and expressions",
+    "Control flow",
+    "Functions, scope and multiple source files",
+    "The C preprocessor",
+    "Pointers, arrays and pointer arithmetic",
+    "Structures, unions and self-referential structures",
+    "Standard input/output and file handling",
+    "UNIX system calls and storage allocation (malloc)"
+  ],
+  "prerequisites": [
+    "Basic programming concepts (variables, loops, functions)",
+    "Comfort with a terminal/compiler (gcc)"
+  ],
+  "difficulty": "Intermediate",
+  "subjects_served": [
+    "Programming in C",
+    "Problem Solving and Programming in C",
+    "Programming and Data Structures",
+    "Systems Programming",
+    "Operating Systems Lab"
+  ],
+  "best_for": "CSE/IT/ECE students who know the basics and want to truly master C and pointers — and anyone heading into systems, embedded or OS work.",
+  "hook": "The 'hello, world' you typed on day one started in this thin book — written by the man who invented C.",
+  "mood_tags": [
+    "classic",
+    "legendary",
+    "deep-dive",
+    "foundational"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Arrays and pointers are nearly the same thing in C",
+      "reel_angle": "Print a[i] and *(a+i) side by side, then show i[a] also works — the audience will not believe it compiles."
+    },
+    {
+      "concept": "Writing your own strcpy in one line",
+      "reel_angle": "Show the classic while (*s++ = *t++) ; and unpack what each symbol does, step by step."
+    },
+    {
+      "concept": "Everything in UNIX is a file",
+      "reel_angle": "Use read() and write() to copy a file, then the same code to read from the keyboard — same interface."
+    },
+    {
+      "concept": "malloc: asking the OS for memory at runtime",
+      "reel_angle": "Show a program growing an array dynamically and the bug you get when you forget free()."
+    }
+  ],
+  "interesting_facts": [
+    "Dennis Ritchie created C at Bell Labs in the early 1970s to write the UNIX operating system; he and Ken Thompson later received the Turing Award for UNIX.",
+    "The famous 'hello, world' first program became a programming tradition largely because of this book.",
+    "The 2nd edition (1988) updated the book to the ANSI C standard, and it has stayed in print largely unchanged since."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T1197",
+      "title": "Let Us C"
+    },
+    {
+      "title_id": "T0572",
+      "title": "A Book on C: Programming in C"
+    },
+    {
+      "title_id": "T1409",
+      "title": "Programming in C: A Complete Introduction to the C Programming Language"
+    },
+    {
+      "title_id": "T0685",
+      "title": "C Programming FAQs: Frequently Asked Questions"
+    },
+    {
+      "title_id": "T1559",
+      "title": "The Design of the Unix Operating Systems"
+    }
+  ],
+  "notes": "",
+  "catalog": {
+    "title": "The C Programming Language",
+    "authors": "Kernighan Brian W; Ritchie Dennis M",
+    "publisher": "Pearson Education",
+    "year": "2023",
+    "edition": "Indian",
+    "department": "CSE",
+    "isbn13": "9789332549449",
+    "total_copies": "35"
+  }
+}

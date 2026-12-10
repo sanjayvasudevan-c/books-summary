@@ -1,0 +1,90 @@
+{
+  "title_id": "T0971",
+  "title": "Digital Principles and System Design",
+  "authors": "Manoharan P S",
+  "verification": "unverified",
+  "edition_note": "Charulatha Publications, Chennai, 2015 printing; no ISBN in the catalogue and no online listing or table of contents found.",
+  "sources": [],
+  "summary": "A Chennai-published student textbook for the Anna University course 'Digital Principles and System Design', taken by CSE and IT students in their early semesters. Books of this kind are written to follow the university syllabus unit by unit, with short theory, solved problems and past-paper questions. Based on the syllabus of that period, expect coverage of number systems and Boolean algebra, logic-gate minimisation with K-maps, combinational circuits built from MSI chips, and synchronous and asynchronous sequential circuits. Treat it as an exam-oriented companion to a standard text such as Morris Mano.",
+  "chapters": [],
+  "key_topics": [
+    "Number systems and codes",
+    "Boolean algebra and logic gates",
+    "Karnaugh map and Quine-McCluskey minimisation",
+    "Adders, subtractors, comparators",
+    "Multiplexers, decoders and encoders",
+    "Flip-flops",
+    "Counters and shift registers",
+    "Synchronous sequential circuit design",
+    "Asynchronous sequential circuits and hazards"
+  ],
+  "prerequisites": [
+    "Basic algebra",
+    "Binary arithmetic"
+  ],
+  "difficulty": "Beginner",
+  "subjects_served": [
+    "Digital Principles and System Design",
+    "Digital Logic and Computer Design",
+    "Digital Electronics"
+  ],
+  "best_for": "CSE/IT students in the DPSD semester who want a syllabus-matched book for unit-wise exam revision.",
+  "hook": "Five unit tests stand between you and a pass in digital logic; this is the book written for exactly those units.",
+  "mood_tags": [
+    "exam-saver",
+    "quick-revision",
+    "syllabus-matched"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "K-map grouping: why wrap-around corners count as neighbours",
+      "reel_angle": "Roll a printed 4x4 K-map into a donut (torus) on camera to show why the edges touch and corners can be grouped."
+    },
+    {
+      "concept": "A full adder built from two half adders",
+      "reel_angle": "Build it live on a breadboard or simulator and add 1+1+1 to show the carry ripple."
+    },
+    {
+      "concept": "Glitches and hazards in combinational logic",
+      "reel_angle": "Show a timing diagram where a 'should-stay-1' output blips to 0, then fix it by adding a redundant K-map group."
+    },
+    {
+      "concept": "Counters as state machines",
+      "reel_angle": "A mod-10 counter clicking through 0 to 9 on a seven-segment display, then the state diagram drawn next to it."
+    }
+  ],
+  "interesting_facts": [],
+  "similar_in_library": [
+    {
+      "title_id": "T2313",
+      "title": "Digital Design"
+    },
+    {
+      "title_id": "T1818",
+      "title": "Digital Logic and Computer Design"
+    },
+    {
+      "title_id": "T1648",
+      "title": "Digital Principles and System Design"
+    },
+    {
+      "title_id": "T1826",
+      "title": "Digital Principles and System Design"
+    },
+    {
+      "title_id": "T2341",
+      "title": "Digital Design: Principles and Practices"
+    }
+  ],
+  "notes": "Could not find this title online (publisher, ISBN or contents). Summary and topics describe the Anna University DPSD syllabus such books follow, not a confirmed table of contents. Check the physical copy for the edition and regulation (likely R2013).",
+  "catalog": {
+    "title": "Digital Principles and System Design",
+    "authors": "Manoharan P S",
+    "publisher": "Charulatha Publications",
+    "year": "2015",
+    "edition": "Indian",
+    "department": "CSE",
+    "isbn13": "",
+    "total_copies": "19"
+  }
+}

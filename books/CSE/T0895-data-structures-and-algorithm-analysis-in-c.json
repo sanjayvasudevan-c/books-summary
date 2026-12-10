@@ -1,0 +1,116 @@
+{
+  "title_id": "T0895",
+  "title": "Data Structures and Algorithm Analysis in C",
+  "authors": "Weiss Mark Allen",
+  "verification": "verified",
+  "edition_note": "2nd edition, Pearson Education India (ISBN 9788177583588, ~528 pages; original 2nd edition 1997). Library copy is a 2010 reprint.",
+  "sources": [
+    "https://www.pearsoned.co.in/prc/book/mark-allen-weiss-data-structures-algorithm-analysis-c-2e-2/9788177583588",
+    "https://users.cis.fiu.edu/~weiss/dsaa_c2e/files.html"
+  ],
+  "summary": "A rigorous but readable data structures textbook that teaches every structure as an abstract data type, implements it in C, and then analyses its running time. It moves from lists, stacks and queues to trees (BST, AVL, splay, B-trees), hashing, heaps, sorting, disjoint sets and graph algorithms, then to algorithm design techniques, amortized analysis and advanced structures such as skip lists and Fibonacci heaps. The emphasis on 'why is this fast?' makes it a step up from cookbook-style books. Sample C code from the book is available on the author's site, so you can run and modify it in the lab.",
+  "chapters": [
+    "1. Introduction",
+    "2. Algorithm Analysis",
+    "3. Lists, Stacks, and Queues",
+    "4. Trees",
+    "5. Hashing",
+    "6. Priority Queues (Heaps)",
+    "7. Sorting",
+    "8. The Disjoint Set ADT",
+    "9. Graph Algorithms",
+    "10. Algorithm Design Techniques",
+    "11. Amortized Analysis",
+    "12. Advanced Data Structures and Implementation"
+  ],
+  "key_topics": [
+    "Big-O analysis of running time",
+    "Linked lists, stacks and queues",
+    "Binary search trees, AVL and splay trees, B-trees",
+    "Hashing and collision resolution",
+    "Binary heaps and priority queues",
+    "Sorting algorithms and lower bounds",
+    "Union-find (disjoint sets)",
+    "Graph algorithms: shortest paths, MST, DFS applications",
+    "Greedy, divide-and-conquer, dynamic programming, backtracking",
+    "Amortized analysis"
+  ],
+  "prerequisites": [
+    "C programming (pointers, structures, recursion)",
+    "Discrete Mathematics basics"
+  ],
+  "difficulty": "Intermediate",
+  "subjects_served": [
+    "Data Structures",
+    "Programming and Data Structures",
+    "Design and Analysis of Algorithms",
+    "Data Structures Laboratory"
+  ],
+  "best_for": "CSE/IT/ECE students taking Data Structures who are comfortable with C and want to understand both the code and the analysis — great for placements too.",
+  "hook": "Same problem, different data structure — and your program goes from hours to milliseconds.",
+  "mood_tags": [
+    "classic",
+    "deep-dive",
+    "placement-prep",
+    "foundational"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "AVL tree rotations keep a binary search tree balanced",
+      "reel_angle": "Insert 1, 2, 3 into a BST and watch it become a linked list — then do one rotation and it snaps into a balanced tree."
+    },
+    {
+      "concept": "Hashing gives near-instant lookup",
+      "reel_angle": "Compare searching a name in an unsorted list of 1 lakh entries vs computing its hash bucket in one step."
+    },
+    {
+      "concept": "Union-find with path compression is almost constant time",
+      "reel_angle": "Show friend groups merging and how path compression flattens the tree so future lookups are one hop."
+    },
+    {
+      "concept": "Dijkstra's algorithm: shortest route like Google Maps",
+      "reel_angle": "Animate distances spreading across a city graph, locking in the nearest unvisited node each step."
+    },
+    {
+      "concept": "Heaps: always know the smallest item without sorting everything",
+      "reel_angle": "Show a hospital triage queue implemented as a min-heap, with insert and delete-min bubbling up/down."
+    }
+  ],
+  "interesting_facts": [
+    "Mark Allen Weiss is a professor at Florida International University and wrote parallel versions of this book for C++ and Java; the C++ version is also in this library.",
+    "The 2nd edition added a full chapter on algorithm design techniques and newer structures like skip lists, splay trees and Fibonacci heaps."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T0896",
+      "title": "Data Structures and Algorithm Analysis in C++"
+    },
+    {
+      "title_id": "T1030",
+      "title": "Fundamentals of Data Structures in C"
+    },
+    {
+      "title_id": "T0570",
+      "title": "Data Structures Using C"
+    },
+    {
+      "title_id": "T1155",
+      "title": "Introduction to the Design and Analysis of Algorithms"
+    },
+    {
+      "title_id": "T1126",
+      "title": "Introduction to Algorithms"
+    }
+  ],
+  "notes": "",
+  "catalog": {
+    "title": "Data Structures and Algorithm Analysis in C",
+    "authors": "Weiss Mark Allen",
+    "publisher": "Pearson Education",
+    "year": "2010",
+    "edition": "Indian",
+    "department": "CSE",
+    "isbn13": "9788177583588",
+    "total_copies": "38"
+  }
+}

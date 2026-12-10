@@ -1,0 +1,88 @@
+{
+  "title_id": "T2431",
+  "title": "Circuit Theory",
+  "authors": "A Maswoodhur Rahman",
+  "verification": "unverified",
+  "edition_note": "Sri Krishna Publications, Chennai, 2016 printing (ISBN 9789380659954). Likely written for the Anna University Regulation 2013 Circuit Theory course (EEE/ECE), but no contents page was found online.",
+  "sources": [],
+  "summary": "A locally published Circuit Theory textbook for Anna University-affiliated EEE and ECE students. Books in this series follow the five syllabus units — basic circuit analysis (Kirchhoff's laws, mesh and nodal analysis), network reduction and theorems, resonance and coupled circuits, transient response, and three-phase circuits — with step-by-step solved problems in the university exam pattern. It is a practice-heavy companion for students who want many worked numericals; pair it with a standard text such as Hayt or Alexander & Sadiku for deeper understanding.",
+  "chapters": [],
+  "key_topics": [
+    "Ohm's law and Kirchhoff's laws",
+    "Mesh and nodal analysis",
+    "Thevenin, Norton, superposition and maximum power transfer theorems",
+    "Star-delta transformation",
+    "Series and parallel resonance, Q-factor",
+    "Coupled circuits and dot convention",
+    "Transient response of RL, RC and RLC circuits",
+    "Three-phase balanced and unbalanced circuits, power measurement"
+  ],
+  "prerequisites": [
+    "Higher-secondary physics (current electricity)",
+    "Basic calculus and complex numbers",
+    "Solving simultaneous equations / matrices"
+  ],
+  "difficulty": "Beginner",
+  "subjects_served": [
+    "Circuit Theory",
+    "Electric Circuit Analysis",
+    "Electrical Circuits Laboratory"
+  ],
+  "best_for": "First- and second-year EEE/ECE students who want lots of Anna University-style solved circuit problems before exams.",
+  "hook": "Any circuit, however scary, collapses into one source and one resistor — once you know Thevenin.",
+  "mood_tags": [
+    "exam-saver",
+    "problem-practice",
+    "first-year"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Thevenin's theorem: replace a whole network with one voltage source and one resistor",
+      "reel_angle": "Animate a tangled circuit shrinking down to a single source + resistor as seen from the load terminals."
+    },
+    {
+      "concept": "Maximum power transfer happens when load resistance equals source resistance",
+      "reel_angle": "Sweep the load resistor value on a graph and show the power peak at R_L = R_th — then link to why speakers and antennas are impedance-matched."
+    },
+    {
+      "concept": "Resonance: at one frequency, the inductor and capacitor cancel out",
+      "reel_angle": "Turn a radio tuning knob and show the LC circuit's current spike at the station's frequency."
+    },
+    {
+      "concept": "Capacitor charging follows a curve, not a straight line",
+      "reel_angle": "Plot the RC charging curve and highlight that after one time constant it's about 63% full."
+    }
+  ],
+  "interesting_facts": [
+    "Kirchhoff formulated his circuit laws in 1845 while still a student — the same laws you use in the first unit of this course."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T2586",
+      "title": "Engineering Circuit Analysis"
+    },
+    {
+      "title_id": "T2594",
+      "title": "Fundamentals of Electric Circuits"
+    },
+    {
+      "title_id": "T2429",
+      "title": "Circuit and Network: Analysis and Synthesis"
+    },
+    {
+      "title_id": "T2473",
+      "title": "Electric Circuit Analysis"
+    }
+  ],
+  "notes": "No online information found for this title/author; chapters left empty. Topics are the standard Anna University Circuit Theory units that a 2016 printing most likely follows, not a confirmed TOC.",
+  "catalog": {
+    "title": "Circuit Theory",
+    "authors": "A Maswoodhur Rahman",
+    "publisher": "Sri Krishna Publications",
+    "year": "2016",
+    "edition": "Indian",
+    "department": "EEE",
+    "isbn13": "9789380659954",
+    "total_copies": "44"
+  }
+}

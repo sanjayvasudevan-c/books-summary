@@ -1,0 +1,116 @@
+{
+  "title_id": "T0900",
+  "title": "Data Structures and Algorithms in Python",
+  "authors": "Goodrich Micheal T; Tamassia Roberto; Goldwasser Michael H",
+  "verification": "verified",
+  "edition_note": "Wiley India 'Indian Adaptation' (ISBN 9789354247866, matches the library copy). The chapter list is from Wiley India's product sheet. The adaptation reorganises the original 2013 Wiley edition (for example, stacks and queues get separate chapters and there is a dedicated Python intro).",
+  "sources": [
+    "https://www.wileyindia.com/wileyproductpdf/download/pdf/id/678/",
+    "https://oreilly.com/library/view/data-structures-and/9781118290279"
+  ],
+  "summary": "A complete data structures course taught in Python by the well-known Goodrich-Tamassia author team, whose Java and C++ versions are used worldwide. It starts with a Python and OOP refresher, then covers algorithm analysis and recursion and works through arrays, stacks, queues, linked lists, trees, heaps/priority queues, hash maps, balanced search trees, sorting, graph algorithms, string matching, and memory management with B-trees. Every structure is built as a clean Python class, so you can see how Python's own list and dict work underneath. It suits the Anna University 'Data Structures Design' (Python) course well.",
+  "chapters": [
+    "1. Introduction to Python",
+    "2. Object-Oriented Programming",
+    "3. Introduction to Data Structures and Algorithms",
+    "4. Recursion",
+    "5. Array-Based Sequences",
+    "6. Stacks",
+    "7. Queues",
+    "8. Linked Lists",
+    "9. Trees",
+    "10. Priority Queues",
+    "11. Maps, Hash Tables, and Sets",
+    "12. Search Trees",
+    "13. Sorting Algorithms",
+    "14. Graph Algorithms",
+    "15. Text Processing",
+    "16. Memory Management and B-Trees"
+  ],
+  "key_topics": [
+    "Big-O analysis",
+    "Recursion",
+    "Dynamic arrays and amortised analysis",
+    "Stacks, queues and deques",
+    "Linked lists",
+    "Binary trees and tree traversals",
+    "Heaps and priority queues",
+    "Hash tables",
+    "AVL, splay and red-black trees",
+    "Sorting (merge, quick, heap)",
+    "Graph traversal, shortest paths, MST",
+    "Pattern matching and dynamic programming on text"
+  ],
+  "prerequisites": [
+    "Basic Python programming",
+    "Discrete mathematics basics"
+  ],
+  "difficulty": "Intermediate",
+  "subjects_served": [
+    "Data Structures Design",
+    "Data Structures and Algorithms",
+    "Python Programming (advanced)",
+    "Design and Analysis of Algorithms (intro)"
+  ],
+  "best_for": "Second-year CSE/IT/AI-DS students doing DSA in Python, and anyone preparing for coding interviews in Python.",
+  "hook": "Python's list and dict are not magic. Build them yourself and learn how they work.",
+  "mood_tags": [
+    "interview-prep",
+    "hands-on-code",
+    "modern-classic"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Why list.append() is O(1) amortised",
+      "reel_angle": "Print sys.getsizeof(list) while appending in a loop. The size jumps in chunks because Python over-allocates, so most appends are cheap."
+    },
+    {
+      "concept": "Hash tables give near-instant lookup",
+      "reel_angle": "Time 'x in list' vs 'x in set' on a million items: milliseconds vs microseconds. Then show the hash function choosing a bucket."
+    },
+    {
+      "concept": "Recursion and the call stack",
+      "reel_angle": "Animate the frames for factorial(4) stacking up and unwinding, then trigger Python's RecursionError at around 1000 calls."
+    },
+    {
+      "concept": "Dijkstra's shortest path",
+      "reel_angle": "Run it on a map of Chennai metro stations and highlight how each node gets settled with its final distance."
+    },
+    {
+      "concept": "B-trees for databases",
+      "reel_angle": "Explain why databases use wide, shallow B-trees: each node fits one disk block, so finding one of a billion rows takes only a few reads."
+    }
+  ],
+  "interesting_facts": [
+    "Goodrich and Tamassia's data structures textbooks also exist in Java and C++ versions. The library holds the C++ one (T0893)."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T0893",
+      "title": "Data Structures Algorithms in C++"
+    },
+    {
+      "title_id": "T1155",
+      "title": "Introduction to the Design and Analysis of Algorithms"
+    },
+    {
+      "title_id": "T0895",
+      "title": "Data Structures and Algorithm Analysis in C"
+    },
+    {
+      "title_id": "T1589",
+      "title": "Think Python: How to Think Like a Computer Scientist"
+    }
+  ],
+  "notes": "",
+  "catalog": {
+    "title": "Data Structures and Algorithms in Python",
+    "authors": "Goodrich Micheal T; Tamassia Roberto; Goldwasser Michael H",
+    "publisher": "Wiley India",
+    "year": "2022",
+    "edition": "Indian",
+    "department": "CSE",
+    "isbn13": "9789354247866",
+    "total_copies": "23"
+  }
+}

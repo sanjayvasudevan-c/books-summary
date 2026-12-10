@@ -1,0 +1,88 @@
+{
+  "title_id": "T2844",
+  "title": "English for Technical Communication",
+  "authors": "Aysha Viswamohan",
+  "verification": "partial",
+  "edition_note": "Tata McGraw-Hill (now McGraw Hill Education India), ISBN 9780070264243; library copy 2013 printing. Table of contents not found online.",
+  "sources": [
+    "https://educationworld.in/english-proponent-aysha-iqbal-viswamohan/"
+  ],
+  "summary": "An Indian textbook on English for engineering students, written by an IIT Madras humanities faculty member, aimed at first-year technical English and communication courses. It deals with the language and communication skills engineers need: grammar and usage, reading, and the forms of technical and professional writing. Because no table of contents could be checked online, treat this entry as a general description; open the book's contents page to map chapters to your Technical English / Professional English units.",
+  "chapters": [],
+  "key_topics": [
+    "Grammar and usage for accurate technical English",
+    "Vocabulary building",
+    "Reading comprehension",
+    "Paragraph and essay writing",
+    "Technical and professional writing formats",
+    "Letters, emails and reports",
+    "Oral communication and presentations"
+  ],
+  "prerequisites": [
+    "School-level English"
+  ],
+  "difficulty": "Beginner",
+  "subjects_served": [
+    "Technical English / Professional English",
+    "Communication Skills",
+    "Professional Communication"
+  ],
+  "best_for": "First-year students in Technical English who want extra practice beyond the prescribed Anna University text.",
+  "hook": "Your code can be brilliant, but if your report is confusing, nobody will ever run it.",
+  "mood_tags": [
+    "exam-saver",
+    "skill-builder",
+    "first-year"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Clarity over decoration in technical writing",
+      "reel_angle": "Show one flowery sentence describing a machine and rewrite it in plain words on screen. Same meaning, half the length."
+    },
+    {
+      "concept": "Active vs passive voice in reports",
+      "reel_angle": "Lab reports love 'The sample was heated'. Show when passive is right (focus on process) and when active is clearer (who did what)."
+    },
+    {
+      "concept": "Writing a professional email",
+      "reel_angle": "Split screen: a sloppy 'hi sir pls send' mail vs a clear subject line, greeting, request and sign-off. Ask viewers which gets a reply first."
+    },
+    {
+      "concept": "Common errors Indian engineers make",
+      "reel_angle": "Quick-fire corrections like 'discuss about', 'revert back' and 'do the needful'. Short, fun and instantly useful."
+    }
+  ],
+  "interesting_facts": [
+    "The author, Aysha Iqbal Viswamohan, is a faculty member in the Department of Humanities and Social Sciences at IIT Madras, where she teaches literature, drama and film studies.",
+    "She has written books on Arthur Miller and on post-liberalisation Indian novels in English, as well as a novel."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T2898",
+      "title": "Technical Communication: Principles and Practice"
+    },
+    {
+      "title_id": "T2838",
+      "title": "Effective Technical Communication"
+    },
+    {
+      "title_id": "T2828",
+      "title": "Communication Skills for Engineersn and Scientists"
+    },
+    {
+      "title_id": "T2845",
+      "title": "English for Technical Communication"
+    }
+  ],
+  "notes": "Book identified by ISBN and author, but no table of contents or publisher description could be found. Key topics describe the usual scope of a technical-English textbook and are not confirmed chapter by chapter.",
+  "catalog": {
+    "title": "English for Technical Communication",
+    "authors": "Aysha Viswamohan",
+    "publisher": "Tata McGraw Hill Publications",
+    "year": "2013",
+    "edition": "Indian",
+    "department": "English",
+    "isbn13": "9780070264243",
+    "total_copies": "20"
+  }
+}

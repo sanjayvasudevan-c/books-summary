@@ -1,0 +1,118 @@
+{
+  "title_id": "T0115",
+  "title": "Engineering Chemistry",
+  "authors": "Vairam S",
+  "verification": "verified",
+  "edition_note": "Wiley India, 2nd edition (ISBN 9788126543205, 2013, about 1060 pp). Chapter list from the Wiley India page for this ISBN.",
+  "sources": [
+    "https://wileyindia.com/engineering-chemistry-2ed.html"
+  ],
+  "summary": "A large, comprehensive Engineering Chemistry text from Wiley India that covers both the physical-chemistry foundations and the applied topics engineers need. The first half deals with bonding, solid state and liquid crystals, coordination compounds, thermodynamics, kinetics, phase rule, electrochemistry, adsorption and organic mechanisms; the second half moves to analysis methods, polymers, engineering materials, metals and alloys, fuels, energy, corrosion and water treatment. The 2nd edition adds chapters on green chemistry, nanochemistry and biotechnology. With over 1000 pages, it is best used as a reference: pick the chapters that match your syllabus units.",
+  "chapters": [
+    "1. Chemical Bonding",
+    "2. Solid State and Liquid Crystals",
+    "3. Coordination Chemistry",
+    "4. Thermodynamics and Chemical Equilibrium",
+    "5. Chemical Kinetics",
+    "6. Phase Rule",
+    "7. Electrochemistry",
+    "8. Adsorption",
+    "9. Organic Reaction Mechanisms",
+    "10. Stereochemistry",
+    "11. Chemical Methods of Analysis",
+    "12. Instrumental Methods of Analysis",
+    "13. Polymers",
+    "14. Engineering Materials",
+    "15. Metals and Alloys",
+    "16. Fuels",
+    "17. Non-Conventional Energy Resources",
+    "18. Corrosion and its Control",
+    "19. Water and its Treatment",
+    "20. Environment Study",
+    "21. Green Chemistry and its Applications",
+    "22. Nanochemistry",
+    "23. Biotechnology"
+  ],
+  "key_topics": [
+    "Chemical bonding and solid state",
+    "Thermodynamics, equilibrium and kinetics",
+    "Phase rule and alloys",
+    "Electrochemistry and corrosion",
+    "Adsorption and catalysis",
+    "Spectroscopic and instrumental analysis",
+    "Polymers and engineering materials",
+    "Fuels and non-conventional energy",
+    "Water treatment",
+    "Green chemistry and nanochemistry"
+  ],
+  "prerequisites": [
+    "Class 12 chemistry",
+    "Basic calculus for thermodynamics and kinetics"
+  ],
+  "difficulty": "Intermediate",
+  "subjects_served": [
+    "Engineering Chemistry",
+    "Applied Chemistry",
+    "Environmental Science and Engineering",
+    "Materials Chemistry"
+  ],
+  "best_for": "First-year students who want a detailed reference covering both theory and applied chemistry units, and anyone needing extra depth for a chemistry elective.",
+  "hook": "Glue, graphene and clean water all start with the same thing: atoms deciding who to bond with.",
+  "mood_tags": [
+    "reference",
+    "deep-dive",
+    "first-year-essential"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Liquid crystals: the 'LC' in LCD",
+      "reel_angle": "Show a material that flows like a liquid but lines up like a crystal, then show how voltage twists it to block or pass light in a phone screen pixel."
+    },
+    {
+      "concept": "Activated charcoal and adsorption",
+      "reel_angle": "Shake coloured water with charcoal powder and filter it clear; explain that one gram of activated carbon has a huge internal surface area."
+    },
+    {
+      "concept": "Green chemistry's atom economy",
+      "reel_angle": "Compare two routes to the same product and show how much of the starting material ends up as waste in each — the greener route wastes far less."
+    },
+    {
+      "concept": "Nanomaterials behave differently from bulk",
+      "reel_angle": "Show that gold is yellow in a ring but red or purple as nanoparticles in solution, because size changes how it interacts with light."
+    },
+    {
+      "concept": "Galvanic series and corrosion",
+      "reel_angle": "Connect copper and iron in salt water and watch the iron corrode faster — why mixing metals in plumbing is a bad idea."
+    }
+  ],
+  "interesting_facts": [],
+  "similar_in_library": [
+    {
+      "title_id": "T0040",
+      "title": "A Textbook of Engineering Chemistry"
+    },
+    {
+      "title_id": "T0061",
+      "title": "Engineering Chemistry"
+    },
+    {
+      "title_id": "T0057",
+      "title": "Engineering Chemistry"
+    },
+    {
+      "title_id": "T0059",
+      "title": "Engineering Chemistry"
+    }
+  ],
+  "notes": "Wiley's page did not show author names, but the ISBN matches the library record (Vairam S).",
+  "catalog": {
+    "title": "Engineering Chemistry",
+    "authors": "Vairam S",
+    "publisher": "Wiley India",
+    "year": "2014",
+    "edition": "Indian",
+    "department": "Chemistry; CSE",
+    "isbn13": "9788126543205",
+    "total_copies": "30"
+  }
+}

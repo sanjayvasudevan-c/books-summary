@@ -1,0 +1,105 @@
+{
+  "title_id": "T0154",
+  "title": "Airport Engineering",
+  "authors": "Rangwala S C; et al.",
+  "verification": "partial",
+  "edition_note": "Chapter list is from the publisher's sample of the 17th edition (Charotar Publishing House, 2019 reprint). The library's 2014 printing is an earlier edition; the publisher notes the Aviation Fuel chapter was newly added in the 17th edition, so the library copy may not have it.",
+  "sources": [
+    "https://www.cphbooks.in/pdf/Airport_Engineering.pdf"
+  ],
+  "summary": "A compact, step-by-step Indian textbook on planning and designing airports, from Charotar's well-known Rangwala series. It starts with airport surveys and site selection, moves through master planning and the terminal area, then covers the core design work: runways, taxiways, pavements, grading and drainage. Later chapters deal with visual aids such as lighting and markings, air traffic control, and small facilities like heliports. Written in a simple style with sketches, worked problems and plenty of end-of-chapter questions, it suits university exams and competitive exams like GATE and IES.",
+  "chapters": [
+    "1. Introduction",
+    "2. Airport Surveys",
+    "3. Airport Planning",
+    "4. Planning and Design of Terminal Area",
+    "5. Runway Design",
+    "6. Taxiway Design",
+    "7. Aviation Fuel (new in 17th edition)",
+    "8. Airport Pavement Design",
+    "9. Airport Grading and Drainage",
+    "10. Visual Aids",
+    "11. Air Traffic Control",
+    "12. Heliports and Stolports"
+  ],
+  "key_topics": [
+    "Airport site selection and surveys",
+    "Aircraft characteristics affecting design",
+    "Runway orientation and wind rose",
+    "Basic runway length and corrections for elevation, temperature and gradient",
+    "Taxiway layout and exit taxiways",
+    "Terminal area and apron planning",
+    "Airport pavement design",
+    "Airport lighting, markings and visual aids",
+    "Air traffic control"
+  ],
+  "prerequisites": [
+    "Basic surveying",
+    "Highway/pavement engineering basics"
+  ],
+  "difficulty": "Beginner",
+  "subjects_served": [
+    "Railways, Airports, Docks and Harbour Engineering",
+    "Transportation Engineering II",
+    "Airport Planning and Design"
+  ],
+  "best_for": "Civil students preparing the airport unit of the transportation paper, and GATE/IES aspirants wanting a quick, exam-friendly airport text.",
+  "hook": "Before a plane ever lands, an engineer has already decided which way the wind will let it.",
+  "mood_tags": [
+    "exam-saver",
+    "quick-revision",
+    "practical",
+    "india-focused"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Wind rose diagram decides runway direction",
+      "reel_angle": "Show a wind rose for a real city and rotate a runway strip over it until crosswinds are minimised — that is how Chennai's runways got their headings."
+    },
+    {
+      "concept": "Runway numbers are compass headings",
+      "reel_angle": "Zoom into 'Runway 07/25' markings and explain they mean roughly 070° and 250° — and why the two ends always differ by 18."
+    },
+    {
+      "concept": "Hot, high airports need longer runways",
+      "reel_angle": "Apply the elevation and temperature corrections to the basic runway length on screen — thin air means more ground roll."
+    },
+    {
+      "concept": "Rapid-exit taxiways",
+      "reel_angle": "Animate a plane peeling off at an angled exit instead of stopping fully — show how it frees the runway faster for the next landing."
+    }
+  ],
+  "interesting_facts": [
+    "Runway designators are the magnetic heading divided by ten, so the two ends of one runway always differ by 18 (for example 07/25).",
+    "The publisher's preface says the 17th edition follows recent FAA, ICAO, IATA and AAI recommendations and includes GPS-based air traffic control."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T0155",
+      "title": "Airport Engineering: Planning and Design"
+    },
+    {
+      "title_id": "T0156",
+      "title": "Airport Planning and Design"
+    },
+    {
+      "title_id": "T0434",
+      "title": "Railway Engineering"
+    },
+    {
+      "title_id": "T0352",
+      "title": "Highway Railway Airport and Harbour Engineering"
+    }
+  ],
+  "notes": "Co-authors behind 'et al.' not confirmed; the publisher sample lists only 'Rangwala'.",
+  "catalog": {
+    "title": "Airport Engineering",
+    "authors": "Rangwala S C; et al.",
+    "publisher": "Charotar Publishing House",
+    "year": "2014",
+    "edition": "Indian",
+    "department": "Civil",
+    "isbn13": "9788185594972",
+    "total_copies": "18"
+  }
+}

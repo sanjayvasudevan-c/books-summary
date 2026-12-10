@@ -1,0 +1,112 @@
+{
+  "title_id": "T0300",
+  "title": "Fluid Mechanics and Mechinery",
+  "authors": "Kothandaraman C P; Rudramoorthy",
+  "verification": "partial",
+  "edition_note": "New Age International (library copy dated 2011, no ISBN; editions: 2nd 2007, 3rd 2013 via New Academic Science). Chapters 1-9 below are from a library record of the 3rd edition and match the 2nd edition's first five; the later fluid-machinery chapters (turbines, pumps) were not listed in any record seen.",
+  "sources": [
+    "https://find.library.upenn.edu/catalog/9977069768703681",
+    "https://biblioteca.izt.uam.mx/vufind/Record/EBOOKCENTRAL_ocn476239218/TOC",
+    "https://library.holycross.edu/Record/eres_ocn476239218"
+  ],
+  "summary": "A fluid mechanics and hydraulic machinery textbook by two Coimbatore-based professors, written closely around the Tamil Nadu university syllabus. It moves from fluid properties and pressure measurement through hydrostatic forces and buoyancy, to flow kinematics, Bernoulli's equation, pipe flow and losses, dimensional analysis and model testing, and compressible flow, before turning to the machinery side: turbines and pumps. Explanations are short and to the point, with many solved numerical problems in SI units, which is why it is a favourite for the Fluid Mechanics and Machinery paper taken by civil, mechanical and allied branches.",
+  "chapters": [
+    "1. Physical Properties of Fluids",
+    "2. Pressure Distribution in Fluids",
+    "3. Forces on Surfaces Immersed in Fluids",
+    "4. Buoyancy Forces and Stability of Floating Bodies",
+    "5. Fluid Flow: Basic Concepts, Hydrodynamics",
+    "6. Bernoulli Equation and Applications",
+    "7. Flow in Closed Conduits (Pipes)",
+    "8. Dimensional Analysis, Similitude and Model Testing",
+    "9. Flow of Compressible Fluids"
+  ],
+  "key_topics": [
+    "Viscosity, surface tension and fluid properties",
+    "Manometers and pressure measurement",
+    "Hydrostatic forces and centre of pressure",
+    "Buoyancy and metacentric height",
+    "Continuity and Bernoulli's equation",
+    "Venturimeter, orifice meter and pitot tube",
+    "Pipe flow, Darcy-Weisbach and minor losses",
+    "Dimensional analysis and model laws",
+    "Hydraulic turbines and pumps"
+  ],
+  "prerequisites": [
+    "Engineering Mechanics",
+    "Basic calculus",
+    "Class 12 physics"
+  ],
+  "difficulty": "Intermediate",
+  "subjects_served": [
+    "Fluid Mechanics and Machinery",
+    "Mechanics of Fluids",
+    "Applied Hydraulic Engineering",
+    "Hydraulic Machines"
+  ],
+  "best_for": "Civil and mechanical students taking Fluid Mechanics and Machinery who want a syllabus-matched book full of solved problems.",
+  "hook": "A 300-tonne ship floats and a small stone sinks — fluid mechanics explains both in one equation.",
+  "mood_tags": [
+    "exam-saver",
+    "problem-practice",
+    "syllabus-aligned"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Metacentric height: why ships don't capsize",
+      "reel_angle": "Tilt a toy boat with low and high cargo and show the metacentre staying above or dropping below the centre of gravity."
+    },
+    {
+      "concept": "Bernoulli in a venturimeter",
+      "reel_angle": "Show water speeding up through a narrow throat while pressure drops, read off by two manometer tubes — the same trick measures flow in city water mains."
+    },
+    {
+      "concept": "Reynolds' dye experiment",
+      "reel_angle": "Inject dye into water flowing through a glass pipe: a neat line at low speed, chaotic swirls at high speed — laminar vs turbulent."
+    },
+    {
+      "concept": "Model testing with similitude",
+      "reel_angle": "Show a small dam or ship model in a lab channel and explain how matching Froude number lets engineers predict the full-size behaviour."
+    },
+    {
+      "concept": "Pelton wheel buckets",
+      "reel_angle": "Slow-motion jet hitting split cups that turn the water nearly 180 degrees, extracting most of its kinetic energy."
+    }
+  ],
+  "interesting_facts": [
+    "Both authors taught at PSG College of Technology, Coimbatore, and C. P. Kothandaraman is also co-author of the widely used Heat and Mass Transfer Data Book."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T0557",
+      "title": "A Textbook of Fluid Mechanics and Hydraulic Machines"
+    },
+    {
+      "title_id": "T3528",
+      "title": "Hydraulics and Fluid Mechanics Including Hydraulics Machines"
+    },
+    {
+      "title_id": "T0558",
+      "title": "Fluid Mechanics"
+    },
+    {
+      "title_id": "T0559",
+      "title": "Fluid Mechanics"
+    },
+    {
+      "title_id": "T0367",
+      "title": "Introduction to Fluid Mechanics"
+    }
+  ],
+  "notes": "No ISBN in the library record. Catalog title misspells 'Machinery'. Chapter list is incomplete (machinery chapters not seen).",
+  "catalog": {
+    "title": "Fluid Mechanics and Mechinery",
+    "authors": "Kothandaraman C P; Rudramoorthy",
+    "publisher": "New Age International Publishers",
+    "year": "2011",
+    "edition": "Indian",
+    "department": "Civil",
+    "isbn13": "",
+    "total_copies": "30"
+  }
+}

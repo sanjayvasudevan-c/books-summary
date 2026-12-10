@@ -58,6 +58,8 @@ def kind(header):
 
 
 def width_for(ws, col_idx, k, header):
+    if (header or "").strip().lower() == "accession numbers":
+        return 36
     if k == "verylong":
         return 60
     if k == "long":
@@ -219,6 +221,11 @@ for t in tips:
     gs[f"B{row}"].font = Font(name=FONT, size=10, italic=True, color=MUTED)
     gs.row_dimensions[row].height = 20
     row += 1
+
+gs.page_setup.orientation = "landscape"
+gs.page_setup.fitToWidth = 1
+gs.page_setup.fitToHeight = 0
+gs.sheet_properties.pageSetUpPr.fitToPage = True
 
 wb.active = 0
 wb.save(dst)

@@ -1,0 +1,89 @@
+{
+  "title_id": "T0470",
+  "title": "Steel Tables: MKS and SI Units",
+  "authors": "Agor R",
+  "verification": "partial",
+  "edition_note": "Birla Publications, Delhi; library copy is a 2012 printing (ISBN 9788125600114). The book has run to many editions (a 24th edition, about 92 pages, was listed in 2017). Contents page not seen.",
+  "sources": [
+    "https://www.flipkart.com/steel-table/p/itmefuywrjshdhyg"
+  ],
+  "summary": "A slim data book by Prof. R. Agor listing the dimensions and section properties of standard Indian rolled steel sections in both MKS and SI units. Civil students use it in Design of Steel Structures to pick a beam, column, angle or channel and read off its area, weight per metre, moment of inertia, section modulus and radius of gyration without hunting through the IS handbooks. It is a lookup tool, not a textbook — pair it with a steel design text and the IS 800 code. Commonly allowed in steel design exams and essential for design projects.",
+  "chapters": [],
+  "key_topics": [
+    "Indian standard beam sections (ISMB, ISLB, ISWB, ISHB)",
+    "Channel sections (ISMC)",
+    "Equal and unequal angles",
+    "Tee sections, tubes, plates and flats",
+    "Section properties: area, I, Z, radius of gyration",
+    "Weight per metre of sections",
+    "MKS to SI conversion"
+  ],
+  "prerequisites": [
+    "Strength of Materials (bending, moment of inertia)",
+    "Structural Analysis basics"
+  ],
+  "difficulty": "Intermediate",
+  "subjects_served": [
+    "Design of Steel Structures",
+    "Structural Design and Drawing",
+    "Civil design projects"
+  ],
+  "best_for": "Civil Engineering students in the steel structures semester and final-year design projects — borrow it whenever you need to choose a real section.",
+  "hook": "Your calculation says 'need Z = 450 cm³' — this book tells you which real steel beam to buy.",
+  "mood_tags": [
+    "exam-saver",
+    "reference",
+    "quick-lookup",
+    "must-carry"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Section modulus decides bending strength — not just weight",
+      "reel_angle": "Compare two sections with similar weight per metre but very different Z values from the table, and show which carries more load."
+    },
+    {
+      "concept": "Radius of gyration controls column buckling",
+      "reel_angle": "Squeeze a thin ruler vs a hollow tube of the same material — the tube resists buckling — then point to the 'r' column in the table."
+    },
+    {
+      "concept": "Reading ISMB 300: what the code name actually means",
+      "reel_angle": "Decode the label (Indian Standard Medium-weight Beam, 300 mm deep) and pull its full row of properties in 20 seconds."
+    },
+    {
+      "concept": "Why angles come as equal and unequal legs",
+      "reel_angle": "Show a truss joint and how the longer leg is placed for connection — then pick an unequal angle from the table."
+    }
+  ],
+  "interesting_facts": [
+    "The book has gone through more than twenty editions, showing how long Indian civil students have relied on it."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T2461",
+      "title": "Design of Steel Structures"
+    },
+    {
+      "title_id": "T0383",
+      "title": "Limit State Design of Steel Structure"
+    },
+    {
+      "title_id": "T0248",
+      "title": "Design of Steel Structures"
+    },
+    {
+      "title_id": "T0490",
+      "title": "Structural Design and Drawing: Reinforced Concrete and Steel"
+    }
+  ],
+  "notes": "Book identified via a retailer listing (author Prof. R. Agor, Birla Publications), but no contents page was available; chapters left empty. Key topics list the standard Indian rolled-section types such steel tables cover — not confirmed against this book's index.",
+  "catalog": {
+    "title": "Steel Tables: MKS and SI Units",
+    "authors": "Agor R",
+    "publisher": "Birla Publications Pvt Ltd",
+    "year": "2012",
+    "edition": "Indian",
+    "department": "Civil",
+    "isbn13": "9788125600114",
+    "total_copies": "56"
+  }
+}

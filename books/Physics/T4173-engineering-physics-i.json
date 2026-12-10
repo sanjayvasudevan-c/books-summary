@@ -1,0 +1,94 @@
+{
+  "title_id": "T4173",
+  "title": "Engineering Physics I",
+  "authors": "Mani P",
+  "verification": "unverified",
+  "edition_note": "Shri Dhanam Publications, Chennai, 2016 printing (ISBN 9788189843205). A 2016 printing most likely follows Anna University Regulation 2013 (PH6151 Engineering Physics I), but the contents page was not seen.",
+  "sources": [
+    "https://forfreeknowledge.blogspot.com/2016/01/ph6151-engineering-physics-i-anna.html"
+  ],
+  "summary": "A first-semester engineering physics textbook by P. Mani, written for Anna University-affiliated college students and published locally in Chennai. Books like this follow the five units of the university syllabus; for the 2013 regulation that means crystal physics, properties of matter and thermal physics, quantum physics, acoustics and ultrasonics, and lasers and fibre optics. Expect straightforward explanations, standard derivations, solved numericals and university-pattern short and long questions. Useful as an exam companion alongside the lab manual.",
+  "chapters": [],
+  "key_topics": [
+    "Crystal structures, Miller indices and packing factor",
+    "Elasticity, bending of beams and Young's modulus",
+    "Thermal conductivity (Lee's disc method)",
+    "Black body radiation and Planck's theory",
+    "Schrödinger equation and particle in a box",
+    "Building acoustics and Sabine's formula",
+    "Ultrasonics and non-destructive testing",
+    "Lasers and population inversion",
+    "Optical fibres: numerical aperture and losses"
+  ],
+  "prerequisites": [
+    "Higher-secondary physics",
+    "Basic calculus"
+  ],
+  "difficulty": "Beginner",
+  "subjects_served": [
+    "Engineering Physics",
+    "Physics Laboratory",
+    "Physics for first-year B.E./B.Tech"
+  ],
+  "best_for": "First-semester students who want an Anna University-pattern physics book with derivations and solved problems before internals and the end-semester exam.",
+  "hook": "From why a hall echoes to how a laser is born — first-year physics is secretly the most practical subject you'll take.",
+  "mood_tags": [
+    "exam-saver",
+    "first-year",
+    "quick-revision"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Total internal reflection keeps light trapped inside an optical fibre",
+      "reel_angle": "Shine a laser into a stream of water from a bottle and watch the light bend with the water — then show the acceptance angle formula."
+    },
+    {
+      "concept": "Sabine's formula: why auditoriums have soft panels on the walls",
+      "reel_angle": "Clap in an empty room vs a room with curtains, then show how absorption changes reverberation time."
+    },
+    {
+      "concept": "Population inversion: the trick that makes a laser possible",
+      "reel_angle": "Use a stadium analogy — most fans must be standing (excited) before the 'wave' (stimulated emission) can take off."
+    },
+    {
+      "concept": "Packing factor: why FCC metals like copper are so ductile",
+      "reel_angle": "Stack oranges in a box two different ways and compare how much space is wasted (about 74% filled for FCC vs 52% for simple cubic)."
+    },
+    {
+      "concept": "Ultrasonic testing finds cracks inside metal without cutting it",
+      "reel_angle": "Show a pulse-echo A-scan where a hidden crack creates an extra blip on the screen."
+    }
+  ],
+  "interesting_facts": [
+    "Max Planck introduced energy quanta in 1900 to explain black body radiation — the starting point of the quantum physics unit in this course."
+  ],
+  "similar_in_library": [
+    {
+      "title_id": "T4170",
+      "title": "Engineering Physics 1"
+    },
+    {
+      "title_id": "T4165",
+      "title": "Engineering Physics"
+    },
+    {
+      "title_id": "T4146",
+      "title": "A Textbook of Engineering Physics"
+    },
+    {
+      "title_id": "T4201",
+      "title": "Principles of Physics"
+    }
+  ],
+  "notes": "Local publication with no online contents found; chapters left empty. Topics are from the Anna University R2013 PH6151 syllabus that a 2016 printing most likely follows — not confirmed. Not to be confused with other 'Engineering Physics' books by P. Mani for later regulations.",
+  "catalog": {
+    "title": "Engineering Physics I",
+    "authors": "Mani P",
+    "publisher": "Shri Dhanam Publications",
+    "year": "2016",
+    "edition": "Indian",
+    "department": "Physics",
+    "isbn13": "9788189843205",
+    "total_copies": "88"
+  }
+}

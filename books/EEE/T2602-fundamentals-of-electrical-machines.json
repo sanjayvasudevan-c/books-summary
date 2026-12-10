@@ -1,0 +1,85 @@
+{
+  "title_id": "T2602",
+  "title": "Fundamentals of Electrical Machines",
+  "authors": "Gupta B R; Vandana Singhal",
+  "verification": "partial",
+  "edition_note": "New Age International Indian edition, ISBN 9788122416145 (about 644 pages; published as 'Fundamentals of Electric Machines'; a revised 3rd edition is recorded in library catalogues). No table of contents was found online.",
+  "sources": [
+    "https://www.schweitzer-online.de/en/buch/Gupta/Fundamentals-Electric-Machines/9788122416145/A21146557/",
+    "https://matdisc.unitech.ac.pg/Record/86540/Preview"
+  ],
+  "summary": "An Indian textbook (published as 'Fundamentals of Electric Machines') that introduces the main electrical machines in one volume of about 650 pages. It's written for undergraduate EEE courses on electrical machines and covers magnetic circuits, transformers, DC machines, induction motors and synchronous machines, plus the energy-conversion principles behind them. It suits students who want a straightforward explanation of machine theory with worked numericals, and it's an easier alternative to more rigorous texts like Nagrath and Kothari.",
+  "chapters": [],
+  "key_topics": [
+    "Magnetic circuits and electromechanical energy conversion",
+    "Single-phase and three-phase transformers",
+    "DC generators and motors",
+    "Three-phase induction motors",
+    "Synchronous generators and motors",
+    "Single-phase motors"
+  ],
+  "prerequisites": [
+    "Electric circuit analysis (AC, three-phase)",
+    "Basic electromagnetism"
+  ],
+  "difficulty": "Beginner",
+  "subjects_served": [
+    "Electrical Machines I",
+    "Electrical Machines II",
+    "DC Machines and Transformers"
+  ],
+  "best_for": "EEE second-years who want an approachable machines book with worked numericals before moving to more rigorous texts.",
+  "hook": "Spin a magnet near a coil and you get electricity; push current through a coil near a magnet and you get motion. That's the whole subject.",
+  "mood_tags": [
+    "beginner-friendly",
+    "exam-saver"
+  ],
+  "hotspot_concepts": [
+    {
+      "concept": "Motor and generator are the same machine",
+      "reel_angle": "Spin a small DC motor's shaft by hand and light an LED, then power the same motor and watch it spin. One device, two directions of energy flow."
+    },
+    {
+      "concept": "Transformer efficiency is extremely high",
+      "reel_angle": "Compare losses: big power transformers run at around 98-99% efficiency. Explain the copper vs iron losses, and that maximum efficiency happens when the two are equal."
+    },
+    {
+      "concept": "Why induction motors need slip",
+      "reel_angle": "Show the rotor lagging behind the rotating field. At synchronous speed there's no relative motion, so no induced current and no torque."
+    },
+    {
+      "concept": "Back EMF protects a DC motor",
+      "reel_angle": "Measure the inrush current at start vs running current. Back EMF builds up with speed, which is why starters exist."
+    }
+  ],
+  "interesting_facts": [],
+  "similar_in_library": [
+    {
+      "title_id": "T2494",
+      "title": "Electric Machines"
+    },
+    {
+      "title_id": "T2527",
+      "title": "Electrical Machinery Fundamentals"
+    },
+    {
+      "title_id": "T2493",
+      "title": "Electric Machinery"
+    },
+    {
+      "title_id": "T2351",
+      "title": "A Textbook of Electrical Technology II: AC and DC Machines"
+    }
+  ],
+  "notes": "The book is identified by its ISBN, but no table of contents was found. Key topics are the standard scope of an electrical machines fundamentals text and weren't confirmed against the book's chapters.",
+  "catalog": {
+    "title": "Fundamentals of Electrical Machines",
+    "authors": "Gupta B R; Vandana Singhal",
+    "publisher": "New Age International Publishers",
+    "year": "2011",
+    "edition": "Indian",
+    "department": "EEE",
+    "isbn13": "9788122416145",
+    "total_copies": "25"
+  }
+}
