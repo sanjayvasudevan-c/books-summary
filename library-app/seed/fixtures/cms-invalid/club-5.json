@@ -1,0 +1,67 @@
+{
+ "type": "club",
+ "value": {
+  "name": "CIT Tech Circle",
+  "slug": "cit-tech-circle",
+  "tagline": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+  "description": "A club for people who build things.",
+  "links": [
+   {
+    "label": "l",
+    "url": "https://x.y"
+   },
+   {
+    "label": "l",
+    "url": "https://x.y"
+   },
+   {
+    "label": "l",
+    "url": "https://x.y"
+   },
+   {
+    "label": "l",
+    "url": "https://x.y"
+   },
+   {
+    "label": "l",
+    "url": "https://x.y"
+   },
+   {
+    "label": "l",
+    "url": "https://x.y"
+   },
+   {
+    "label": "l",
+    "url": "https://x.y"
+   }
+  ],
+  "order": 1
+ },
+ "ctx": {
+  "titleIds": [
+   "T1551",
+   "T0934",
+   "T1203"
+  ],
+  "topicSlugs": [
+   "linux",
+   "c-programming",
+   "databases"
+  ],
+  "clubIds": [
+   "tech-circle"
+  ],
+  "now": "2026-12-12T00:00:00Z",
+  "publishing": false
+ },
+ "expect": [
+  {
+   "field": "tagline",
+   "code": "too_long"
+  },
+  {
+   "field": "links",
+   "code": "too_many"
+  }
+ ]
+}

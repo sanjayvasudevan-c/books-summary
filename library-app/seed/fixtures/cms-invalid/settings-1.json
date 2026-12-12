@@ -1,0 +1,39 @@
+{
+ "type": "settings",
+ "value": {
+  "quietStart": "22:00",
+  "quietEnd": "07:00",
+  "reelSessionSize": 99,
+  "reelSessionsPerDay": 3,
+  "assistantDailyLimit": 20,
+  "opusPerUserPerDay": 3,
+  "assistantMonthlyBudgetUsd": 25,
+  "modelCheap": "claude-haiku-5-5",
+  "modelDeep": "claude-opus-5-5",
+  "xpWeeklyCap": 300,
+  "ambientDefault": "soft-pad"
+ },
+ "ctx": {
+  "titleIds": [
+   "T1551",
+   "T0934",
+   "T1203"
+  ],
+  "topicSlugs": [
+   "linux",
+   "c-programming",
+   "databases"
+  ],
+  "clubIds": [
+   "tech-circle"
+  ],
+  "now": "2026-12-12T00:00:00Z",
+  "publishing": false
+ },
+ "expect": [
+  {
+   "field": "reelSessionSize",
+   "code": "out_of_range"
+  }
+ ]
+}

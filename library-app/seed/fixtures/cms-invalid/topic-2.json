@@ -1,0 +1,53 @@
+{
+ "type": "topic",
+ "value": {
+  "slug": "operating-systems",
+  "name": "Operating systems",
+  "aliases": [
+   "os",
+   "operating system"
+  ],
+  "ddcPrefixes": [
+   "005.43"
+  ],
+  "freeResources": [
+   {
+    "label": "x",
+    "url": "ftp://x",
+    "kind": "pdf"
+   }
+  ],
+  "parent": "Bad Parent"
+ },
+ "ctx": {
+  "titleIds": [
+   "T1551",
+   "T0934",
+   "T1203"
+  ],
+  "topicSlugs": [
+   "linux",
+   "c-programming",
+   "databases"
+  ],
+  "clubIds": [
+   "tech-circle"
+  ],
+  "now": "2026-12-12T00:00:00Z",
+  "publishing": false
+ },
+ "expect": [
+  {
+   "field": "parent",
+   "code": "bad_slug"
+  },
+  {
+   "field": "freeResources.0.url",
+   "code": "bad_url"
+  },
+  {
+   "field": "freeResources.0.kind",
+   "code": "bad_option"
+  }
+ ]
+}

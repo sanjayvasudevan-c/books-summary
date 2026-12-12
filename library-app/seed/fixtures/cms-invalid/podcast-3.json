@@ -1,0 +1,39 @@
+{
+ "type": "podcast",
+ "value": {
+  "clubId": "tech-circle",
+  "title": "From Hello World to Hired",
+  "excerpt": "Learning C the hard way",
+  "audioUrl": "https://example.org/podcast/ep1",
+  "durationMin": "24",
+  "topics": [
+   "c-programming"
+  ],
+  "linkedTitleIds": [
+   "T1551"
+  ]
+ },
+ "ctx": {
+  "titleIds": [
+   "T1551",
+   "T0934",
+   "T1203"
+  ],
+  "topicSlugs": [
+   "linux",
+   "c-programming",
+   "databases"
+  ],
+  "clubIds": [
+   "tech-circle"
+  ],
+  "now": "2026-12-12T00:00:00Z",
+  "publishing": false
+ },
+ "expect": [
+  {
+   "field": "durationMin",
+   "code": "bad_number"
+  }
+ ]
+}

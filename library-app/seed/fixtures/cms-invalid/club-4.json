@@ -1,0 +1,27 @@
+{
+ "type": "club",
+ "value": "not an object",
+ "ctx": {
+  "titleIds": [
+   "T1551",
+   "T0934",
+   "T1203"
+  ],
+  "topicSlugs": [
+   "linux",
+   "c-programming",
+   "databases"
+  ],
+  "clubIds": [
+   "tech-circle"
+  ],
+  "now": "2026-12-12T00:00:00Z",
+  "publishing": false
+ },
+ "expect": [
+  {
+   "field": "",
+   "code": "bad_type"
+  }
+ ]
+}

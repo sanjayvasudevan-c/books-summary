@@ -1,0 +1,43 @@
+{
+ "type": "club",
+ "value": {
+  "name": "CIT Tech Circle",
+  "slug": "cit-tech-circle",
+  "tagline": "Builders, breakers and late-night debuggers",
+  "description": "A club for people who build things.",
+  "links": [
+   {
+    "label": "ok",
+    "url": "https://a.b"
+   },
+   {
+    "label": "bad",
+    "url": "http://a.b"
+   }
+  ],
+  "order": 1
+ },
+ "ctx": {
+  "titleIds": [
+   "T1551",
+   "T0934",
+   "T1203"
+  ],
+  "topicSlugs": [
+   "linux",
+   "c-programming",
+   "databases"
+  ],
+  "clubIds": [
+   "tech-circle"
+  ],
+  "now": "2026-12-12T00:00:00Z",
+  "publishing": false
+ },
+ "expect": [
+  {
+   "field": "links.1.url",
+   "code": "bad_url"
+  }
+ ]
+}

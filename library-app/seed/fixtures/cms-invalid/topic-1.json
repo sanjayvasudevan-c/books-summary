@@ -1,0 +1,44 @@
+{
+ "type": "topic",
+ "value": {
+  "slug": "operating-systems",
+  "name": "Operating systems",
+  "aliases": [
+   "os",
+   "os"
+  ],
+  "ddcPrefixes": [
+   "005.43"
+  ],
+  "freeResources": [
+   {
+    "label": "OSTEP",
+    "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+    "kind": "docs"
+   }
+  ]
+ },
+ "ctx": {
+  "titleIds": [
+   "T1551",
+   "T0934",
+   "T1203"
+  ],
+  "topicSlugs": [
+   "linux",
+   "c-programming",
+   "databases"
+  ],
+  "clubIds": [
+   "tech-circle"
+  ],
+  "now": "2026-12-12T00:00:00Z",
+  "publishing": false
+ },
+ "expect": [
+  {
+   "field": "aliases.1",
+   "code": "duplicate"
+  }
+ ]
+}

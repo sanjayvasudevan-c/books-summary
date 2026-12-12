@@ -1,0 +1,39 @@
+{
+ "type": "club",
+ "value": {
+  "name": "CIT Tech Circle",
+  "slug": "Not Kebab",
+  "tagline": "Builders, breakers and late-night debuggers",
+  "description": "A club for people who build things.",
+  "links": [
+   {
+    "label": "Site",
+    "url": "https://example.org/tech"
+   }
+  ],
+  "order": 1
+ },
+ "ctx": {
+  "titleIds": [
+   "T1551",
+   "T0934",
+   "T1203"
+  ],
+  "topicSlugs": [
+   "linux",
+   "c-programming",
+   "databases"
+  ],
+  "clubIds": [
+   "tech-circle"
+  ],
+  "now": "2026-12-12T00:00:00Z",
+  "publishing": false
+ },
+ "expect": [
+  {
+   "field": "slug",
+   "code": "bad_slug"
+  }
+ ]
+}

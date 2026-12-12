@@ -1,0 +1,33 @@
+{
+ "type": "article",
+ "value": {
+  "clubId": "tech-circle",
+  "title": "Your first week with Linux",
+  "excerpt": "Ten commands that matter.",
+  "body": "# Hello\n\n**bold** text",
+  "topics": [
+   "linux"
+  ],
+  "linkedTitleIds": [
+   "T1203"
+  ]
+ },
+ "ctx": {
+  "titleIds": [
+   "T1551",
+   "T0934",
+   "T1203"
+  ],
+  "topicSlugs": [
+   "linux",
+   "c-programming",
+   "databases"
+  ],
+  "clubIds": [
+   "tech-circle"
+  ],
+  "now": "2026-12-12T00:00:00Z",
+  "publishing": false
+ },
+ "expect": []
+}
