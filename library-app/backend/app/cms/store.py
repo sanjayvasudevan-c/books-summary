@@ -15,6 +15,7 @@ class CmsStore(Protocol):
     def set(self, col: str, id: str, data: dict, merge: bool = False) -> None: ...
     def commit(self, ops: list[Op]) -> None: ...
     def delete(self, col: str, id: str) -> None: ...
+    def list_ids(self, col: str) -> list[str]: ...
     def list(self, col: str, *, where: Iterable[Where] = (), order_by: str | None = None, limit: int | None = None) -> list[dict]: ...
 
 
@@ -61,6 +62,9 @@ class MemoryStore:
     def delete(self, col, id):
         self.writes += 1
         self.data.get(col, {}).pop(id, None)
+
+    def list_ids(self, col):
+        return sorted(self.data.get(col, {}))
 
     def list(self, col, *, where=(), order_by=None, limit=None):
         rows = [{"id": i, **copy.deepcopy(d)} for i, d in self.data.get(col, {}).items()]

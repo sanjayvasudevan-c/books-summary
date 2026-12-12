@@ -1,0 +1,493 @@
+[
+ {
+  "title_id": "T4046",
+  "title": "Steam Table with Mollier Diagram in SI Units",
+  "authors": "Khurmi R S",
+  "verification": "verified",
+  "edition_note": "S. Chand booklet by R.S. Khurmi and N. Khurmi (ISBN 9788121906548), about 32-35 pages; revised edition that added a supercritical steam table.",
+  "sources": [
+   "https://www.schandpublishing.com/books/tech-professional/mechanical-engineering/steam-tables-with-mollier-diagrams-si-units/9788121906548",
+   "https://kopykitab.com/Steam-Tables-First-Edition-by-RS-Khurmi-N-Khurmi"
+  ],
+  "summary": "A slim data booklet that gives the properties of water and steam in SI units, plus a Mollier (h-s) diagram, for use in thermodynamics and thermal engineering problems. It opens with a short note on SI unit rules and how to read steam tables and the Mollier chart, then gives saturated-water tables (by temperature and by pressure) and superheated and supercritical steam tables. It is the kind of book you keep open beside your problem sheet: no theory chapters, just the numbers you need for enthalpy, entropy and specific volume. Many students carry it into exams where approved steam tables are allowed.",
+  "chapters": [
+   "1. Rules for S.I. Units",
+   "2. Introduction to Steam Tables and Mollier Diagram",
+   "3. Saturated Water and Steam (Temperature) Tables",
+   "4. Saturated Water and Steam (Pressure) Tables",
+   "5. Specific Volume of Superheated Steam",
+   "6. Specific Enthalpy of Superheated Steam",
+   "7. Specific Entropy of Superheated Steam",
+   "8. Specific Volume, Enthalpy and Entropy of Supercritical Steam"
+  ],
+  "key_topics": [
+   "Saturated water and steam properties",
+   "Superheated steam tables",
+   "Supercritical steam",
+   "Mollier (h-s) diagram",
+   "Dryness fraction calculations",
+   "Specific enthalpy and entropy",
+   "Interpolation in property tables",
+   "SI unit conventions"
+  ],
+  "prerequisites": [
+   "Basic thermodynamics: properties of pure substances",
+   "First and second laws of thermodynamics"
+  ],
+  "difficulty": "Beginner",
+  "subjects_served": [
+   "Engineering Thermodynamics",
+   "Thermal Engineering",
+   "Power Plant Engineering",
+   "Applied Thermodynamics"
+  ],
+  "best_for": "Mechanical students solving steam, Rankine cycle and turbine problems — borrow it for the whole thermo semester and for exams that permit steam tables.",
+  "hook": "Thirty-odd pages of numbers that quietly run every steam power plant problem you'll ever solve.",
+  "mood_tags": [
+   "exam-saver",
+   "reference",
+   "quick-lookup",
+   "must-carry"
+  ],
+  "hotspot_concepts": [
+   {
+    "concept": "The critical point (about 374 °C and 221 bar) where liquid water and steam become indistinguishable",
+    "reel_angle": "Show the saturation table rows where hf and hg get closer and closer until they meet, then cut to a sealed-tube video where the meniscus disappears."
+   },
+   {
+    "concept": "Reading a Mollier chart: follow a vertical line for an ideal turbine expansion",
+    "reel_angle": "Draw a straight vertical drop on the h-s chart and read the enthalpy drop — 30 seconds to show why isentropic expansion is just a vertical line."
+   },
+   {
+    "concept": "Dryness fraction: steam that is 90% vapour and 10% droplets",
+    "reel_angle": "Use h = hf + x·hfg with real table numbers to show how a few percent of moisture changes the energy a turbine gets."
+   },
+   {
+    "concept": "Water boils at lower temperature at lower pressure",
+    "reel_angle": "Pick 1 bar vs 0.1 bar rows from the pressure table — boiling at about 100 °C vs about 46 °C — tie it to why condensers run under vacuum."
+   }
+  ],
+  "interesting_facts": [
+   "R.S. Khurmi's S. Chand titles (Strength of Materials, Machine Design, Thermal Engineering) have been staples for Indian mechanical students for decades; this steam table booklet's copyright dates back to 1984.",
+   "A later revision added a dedicated table for supercritical steam, reflecting the shift toward supercritical boilers in modern power plants."
+  ],
+  "similar_in_library": [
+   {
+    "title_id": "T3568",
+    "title": "A Textbook of Steam Tables"
+   },
+   {
+    "title_id": "T3795",
+    "title": "Gas Tables for Compressible Flow Calculations"
+   },
+   {
+    "title_id": "T4101",
+    "title": "Thermodynamics: An Engineering Approach"
+   },
+   {
+    "title_id": "T3741",
+    "title": "Engineering Thermodynamics"
+   }
+  ],
+  "notes": "Catalog lists only R.S. Khurmi; publisher pages credit R.S. Khurmi and N. Khurmi. Page count varies by listing (32-35).",
+  "catalog": {
+   "title": "Steam Table with Mollier Diagram in SI Units",
+   "authors": "Khurmi R S",
+   "publisher": "S. Chand & Company Ltd.",
+   "year": "2012",
+   "edition": "Indian",
+   "department": "Mech",
+   "isbn13": "9788121906548",
+   "total_copies": "195"
+  }
+ },
+ {
+  "title_id": "T4134",
+  "title": "Heat and Mass Transfer Data Book",
+  "authors": "Kothandaraman C P; Subramanyan S",
+  "verification": "partial",
+  "edition_note": "New Age International; the library copy (ISBN 9789386649300, 2018) is one of the later editions (8th edition 2014, 10th multi-colour edition 2019 exist). Section names below come from the publisher's synopsis, not a full TOC.",
+  "sources": [
+   "https://test.blackwells.co.uk/bookshop/product/Heat-and-Mass-Transfer-Data-Book-by-C-P-Kothandaraman-S-V-Subramanyan/9788122435955",
+   "https://www.flipkart.com/heat-mass-transfer-data-book-10th-multi-colour/p/itm751dc21854e73"
+  ],
+  "summary": "The 'HMT data book' that almost every Tamil Nadu mechanical student meets in their Heat and Mass Transfer course. It is a compact collection of property tables (for solids, liquids, gases, building and insulating materials), correlations and charts covering conduction, convection, boiling and condensation, radiation, heat exchangers and mass transfer, all in SI units. Each set of correlations comes with notes on where it applies, so you can pick the right Nusselt number formula for your flow case. It is meant to sit beside a standard textbook, not replace one.",
+  "chapters": [
+   "1. Chapter 1",
+   "2. Chapter 2",
+   "3. Chapter 3",
+   "4. Chapter 4",
+   "5. Chapter 5",
+   "6. Chapter 6",
+   "7. Chapter 7",
+   "8. Chapter 8",
+   "9. Chapter 9",
+   "10. Chapter 10",
+   "11. Chapter 11",
+   "12. Chapter 12",
+   "13. Chapter 13",
+   "14. Chapter 14",
+   "15. Chapter 15",
+   "16. Chapter 16",
+   "17. Chapter 17",
+   "18. Chapter 18",
+   "19. Chapter 19",
+   "20. Chapter 20",
+   "21. Chapter 21",
+   "22. Chapter 22",
+   "23. Chapter 23",
+   "24. Chapter 24",
+   "25. Chapter 25",
+   "26. Chapter 26",
+   "27. Chapter 27",
+   "28. Chapter 28",
+   "29. Chapter 29",
+   "30. Chapter 30",
+   "31. Chapter 31",
+   "32. Chapter 32",
+   "33. Chapter 33",
+   "34. Chapter 34",
+   "35. Chapter 35",
+   "36. Chapter 36",
+   "37. Chapter 37",
+   "38. Chapter 38",
+   "39. Chapter 39",
+   "40. Chapter 40",
+   "41. Chapter 41",
+   "42. Chapter 42",
+   "43. Chapter 43",
+   "44. Chapter 44",
+   "45. Chapter 45",
+   "46. Chapter 46",
+   "47. Chapter 47",
+   "48. Chapter 48",
+   "49. Chapter 49",
+   "50. Chapter 50",
+   "51. Chapter 51",
+   "52. Chapter 52",
+   "53. Chapter 53",
+   "54. Chapter 54",
+   "55. Chapter 55",
+   "56. Chapter 56",
+   "57. Chapter 57",
+   "58. Chapter 58",
+   "59. Chapter 59",
+   "60. Chapter 60",
+   "61. Chapter 61",
+   "62. Chapter 62",
+   "63. Chapter 63",
+   "64. Chapter 64",
+   "65. Chapter 65",
+   "66. Chapter 66",
+   "67. Chapter 67",
+   "68. Chapter 68",
+   "69. Chapter 69",
+   "70. Chapter 70",
+   "71. Chapter 71",
+   "72. Chapter 72",
+   "73. Chapter 73",
+   "74. Chapter 74",
+   "75. Chapter 75",
+   "76. Chapter 76",
+   "77. Chapter 77",
+   "78. Chapter 78",
+   "79. Chapter 79",
+   "80. Chapter 80",
+   "81. Chapter 81",
+   "82. Chapter 82",
+   "83. Chapter 83",
+   "84. Chapter 84",
+   "85. Chapter 85",
+   "86. Chapter 86",
+   "87. Chapter 87",
+   "88. Chapter 88",
+   "89. Chapter 89",
+   "90. Chapter 90"
+  ],
+  "key_topics": [
+   "Thermophysical properties of solids, liquids and gases",
+   "Thermal conductivity of building and insulating materials",
+   "Transient conduction charts",
+   "Forced and natural convection correlations",
+   "Boiling and condensation correlations",
+   "Radiation shape factors and emissivity",
+   "Heat exchanger effectiveness (NTU) charts",
+   "Mass diffusion data"
+  ],
+  "prerequisites": [
+   "Engineering Thermodynamics",
+   "Basic fluid mechanics (Reynolds number, laminar vs turbulent flow)",
+   "Engineering Mathematics (differential equations)"
+  ],
+  "difficulty": "Intermediate",
+  "subjects_served": [
+   "Heat and Mass Transfer",
+   "Thermal Engineering",
+   "Refrigeration and Air Conditioning",
+   "Thermal Engineering Laboratory"
+  ],
+  "best_for": "Mechanical and Mechatronics students in the Heat and Mass Transfer semester — keep it with you for every tutorial and the end-semester exam where approved data books are allowed.",
+  "hook": "The right correlation turns a scary convection problem into a five-line calculation — this book is where you find it.",
+  "mood_tags": [
+   "exam-saver",
+   "reference",
+   "must-carry",
+   "quick-lookup"
+  ],
+  "hotspot_concepts": [
+   {
+    "concept": "Nusselt number: one dimensionless number that tells you how much better convection is than pure conduction",
+    "reel_angle": "Compare air blowing on a hot plate vs still air — pull the two correlations from the data book and show the heat transfer jump in 30 seconds."
+   },
+   {
+    "concept": "Picking the right correlation: Reynolds number decides laminar or turbulent",
+    "reel_angle": "Flowchart reel: compute Re, check the range printed next to each formula, and show how a wrong pick gives a wildly different answer."
+   },
+   {
+    "concept": "Heisler / transient conduction charts",
+    "reel_angle": "Ask 'how long until the centre of a steel ball cools to 100 °C?' and solve it on a chart instead of a differential equation."
+   },
+   {
+    "concept": "Radiation shape factor: two surfaces can exchange heat without touching anything in between",
+    "reel_angle": "Show two parallel plates and how the view factor chart changes as you move them apart."
+   },
+   {
+    "concept": "Why insulation materials have such low thermal conductivity",
+    "reel_angle": "Compare k values of copper, brick and glass wool from the tables — orders of magnitude apart — and link it to trapped air."
+   }
+  ],
+  "interesting_facts": [
+   "Anna University heat and mass transfer exam papers commonly carry the note that use of an approved HMT data book is permitted, which is why this book appears on almost every mechanical student's desk in Tamil Nadu.",
+   "The book has gone through many editions with New Age International, including a multi-colour 10th edition around 2019."
+  ],
+  "similar_in_library": [
+   {
+    "title_id": "T3781",
+    "title": "Fundamentals of Heat and Mass Transfer"
+   },
+   {
+    "title_id": "T3815",
+    "title": "Heat and Mass Transfer"
+   },
+   {
+    "title_id": "T3780",
+    "title": "Fundamentals of Heat and Mass Transfer"
+   },
+   {
+    "title_id": "T3821",
+    "title": "Heat Transfer in SI Units"
+   },
+   {
+    "title_id": "T4014",
+    "title": "Refrigerant Tables and Charts: Including Air Conditioning Data"
+   },
+   {
+    "title_id": "T8888",
+    "title": "Missing"
+   }
+  ],
+  "notes": "Exact chapter order and titles not seen; the six sections are the areas named in the publisher's synopsis. Catalog lists co-author as 'Subramanyan S' (S.V. Subramanyan on publisher listings).",
+  "catalog": {
+   "title": "Heat and Mass Transfer Data Book",
+   "authors": "Kothandaraman C P; Subramanyan S",
+   "publisher": "New Age International Publishers",
+   "year": "2018",
+   "edition": "Indian",
+   "department": "Mech; Mctr",
+   "isbn13": "9789386649300",
+   "total_copies": "190"
+  }
+ },
+ {
+  "title_id": "T3388",
+  "title": "Engineering Mathematics II",
+  "authors": "Balaji G",
+  "verification": "unverified",
+  "edition_note": "Self-published by G. Balaji (Balaji Publishers, Chennai), 2017 printing, ISBN 9789384769277. Likely written for the Anna University Regulation 2017 course MA8251 Engineering Mathematics II, but the contents page was not seen.",
+  "sources": [
+   "https://www.inspirenignite.com/anna-university/engineering-mathematics-ii-cse-2nd-sem-syllabus-for-be-2017-regulation-anna-univ/"
+  ],
+  "summary": "A second-semester engineering mathematics textbook by G. Balaji, a Chennai author whose maths books are written specifically for Anna University students. Books of this kind are organised by the five units of the Anna University Engineering Mathematics II syllabus (for the 2017 regulation: matrices, vector calculus, analytic functions, complex integration and Laplace transforms), with many solved university-style problems and past-paper questions. It is exam-focused rather than theory-heavy: worked examples first, then practice. Good for building speed on the standard problem types that appear every semester.",
+  "chapters": [],
+  "key_topics": [
+   "Eigenvalues and eigenvectors",
+   "Cayley-Hamilton theorem and diagonalisation",
+   "Gradient, divergence and curl",
+   "Green's, Gauss divergence and Stokes' theorems",
+   "Analytic functions and Cauchy-Riemann equations",
+   "Conformal mapping and bilinear transformation",
+   "Complex integration and residues",
+   "Laplace transforms and inverse transforms",
+   "Solving ODEs using Laplace transforms"
+  ],
+  "prerequisites": [
+   "Engineering Mathematics I (calculus, matrices basics)",
+   "Higher-secondary algebra and trigonometry"
+  ],
+  "difficulty": "Intermediate",
+  "subjects_served": [
+   "Engineering Mathematics II",
+   "Transforms and Partial Differential Equations (foundation)",
+   "Signals and Systems (Laplace background)"
+  ],
+  "best_for": "First-year students in their second semester who want lots of solved Anna University-pattern problems before internals and end-semester exams.",
+  "hook": "Complex numbers stop being 'imaginary' once you see them turning hard integrals into easy ones.",
+  "mood_tags": [
+   "exam-saver",
+   "problem-practice",
+   "first-year"
+  ],
+  "hotspot_concepts": [
+   {
+    "concept": "Cayley-Hamilton theorem: every square matrix satisfies its own characteristic equation",
+    "reel_angle": "Take a 2x2 matrix, write its characteristic equation, plug the matrix in and watch it become the zero matrix — then use it to find the inverse without any cofactors."
+   },
+   {
+    "concept": "Divergence and curl as 'source' and 'swirl'",
+    "reel_angle": "Show water flowing from a tap (divergence) and a whirlpool in a bucket (curl), then the formulas that measure each."
+   },
+   {
+    "concept": "Laplace transform turns differential equations into algebra",
+    "reel_angle": "Solve a spring-mass ODE in three lines with the Laplace table vs a page of classical method."
+   },
+   {
+    "concept": "Residue theorem: compute a hard real integral by walking around a circle in the complex plane",
+    "reel_angle": "Animate a contour enclosing a pole and show the answer pop out as 2πi times the residue."
+   }
+  ],
+  "interesting_facts": [
+   "The Laplace transform is named after French mathematician Pierre-Simon Laplace, but it became a standard engineering tool much later through work on operational calculus for circuits and control."
+  ],
+  "similar_in_library": [
+   {
+    "title_id": "T3709",
+    "title": "Engineering Mathematics II"
+   },
+   {
+    "title_id": "T3387",
+    "title": "Engineering Mathematics II"
+   },
+   {
+    "title_id": "T3402",
+    "title": "Higher Engineering Mathematics"
+   },
+   {
+    "title_id": "T3337",
+    "title": "Advanced Engineering Mathematics"
+   }
+  ],
+  "notes": "Local Anna University-oriented textbook with little online information; no table of contents found, so chapters are left empty. Unit topics above are from the Anna University R2017 MA8251 syllabus that a 2017 edition most likely follows; the exact regulation/edition was not confirmed.",
+  "catalog": {
+   "title": "Engineering Mathematics II",
+   "authors": "Balaji G",
+   "publisher": "G Balaji",
+   "year": "2017",
+   "edition": "Indian",
+   "department": "Maths",
+   "isbn13": "9789384769277",
+   "total_copies": "119"
+  }
+ },
+ {
+  "title_id": "T9999",
+  "title": "Ghost",
+  "authors": "Khurmi R S",
+  "verification": "verified",
+  "edition_note": "S. Chand booklet by R.S. Khurmi and N. Khurmi (ISBN 9788121906548), about 32-35 pages; revised edition that added a supercritical steam table.",
+  "sources": [
+   "https://www.schandpublishing.com/books/tech-professional/mechanical-engineering/steam-tables-with-mollier-diagrams-si-units/9788121906548",
+   "https://kopykitab.com/Steam-Tables-First-Edition-by-RS-Khurmi-N-Khurmi"
+  ],
+  "summary": "A slim data booklet that gives the properties of water and steam in SI units, plus a Mollier (h-s) diagram, for use in thermodynamics and thermal engineering problems. It opens with a short note on SI unit rules and how to read steam tables and the Mollier chart, then gives saturated-water tables (by temperature and by pressure) and superheated and supercritical steam tables. It is the kind of book you keep open beside your problem sheet: no theory chapters, just the numbers you need for enthalpy, entropy and specific volume. Many students carry it into exams where approved steam tables are allowed.",
+  "chapters": [
+   "1. Rules for S.I. Units",
+   "2. Introduction to Steam Tables and Mollier Diagram",
+   "3. Saturated Water and Steam (Temperature) Tables",
+   "4. Saturated Water and Steam (Pressure) Tables",
+   "5. Specific Volume of Superheated Steam",
+   "6. Specific Enthalpy of Superheated Steam",
+   "7. Specific Entropy of Superheated Steam",
+   "8. Specific Volume, Enthalpy and Entropy of Supercritical Steam"
+  ],
+  "key_topics": [
+   "Saturated water and steam properties",
+   "Superheated steam tables",
+   "Supercritical steam",
+   "Mollier (h-s) diagram",
+   "Dryness fraction calculations",
+   "Specific enthalpy and entropy",
+   "Interpolation in property tables",
+   "SI unit conventions"
+  ],
+  "prerequisites": [
+   "Basic thermodynamics: properties of pure substances",
+   "First and second laws of thermodynamics"
+  ],
+  "difficulty": "Beginner",
+  "subjects_served": [
+   "Engineering Thermodynamics",
+   "Thermal Engineering",
+   "Power Plant Engineering",
+   "Applied Thermodynamics"
+  ],
+  "best_for": "Mechanical students solving steam, Rankine cycle and turbine problems — borrow it for the whole thermo semester and for exams that permit steam tables.",
+  "hook": "Thirty-odd pages of numbers that quietly run every steam power plant problem you'll ever solve.",
+  "mood_tags": [
+   "exam-saver",
+   "reference",
+   "quick-lookup",
+   "must-carry"
+  ],
+  "hotspot_concepts": [
+   {
+    "concept": "The critical point (about 374 °C and 221 bar) where liquid water and steam become indistinguishable",
+    "reel_angle": "Show the saturation table rows where hf and hg get closer and closer until they meet, then cut to a sealed-tube video where the meniscus disappears."
+   },
+   {
+    "concept": "Reading a Mollier chart: follow a vertical line for an ideal turbine expansion",
+    "reel_angle": "Draw a straight vertical drop on the h-s chart and read the enthalpy drop — 30 seconds to show why isentropic expansion is just a vertical line."
+   },
+   {
+    "concept": "Dryness fraction: steam that is 90% vapour and 10% droplets",
+    "reel_angle": "Use h = hf + x·hfg with real table numbers to show how a few percent of moisture changes the energy a turbine gets."
+   },
+   {
+    "concept": "Water boils at lower temperature at lower pressure",
+    "reel_angle": "Pick 1 bar vs 0.1 bar rows from the pressure table — boiling at about 100 °C vs about 46 °C — tie it to why condensers run under vacuum."
+   }
+  ],
+  "interesting_facts": [
+   "R.S. Khurmi's S. Chand titles (Strength of Materials, Machine Design, Thermal Engineering) have been staples for Indian mechanical students for decades; this steam table booklet's copyright dates back to 1984.",
+   "A later revision added a dedicated table for supercritical steam, reflecting the shift toward supercritical boilers in modern power plants."
+  ],
+  "similar_in_library": [
+   {
+    "title_id": "T3568",
+    "title": "A Textbook of Steam Tables"
+   },
+   {
+    "title_id": "T3795",
+    "title": "Gas Tables for Compressible Flow Calculations"
+   },
+   {
+    "title_id": "T4101",
+    "title": "Thermodynamics: An Engineering Approach"
+   },
+   {
+    "title_id": "T3741",
+    "title": "Engineering Thermodynamics"
+   }
+  ],
+  "notes": "Catalog lists only R.S. Khurmi; publisher pages credit R.S. Khurmi and N. Khurmi. Page count varies by listing (32-35).",
+  "catalog": {
+   "title": "Steam Table with Mollier Diagram in SI Units",
+   "authors": "Khurmi R S",
+   "publisher": "S. Chand & Company Ltd.",
+   "year": "2012",
+   "edition": "Indian",
+   "department": "Mech",
+   "isbn13": "9788121906548",
+   "total_copies": "195"
+  }
+ }
+]
