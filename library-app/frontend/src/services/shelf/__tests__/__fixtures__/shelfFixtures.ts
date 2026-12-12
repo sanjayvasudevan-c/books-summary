@@ -1,6 +1,6 @@
-import { Slot } from '../../../types';
-import { AllocCtx, AllocInput, ShelfGeom, ShelfRules } from '../types';
-import { shelfSlotKey } from '../slots';
+import { Slot } from '../../../../types';
+import { AllocCtx, AllocInput, ShelfGeom, ShelfRules } from '../../types';
+import { shelfSlotKey } from '../../slots';
 
 export const S = (shelfId: string, bay: number, row: number): Slot => ({ shelfId, bay, row });
 

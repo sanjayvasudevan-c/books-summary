@@ -1,6 +1,6 @@
 import { NoFreeSpaceError, suggest } from '../allocator';
 import { slotKey } from '../slots';
-import { baseRules, fullShelf, mkCtx, mkInput, S } from './fixtures';
+import { baseRules, fullShelf, mkCtx, mkInput, S } from './__fixtures__/shelfFixtures';
 
 const key = (r: { best: { slot: any } }) => slotKey(r.best.slot);
 
