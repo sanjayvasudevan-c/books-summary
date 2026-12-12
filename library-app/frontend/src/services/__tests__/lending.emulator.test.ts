@@ -1,9 +1,10 @@
 import http from 'http';
-import { FirestoreLendingRepository } from '../firestoreAdapter';
+import { FirestoreLendingRepository, FirestoreBookRepository } from '../firestoreAdapter';
 import { Book } from '../../types';
 import { createUser, signInAs, adminSet, adminGet, adminCount } from '../../../tests/support/emulatorAuth';
 
 const repo = new FirestoreLendingRepository();
+const bookRepo = new FirestoreBookRepository();
 
 const mkBook = (id: string, extra: Partial<Book> = {}): Book =>
   ({
@@ -79,7 +80,10 @@ describe('lending (Firestore emulator)', () => {
     const book = await get('books', 'LIB1:CS01-1');
     expect(book.status).toBe('borrowed');
     expect(book.unavailableUntil).toBeTruthy();
-    expect(book.currentOwner.studentId).toBe(A.id);
+    expect(book.currentOwner).toBeUndefined();
+    expect(book.history).toBeUndefined();
+    const custody = await get('bookCustody', 'LIB1:CS01-1');
+    expect(custody.currentOwner.studentId).toBe(A.id);
     const issue = new Date(loan!.issueDate).getTime();
     const due = new Date(loan!.dueDate).getTime();
     const days = Math.round((due - issue) / 86400000);
@@ -135,8 +139,13 @@ describe('lending (Firestore emulator)', () => {
     expect(await repo.confirmReturnRequest(ret!.id, 'Dr. Rao')).toBe(true);
     const book = await get('books', 'LIB1:CS01-1');
     expect(book.status).toBe('on_shelf');
-    expect(book.currentOwner).toBeNull();
+    expect(book.currentOwner).toBeUndefined();
     expect(book.unavailableUntil).toBeUndefined();
+    const custody = await get('bookCustody', 'LIB1:CS01-1');
+    expect(custody.uid).toBeNull();
+    expect(custody.currentOwner).toBeNull();
+    expect(custody.history[0].returnedDate).toBeTruthy();
+    expect(custody.history[0].returnApprovedBy).toBe('Dr. Rao');
     const l = await get('loans', loan.loanId);
     expect(l.status).toBe('returned');
     expect(l.returnApprovedBy).toBe('Dr. Rao');
@@ -219,4 +228,45 @@ describe('lending (Firestore emulator)', () => {
     const mine = await repo.getUserActiveLoans(B.id); // argument for another student is ignored
     expect(mine.map((l) => l.loanId)).toEqual([loan.loanId]);
   });
+
+  it('custody records the borrower uid and loan history; legacy owner fields are scrubbed', async () => {
+    await admin_seedLegacy();
+    const { uid } = await asAlice();
+    const req = await repo.submitBorrowRequest(mkBook('LIB1:CS01-1'), A.id, A.name);
+    await asAdmin();
+    const loan = await repo.approveBorrowRequest(req.id);
+    const custody = await get('bookCustody', 'LIB1:CS01-1');
+    expect(custody.uid).toBe(uid);
+    expect(custody.history[0].loanId).toBe(loan!.loanId);
+    expect(custody.history).toHaveLength(2); // legacy entry preserved
+    const book = await get('books', 'LIB1:CS01-1');
+    expect(book.currentOwner).toBeUndefined();
+    expect(book.history).toBeUndefined();
+  });
+
+  it('getBooks: admin sees owner and history, student does not', async () => {
+    const loan = await borrowed();
+    await asAdmin();
+    const forAdmin = (await bookRepo.getBooks()).find((b) => b.id === 'LIB1:CS01-1')!;
+    expect(forAdmin.currentOwner?.studentId).toBe(A.id);
+    expect(forAdmin.history![0].loanId).toBe(loan.loanId);
+    await asBob();
+    const forStudent = (await bookRepo.getBooks()).find((b) => b.id === 'LIB1:CS01-1')!;
+    expect(forStudent.currentOwner).toBeUndefined();
+    expect(forStudent.history).toBeUndefined();
+  });
+
+  it('getBooks never seeds an empty catalog', async () => {
+    await clearAll();
+    await asAlice();
+    expect(await bookRepo.getBooks()).toEqual([]);
+    expect(await count('books')).toBe(0);
+  });
 });
+
+async function admin_seedLegacy() {
+  await adminSet('books', 'LIB1:CS01-1', {
+    currentOwner: null,
+    history: [{ loanId: 'LOAN-OLD', studentId: 'STU-0', studentName: 'Old', borrowedDate: '2026-01-01', dueDate: 'Jan 15, 2026', returnedDate: '2026-01-10' }]
+  }, true);
+}

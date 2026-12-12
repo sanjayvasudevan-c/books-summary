@@ -33,7 +33,6 @@ import { AuthService } from './authService';
 
 import mockLayout from '../../assets/data/layout.json';
 import mockCategories from '../../assets/data/categories.json';
-import mockBooks from '../../assets/data/books.json';
 
 const BOOKS_COL = 'books';
 const REQUESTS_COL = 'activeRequests';
@@ -46,43 +45,34 @@ function requireUid(): string {
   return uid;
 }
 
-let seedPromise: Promise<void> | null = null;
+const CUSTODY_COL = 'bookCustody';
 
-async function ensureBooksSeeded(): Promise<void> {
-  if (seedPromise) return seedPromise;
+/** bookCustody/{copyId}: who holds the copy and its loan history. Admin-read (plus the borrower). */
+interface CustodyDoc {
+  uid: string | null;
+  currentOwner: BookOwner | null;
+  history: BookHistoryEntry[];
+}
 
-  seedPromise = (async () => {
-    try {
-      const snap = await getDocs(collection(db, BOOKS_COL));
-      if (snap.empty) {
-        const batch = writeBatch(db);
-        for (const rawBook of mockBooks as Book[]) {
-          const ref = doc(db, BOOKS_COL, rawBook.id);
-          batch.set(ref, {
-            id: rawBook.id,
-            title: rawBook.title,
-            author: rawBook.author,
-            category: rawBook.category,
-            shelfId: rawBook.shelfId,
-            row: rawBook.row,
-            status: rawBook.status || 'on_shelf',
-            description: rawBook.description || '',
-            currentOwner: rawBook.currentOwner ?? null,
-            history: rawBook.history || [],
-            ratings: rawBook.ratings || [],
-            averageRating: rawBook.averageRating ?? 0,
-            ratingsCount: rawBook.ratingsCount ?? 0
-          });
-        }
-        await batch.commit();
-      }
-    } catch (err) {
-      console.warn('Firestore initial seed skipped or failed:', err);
-      seedPromise = null;
-    }
-  })();
+async function isAdminSession(): Promise<boolean> {
+  const user = auth.currentUser;
+  if (!user) return false;
+  try {
+    return (await user.getIdTokenResult()).claims.role === 'admin';
+  } catch {
+    return false;
+  }
+}
 
-  return seedPromise;
+// Borrower identity never lives on the (student-readable) books doc; legacy copies are scrubbed on touch.
+const SCRUB_LEGACY = { currentOwner: deleteField(), history: deleteField() };
+
+function withCustody(book: Book, custody?: CustodyDoc): Book {
+  return {
+    ...book,
+    currentOwner: custody ? custody.currentOwner : book.currentOwner ?? null,
+    history: custody ? custody.history : book.history || []
+  };
 }
 
 /**
@@ -92,19 +82,51 @@ export class FirestoreBookRepository implements IBookRepository {
   private cachedBooks: Book[] = [];
 
   subscribeToBooks(listener: (books: Book[]) => void): () => void {
-    ensureBooksSeeded();
-    const unsub = onSnapshot(
+    let books: Book[] = [];
+    let custody = new Map<string, CustodyDoc>();
+    let admin = false;
+    let disposed = false;
+    let unsubCustody: (() => void) | null = null;
+
+    const emit = () => {
+      const list = admin ? books.map((b) => withCustody(b, custody.get(b.id))) : books;
+      this.cachedBooks = list;
+      listener(list);
+    };
+
+    const unsubBooks = onSnapshot(
       collection(db, BOOKS_COL),
       (snapshot) => {
-        const list = snapshot.docs.map((d) => ({ ...(d.data() as Book), id: d.id }));
-        this.cachedBooks = list;
-        listener(list);
+        // Students never get borrower fields, even from legacy docs that still carry them.
+        books = snapshot.docs.map((d) => {
+          const { currentOwner, history, ...rest } = d.data() as Book;
+          return admin ? ({ ...rest, currentOwner, history, id: d.id } as Book) : ({ ...rest, id: d.id } as Book);
+        });
+        emit();
       },
       (err) => {
         console.warn('Firestore books snapshot error:', err);
       }
     );
-    return unsub;
+
+    isAdminSession().then((isAdmin) => {
+      if (disposed || !isAdmin) return;
+      admin = true;
+      unsubCustody = onSnapshot(
+        collection(db, CUSTODY_COL),
+        (snap) => {
+          custody = new Map(snap.docs.map((d) => [d.id, d.data() as CustodyDoc]));
+          emit();
+        },
+        (err) => console.warn('Firestore bookCustody snapshot error:', err)
+      );
+    });
+
+    return () => {
+      disposed = true;
+      unsubBooks();
+      unsubCustody?.();
+    };
   }
 
   async getLayout(): Promise<LayoutConfig> {
@@ -116,9 +138,17 @@ export class FirestoreBookRepository implements IBookRepository {
   }
 
   async getBooks(category?: string, shelfId?: string): Promise<Book[]> {
-    await ensureBooksSeeded();
-    const snap = await getDocs(collection(db, BOOKS_COL));
-    let list = snap.docs.map((d) => ({ ...(d.data() as Book), id: d.id }));
+    const admin = await isAdminSession();
+    const [snap, custodySnap] = await Promise.all([
+      getDocs(collection(db, BOOKS_COL)),
+      admin ? getDocs(collection(db, CUSTODY_COL)) : Promise.resolve(null)
+    ]);
+    const custody = new Map(custodySnap ? custodySnap.docs.map((d) => [d.id, d.data() as CustodyDoc]) : []);
+    let list = snap.docs.map((d) => {
+      const { currentOwner, history, ...rest } = d.data() as Book;
+      const base = { ...rest, id: d.id } as Book;
+      return admin ? withCustody({ ...base, currentOwner, history }, custody.get(d.id)) : base;
+    });
     this.cachedBooks = list;
 
     if (category) {
@@ -137,7 +167,10 @@ export class FirestoreBookRepository implements IBookRepository {
     const exactRef = doc(db, BOOKS_COL, trimmed);
     const exactSnap = await getDoc(exactRef);
     if (exactSnap.exists()) {
-      return { ...(exactSnap.data() as Book), id: exactSnap.id };
+      const { currentOwner, history, ...rest } = exactSnap.data() as Book;
+      return (await isAdminSession())
+        ? ({ ...rest, currentOwner, history, id: exactSnap.id } as Book)
+        : ({ ...rest, id: exactSnap.id } as Book);
     }
 
     // Fallback case-insensitive match for manually typed barcode IDs
@@ -157,8 +190,6 @@ export class FirestoreBookRepository implements IBookRepository {
       row: input.row,
       status: 'on_shelf',
       description: input.description || '',
-      currentOwner: null,
-      history: []
     };
 
     await setDoc(doc(db, BOOKS_COL, newId), newBook);
@@ -188,12 +219,15 @@ export class FirestoreBookRepository implements IBookRepository {
     historyEntry?: BookHistoryEntry
   ): Promise<Book> {
     const ref = doc(db, BOOKS_COL, id);
+    const custodyRef = doc(db, CUSTODY_COL, id);
     const updatedBook = await runTransaction(db, async (tx) => {
       const snap = await tx.get(ref);
       if (!snap.exists()) throw new Error('Book not found');
+      const custodySnap = await tx.get(custodyRef);
 
       const current = snap.data() as Book;
-      const history = [...(current.history || [])];
+      const prior = custodySnap.exists() ? (custodySnap.data() as CustodyDoc) : undefined;
+      const history = [...(prior?.history || current.history || [])];
 
       if (historyEntry) {
         const idx = history.findIndex((h) => h.loanId === historyEntry.loanId);
@@ -203,25 +237,12 @@ export class FirestoreBookRepository implements IBookRepository {
           history.unshift(historyEntry);
         }
       }
+      const owner = currentOwner !== undefined ? currentOwner : prior ? prior.currentOwner : current.currentOwner ?? null;
 
-      const patch: Record<string, any> = {
-        status,
-        history,
-        unavailableUntil: unavailableUntil ?? deleteField()
-      };
-      if (currentOwner !== undefined) {
-        patch.currentOwner = currentOwner;
-      }
-
-      tx.update(ref, patch);
-      return {
-        ...current,
-        id: snap.id,
-        status,
-        unavailableUntil,
-        currentOwner: currentOwner !== undefined ? currentOwner : current.currentOwner,
-        history
-      } as Book;
+      tx.update(ref, { status, unavailableUntil: unavailableUntil ?? deleteField(), ...SCRUB_LEGACY });
+      const next: CustodyDoc = { uid: prior?.uid ?? null, currentOwner: owner, history };
+      tx.set(custodyRef, next);
+      return { ...current, id: snap.id, status, unavailableUntil, currentOwner: owner, history } as Book;
     });
 
     return updatedBook;
@@ -443,14 +464,23 @@ export class FirestoreLendingRepository implements ILendingRepository {
         dueDate: formattedDueDate
       };
 
-      const updatedHistory = [historyEntry, ...(bookData.history || [])];
+      const custodyRef = doc(db, CUSTODY_COL, req.bookId);
+      const priorSnap = await tx.get(custodyRef);
+      const priorHistory = priorSnap.exists()
+        ? (priorSnap.data() as CustodyDoc).history
+        : bookData.history || [];
+      const custody: CustodyDoc = {
+        uid: req.studentUid ?? null,
+        currentOwner: owner,
+        history: [historyEntry, ...priorHistory]
+      };
 
       tx.update(bookRef, {
         status: 'borrowed',
         unavailableUntil: formattedDueDate,
-        currentOwner: owner,
-        history: updatedHistory
+        ...SCRUB_LEGACY
       });
+      tx.set(custodyRef, custody);
 
       tx.update(reqRef, {
         status: 'approved',
@@ -562,10 +592,14 @@ export class FirestoreLendingRepository implements ILendingRepository {
       const loanRef = req.loanId ? doc(db, LOANS_COL, req.loanId) : null;
       const loanSnap = loanRef ? await tx.get(loanRef) : null;
       const loanData = loanSnap?.exists() ? (loanSnap.data() as StudentLoan) : null;
+      const custodyRef = doc(db, CUSTODY_COL, req.bookId);
+      const custodySnap = await tx.get(custodyRef);
 
       if (bookSnap.exists()) {
         const bookData = bookSnap.data() as Book;
-        const history = [...(bookData.history || [])];
+        const history = [
+          ...(custodySnap.exists() ? (custodySnap.data() as CustodyDoc).history : bookData.history || [])
+        ];
         const histIdx = history.findIndex((h) => h.loanId === req.loanId);
         const closedEntry: BookHistoryEntry = {
           loanId: req.loanId || '',
@@ -586,9 +620,10 @@ export class FirestoreLendingRepository implements ILendingRepository {
         tx.update(bookRef, {
           status: 'on_shelf',
           unavailableUntil: deleteField(),
-          currentOwner: null,
-          history
+          ...SCRUB_LEGACY
         });
+        const released: CustodyDoc = { uid: null, currentOwner: null, history };
+        tx.set(custodyRef, released);
       }
 
       if (loanRef && loanSnap?.exists()) {
