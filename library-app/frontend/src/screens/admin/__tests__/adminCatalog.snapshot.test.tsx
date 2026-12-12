@@ -53,6 +53,13 @@ jest.mock('../../../services/api', () => ({
     updateBook: jest.fn()
   }
 }));
+jest.mock('../../../services/catalogRepository', () => ({
+  loadCatalog: jest.fn(async () => ({ copyTotal: 3, total: 3, titles: [], search: () => [] }))
+}));
+jest.mock('../../../hooks/useCatalog', () => {
+  const state = { catalog: { copyTotal: 3, total: 3, titles: [], search: () => [] }, loading: false, error: null };
+  return { useCatalog: () => state };
+}, );
 jest.mock('../../../services/lendingService', () => ({
   LendingService: {
     subscribe: jest.fn(() => () => {}),

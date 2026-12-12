@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { loadCatalog } from '../../services/catalogRepository';
 import { LibraryApiService } from '../../services/api';
 import { LendingService } from '../../services/lendingService';
 import { Book, BookInput, Category, LayoutConfig, ActiveRequest } from '../../types';
@@ -9,7 +10,10 @@ import { ReshelveItem, getTodayIso, loadReshelveQueue, saveReshelveQueue } from 
  * them. Handler bodies are moved unchanged from AdminCatalogScreen.
  */
 export function useAdminData() {
+  // Working set only: the copies named by pending requests and the reshelve queue (never the whole catalog).
   const [books, setBooks] = useState<Book[]>([]);
+  const [bookTotal, setBookTotal] = useState<number | undefined>(undefined);
+  const [borrowedCount, setBorrowedCount] = useState<number | undefined>(undefined);
   const [categories, setCategories] = useState<Category[]>([]);
   const [layout, setLayout] = useState<LayoutConfig | null>(null);
   const [pendingBorrows, setPendingBorrows] = useState<ActiveRequest[]>([]);
@@ -17,6 +21,8 @@ export function useAdminData() {
   const [reshelveQueue, setReshelveQueue] = useState<ReshelveItem[]>([]);
   const [busyRequestId, setBusyRequestId] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
+  const queueRef = useRef<ReshelveItem[]>([]);
+  queueRef.current = reshelveQueue;
 
   useEffect(() => {
     loadReshelveQueue().then((queue) => {
@@ -30,25 +36,30 @@ export function useAdminData() {
   };
 
   useEffect(() => {
-    loadCatalog();
+    loadCatalogData();
 
-    const unsubBooks = LibraryApiService.subscribeToBookChanges(() => loadCatalog());
-    const unsubLending = LendingService.subscribe(() => loadCatalog());
+    const unsubBooks = LibraryApiService.subscribeToBookChanges(() => loadCatalogData());
+    const unsubLending = LendingService.subscribe(() => loadCatalogData());
     return () => {
       unsubBooks();
       unsubLending();
     };
   }, []);
 
-  const loadCatalog = async () => {
-    const [bRes, cRes, lRes, pBorrows, pReturns] = await Promise.all([
-      LibraryApiService.getBooksPage({ limit: 50 }).then((p) => p.items),
+  const loadCatalogData = async () => {
+    const [cRes, lRes, pBorrows, pReturns, counts, catalog] = await Promise.all([
       LibraryApiService.getCategories(),
       LibraryApiService.getLayout(),
       LendingService.getPendingBorrowRequests(),
-      LendingService.getPendingReturnRequests()
+      LendingService.getPendingReturnRequests(),
+      LibraryApiService.getBookCounts(),
+      loadCatalog().catch(() => null)
     ]);
-    setBooks(bRes);
+    const ids = [...pBorrows, ...pReturns].map((r) => r.bookId).concat(queueRef.current.map((i) => i.bookId));
+    const working = ids.length ? await LibraryApiService.getBooksByIds(ids) : [];
+    setBooks(working);
+    setBookTotal(catalog?.copyTotal);
+    setBorrowedCount(counts.borrowed + counts.returnPending);
     setCategories(cRes);
     setLayout(lRes);
     setPendingBorrows(pBorrows);
@@ -60,7 +71,7 @@ export function useAdminData() {
     setBusyRequestId(requestId);
     try {
       await LendingService.approveBorrowRequest(requestId);
-      await loadCatalog();
+      await loadCatalogData();
     } catch (err: any) {
       setActionError(err?.message || 'Failed to approve borrow request.');
     } finally {
@@ -73,7 +84,7 @@ export function useAdminData() {
     setBusyRequestId(requestId);
     try {
       await LendingService.declineBorrowRequest(requestId);
-      await loadCatalog();
+      await loadCatalogData();
     } finally {
       setBusyRequestId(null);
     }
@@ -97,7 +108,7 @@ export function useAdminData() {
         };
         persistReshelveQueue([item, ...reshelveQueue]);
       }
-      await loadCatalog();
+      await loadCatalogData();
     } catch (err: any) {
       setActionError(err?.message || 'Failed to confirm return.');
     } finally {
@@ -110,7 +121,7 @@ export function useAdminData() {
     setBusyRequestId(requestId);
     try {
       await LendingService.declineReturnRequest(requestId);
-      await loadCatalog();
+      await loadCatalogData();
     } finally {
       setBusyRequestId(null);
     }
@@ -128,7 +139,7 @@ export function useAdminData() {
 
   const deleteBook = async (id: string) => {
     await LibraryApiService.deleteBook(id);
-    await loadCatalog();
+    await loadCatalogData();
   };
 
   const moveBookRow = async (book: Book, newRow: number) => {
@@ -141,11 +152,13 @@ export function useAdminData() {
       row: newRow,
       description: book.description
     });
-    await loadCatalog();
+    await loadCatalogData();
   };
 
   return {
     books,
+    bookTotal,
+    borrowedCount,
     categories,
     layout,
     pendingBorrows,
@@ -154,7 +167,7 @@ export function useAdminData() {
     busyRequestId,
     actionError,
     dismissActionError: () => setActionError(null),
-    reload: loadCatalog,
+    reload: loadCatalogData,
     approveBorrow,
     declineBorrow,
     confirmReturn,

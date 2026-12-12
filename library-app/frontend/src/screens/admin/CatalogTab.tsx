@@ -13,6 +13,11 @@ interface CatalogTabProps {
   onAudit: (book: Book) => void;
   onShowQR: (book: Book) => void;
   onDelete: (id: string) => void;
+  /** Paged mode: `books` is already the search result; the pack total feeds the placeholder. */
+  prefiltered?: boolean;
+  hasMore?: boolean;
+  onLoadMore?: () => void;
+  totalCount?: number;
 }
 
 export const CatalogTab: React.FC<CatalogTabProps> = ({
@@ -24,9 +29,13 @@ export const CatalogTab: React.FC<CatalogTabProps> = ({
   onAddBook,
   onAudit,
   onShowQR,
-  onDelete
+  onDelete,
+  prefiltered,
+  hasMore,
+  onLoadMore,
+  totalCount
 }) => {
-  const filteredBooks = books.filter((b) => {
+  const filteredBooks = prefiltered ? books : books.filter((b) => {
     const q = searchQuery.toLowerCase();
     const readableShelf = getReadableShelfName(b.shelfId, layout).toLowerCase();
     return (
@@ -58,7 +67,7 @@ export const CatalogTab: React.FC<CatalogTabProps> = ({
 
       <View className="px-5 pb-3">
         <TextInput
-          placeholder={`Search from ${books.length} books`}
+          placeholder={`Search from ${totalCount ?? books.length} books`}
           placeholderTextColor="#64748b"
           value={searchQuery}
           onChangeText={onSearchChange}
@@ -71,6 +80,7 @@ export const CatalogTab: React.FC<CatalogTabProps> = ({
         keyExtractor={(item) => item.id}
         contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 120 }}
         showsVerticalScrollIndicator={false}
+        {...(hasMore && onLoadMore ? { onEndReached: onLoadMore, onEndReachedThreshold: 0.5 } : {})}
         renderItem={({ item }) => {
           const isBorrowed = item.status === 'borrowed';
           const isPendingReturn = item.status === 'return_pending';

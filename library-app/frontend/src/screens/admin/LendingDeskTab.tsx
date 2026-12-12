@@ -9,6 +9,9 @@ interface LendingDeskTabProps {
   safeTopPadding: number;
   layout: LayoutConfig | null;
   books: Book[];
+  /** Optional: catalog totals when `books` is only the working set. */
+  totalBooks?: number;
+  borrowedCount?: number;
   pendingBorrows: ActiveRequest[];
   pendingReturns: ActiveRequest[];
   busyRequestId: string | null;
@@ -27,6 +30,8 @@ export const LendingDeskTab: React.FC<LendingDeskTabProps> = ({
   safeTopPadding,
   layout,
   books,
+  totalBooks,
+  borrowedCount,
   pendingBorrows,
   pendingReturns,
   busyRequestId,
@@ -40,9 +45,8 @@ export const LendingDeskTab: React.FC<LendingDeskTabProps> = ({
   onRejectReturn
 }) => {
   const totalPending = pendingBorrows.length + pendingReturns.length;
-  const activeBorrowedCount = books.filter(
-    (b) => b.status === 'borrowed' || b.status === 'return_pending'
-  ).length;
+  const activeBorrowedCount =
+    borrowedCount ?? books.filter((b) => b.status === 'borrowed' || b.status === 'return_pending').length;
 
   return (
     <ScrollView
@@ -126,7 +130,7 @@ export const LendingDeskTab: React.FC<LendingDeskTabProps> = ({
             ]}
             className="text-slate-900"
           >
-            {books.length}
+            {totalBooks ?? books.length}
           </Text>
           <Text className="text-xs font-semibold text-slate-500 ml-1.5">Books</Text>
         </View>

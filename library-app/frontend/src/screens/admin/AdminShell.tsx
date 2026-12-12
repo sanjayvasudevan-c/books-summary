@@ -13,6 +13,8 @@ import { LendingDeskTab } from './LendingDeskTab';
 import { CatalogTab } from './CatalogTab';
 import { AdminProfileTab } from './AdminProfileTab';
 import { useAdminData } from './useAdminData';
+import { useAdminCatalog } from '../../hooks/useAdminCatalog';
+import { useShelfBooks } from '../../hooks/useShelfBooks';
 import { GuidedReshelveModal } from './GuidedReshelveModal';
 import { ReshelveTab } from './ReshelveTab';
 
@@ -25,6 +27,8 @@ export const AdminShell: React.FC<AdminShellProps> = ({ onSignOut }) => {
   const insets = useSafeAreaInsets();
   const {
     books,
+    bookTotal,
+    borrowedCount,
     categories,
     layout,
     pendingBorrows,
@@ -44,6 +48,8 @@ export const AdminShell: React.FC<AdminShellProps> = ({ onSignOut }) => {
     moveBookRow: handleMoveBookRow
   } = useAdminData();
   const [searchQuery, setSearchQuery] = useState('');
+  const catalogList = useAdminCatalog(searchQuery);
+  const [shelfSearch, setShelfSearch] = useState('');
   const [activeTab, setActiveTab] = useState<AdminNavTab>('home');
 
   // Full-screen 3D map modal & guided reshelve state
@@ -53,6 +59,7 @@ export const AdminShell: React.FC<AdminShellProps> = ({ onSignOut }) => {
 
   const [selectedShelf, setSelectedShelf] = useState<ShelfItem | null>(null);
   const [shelfModalVisible, setShelfModalVisible] = useState(false);
+  const shelf = useShelfBooks(shelfModalVisible ? selectedShelf?.shelfId : null, shelfSearch);
 
   const [showOlderHistory, setShowOlderHistory] = useState(false);
 
@@ -100,7 +107,10 @@ export const AdminShell: React.FC<AdminShellProps> = ({ onSignOut }) => {
 
   const currentAdmin = AuthService.getCurrentUser();
   const liveAuditBook = auditBook
-    ? books.find((b) => b.id === auditBook.id) || auditBook
+    ? catalogList.books.find((b) => b.id === auditBook.id) ||
+      shelf.books.find((b) => b.id === auditBook.id) ||
+      books.find((b) => b.id === auditBook.id) ||
+      auditBook
     : null;
 
   const safeTopPadding = Math.max(insets.top, Platform.OS === 'android' ? 24 : 16);
@@ -123,6 +133,8 @@ export const AdminShell: React.FC<AdminShellProps> = ({ onSignOut }) => {
             safeTopPadding={safeTopPadding}
             layout={layout}
             books={books}
+            totalBooks={bookTotal}
+            borrowedCount={borrowedCount}
             pendingBorrows={pendingBorrows}
             pendingReturns={pendingReturns}
             busyRequestId={busyRequestId}
@@ -146,7 +158,11 @@ export const AdminShell: React.FC<AdminShellProps> = ({ onSignOut }) => {
         {activeTab === 'catalog' && (
           <CatalogTab
             safeTopPadding={safeTopPadding}
-            books={books}
+            books={catalogList.books}
+            prefiltered
+            hasMore={catalogList.hasMore}
+            onLoadMore={catalogList.loadMore}
+            totalCount={catalogList.total}
             layout={layout}
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
@@ -241,11 +257,16 @@ export const AdminShell: React.FC<AdminShellProps> = ({ onSignOut }) => {
       <ShelfBooksModal
         visible={shelfModalVisible}
         shelf={selectedShelf}
-        books={
-          selectedShelf ? books.filter((b) => b.shelfId === selectedShelf.shelfId) : []
-        }
+        books={shelf.books}
+        hasMore={shelf.hasMore}
+        onLoadMore={shelf.loadMore}
+        totalCount={shelf.total}
+        onSearchChange={setShelfSearch}
         adminMode={true}
-        onClose={() => setShelfModalVisible(false)}
+        onClose={() => {
+          setShelfModalVisible(false);
+          setShelfSearch('');
+        }}
         onAddBookToRow={handleOpenAddFromShelfRow}
         onSelectBook={(book) => {
           setAuditBook(book);
