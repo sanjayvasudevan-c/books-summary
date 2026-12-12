@@ -77,6 +77,7 @@ def build_documents(raw: RawCatalog, books_summary_ids: set[str]) -> CatalogDocs
             "callNo": _s(t.get("Call No")), "callNoClean": clean, "callNoValid": valid,
             "isbn13": _s(t.get("ISBN-13")), "copyCount": 0, "issuableCount": 0, "referenceCount": 0,
             "hasContent": tid in books_summary_ids, "dataFlags": [], "availDept": dept_slug(primary),
+            "acc0": None, "section": None,
         }
     for c in sorted(raw.copies, key=lambda r: int(r["Acc.No."])):
         acc = int(c["Acc.No."])
@@ -95,6 +96,8 @@ def build_documents(raw: RawCatalog, books_summary_ids: set[str]) -> CatalogDocs
             "callNo": clean, "loc": None, "availDept": title["availDept"], "dataFlags": flags, "description": "",
         }
         docs.max_acc_no = max(docs.max_acc_no, acc)
+        if title["acc0"] is None:  # copies are visited in accNo order
+            title["acc0"], title["section"] = acc, shelf
         title["copyCount"] += 1
         title["referenceCount" if rtype == "reference" else "issuableCount"] += 1
         title["dataFlags"] = sorted(set(title["dataFlags"]) | set(flags))
