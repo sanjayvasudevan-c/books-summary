@@ -12,8 +12,9 @@ const localMap = new Map<string, string[]>();
 let activeUnsub: (() => void) | null = null;
 let subscribedStudentId: string | null = null;
 
+// Keyed by Firebase uid (rules: readLater/{uid} is owner-only). Older lists keyed by roll number are not migrated.
 function getActiveStudentId(overrideId?: string): string {
-  return overrideId || AuthService.getCurrentUser()?.studentId || 'STU-9921';
+  return overrideId || AuthService.getCurrentUser()?.uid || 'STU-9921';
 }
 
 function notify(studentId: string) {

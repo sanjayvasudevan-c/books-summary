@@ -1,19 +1,24 @@
 import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
+  sendEmailVerification,
   signOut as firebaseSignOut,
-  onAuthStateChanged
+  onAuthStateChanged,
+  User as FirebaseUser
 } from 'firebase/auth';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { auth, db } from '../config/firebase';
 import { APP_CONFIG } from '../config/env';
 import { IAuthRepository, RegisterInput, UserProfile, UserRole } from '../types';
 import { SEEDED_ACCOUNTS, StoredAccount } from './devAccounts';
+import { emailInDomain, roleFromClaims, VerificationRequiredError } from './authPolicy';
 
 type AuthListener = (user: UserProfile | null) => void;
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const USERS_COL = 'users';
+const pendingKey = (email: string) => `pendingProfile:${email.toLowerCase()}`;
 
 function mapFirebaseAuthError(err: any): string {
   const code = err?.code || '';
@@ -156,6 +161,10 @@ class LocalAuthManager implements IAuthRepository {
 
 /**
  * Live Firebase Authentication + Firestore `users/{uid}` profile manager.
+ *
+ * Identity rules (see firestore.rules.tmpl): only verified college-domain users get any data access, and the
+ * role is the `role` custom claim (granted by the admin-only roles route or backend/scripts/set_admin.py).
+ * `users/{uid}.role` is display-only and is always written as 'student'.
  */
 class FirebaseAuthManager implements IAuthRepository {
   private currentUser: UserProfile | null = null;
@@ -169,39 +178,55 @@ class FirebaseAuthManager implements IAuthRepository {
     this.initAuthListener();
   }
 
+  /** Loads (or, on first verified sign-in, creates) the profile; the effective role comes from the claim. */
+  private async buildProfile(fbUser: FirebaseUser): Promise<UserProfile> {
+    // Force a refresh so a freshly granted/revoked claim applies on this sign-in.
+    const token = await fbUser.getIdTokenResult(true);
+    const role = roleFromClaims(token.claims as Record<string, unknown>);
+    const userRef = doc(db, USERS_COL, fbUser.uid);
+    const snap = await getDoc(userRef);
+    if (snap.exists()) {
+      return { ...(snap.data() as UserProfile), role };
+    }
+
+    const email = (fbUser.email || '').toLowerCase();
+    let pending: { name?: string; studentId?: string; department?: string } = {};
+    try {
+      const raw = await AsyncStorage.getItem(pendingKey(email));
+      if (raw) pending = JSON.parse(raw);
+    } catch {
+      // fall back to defaults
+    }
+    const profile: UserProfile = {
+      uid: fbUser.uid,
+      email,
+      name: pending.name || fbUser.displayName || email.split('@')[0] || 'Student',
+      studentId: (pending.studentId || `STU-${fbUser.uid.slice(0, 4)}`).toUpperCase(),
+      department: pending.department || 'Computer Science & Eng',
+      role: 'student',
+      createdAt: new Date().toISOString()
+    };
+    try {
+      await setDoc(userRef, profile);
+      await AsyncStorage.removeItem(pendingKey(email));
+    } catch (err) {
+      console.warn('Could not create user profile:', err);
+    }
+    return { ...profile, role };
+  }
+
   private initAuthListener() {
     if (this.authUnsub) return;
     this.authUnsub = onAuthStateChanged(auth, async (fbUser) => {
-      if (!fbUser) {
+      // Unverified accounts are treated as signed out until they verify.
+      if (!fbUser || !fbUser.emailVerified) {
         this.currentUser = null;
         this.notifyListeners();
         return;
       }
 
       try {
-        const userRef = doc(db, USERS_COL, fbUser.uid);
-        const snap = await getDoc(userRef);
-        if (snap.exists()) {
-          this.currentUser = snap.data() as UserProfile;
-        } else {
-          const email = (fbUser.email || '').toLowerCase();
-          const seeded = APP_CONFIG.ALLOW_DEV_QUICK_LOGIN
-            ? SEEDED_ACCOUNTS.find((a) => a.profile.email === email)
-            : undefined;
-          const fallbackProfile: UserProfile = seeded
-            ? { ...seeded.profile, uid: fbUser.uid }
-            : {
-                uid: fbUser.uid,
-                email,
-                name: fbUser.displayName || email.split('@')[0] || 'Student',
-                studentId: `STU-${fbUser.uid.slice(0, 4).toUpperCase()}`,
-                department: 'Computer Science & Eng',
-                role: 'student',
-                createdAt: new Date().toISOString()
-              };
-          await setDoc(userRef, fallbackProfile);
-          this.currentUser = fallbackProfile;
-        }
+        this.currentUser = await this.buildProfile(fbUser);
       } catch (err) {
         console.warn('Error loading Firestore user profile:', err);
       }
@@ -231,6 +256,19 @@ class FirebaseAuthManager implements IAuthRepository {
     });
   }
 
+  private async requireVerified(fbUser: FirebaseUser, email: string): Promise<void> {
+    if (fbUser.emailVerified) return;
+    try {
+      await sendEmailVerification(fbUser);
+    } catch {
+      // rate limited or offline: the user can retry sign-in to get another link
+    }
+    await firebaseSignOut(auth);
+    throw new VerificationRequiredError(
+      `Please verify your email address. We have sent a verification link to ${email}. Then sign in again.`
+    );
+  }
+
   async signInWithEmail(email: string, password: string): Promise<UserProfile> {
     const cleanEmail = email.trim().toLowerCase();
     if (!EMAIL_REGEX.test(cleanEmail)) {
@@ -240,54 +278,20 @@ class FirebaseAuthManager implements IAuthRepository {
       throw new Error('Password must be at least 6 characters.');
     }
 
+    let cred;
     try {
-      const cred = await signInWithEmailAndPassword(auth, cleanEmail, password);
-      const userSnap = await getDoc(doc(db, USERS_COL, cred.user.uid));
-      if (userSnap.exists()) {
-        this.currentUser = userSnap.data() as UserProfile;
-        this.notifyListeners();
-        return this.currentUser;
-      }
-
-      const seeded = APP_CONFIG.ALLOW_DEV_QUICK_LOGIN
-        ? SEEDED_ACCOUNTS.find((a) => a.profile.email === cleanEmail)
-        : undefined;
-      const profile: UserProfile = seeded
-        ? { ...seeded.profile, uid: cred.user.uid }
-        : {
-            uid: cred.user.uid,
-            email: cleanEmail,
-            name: cleanEmail.split('@')[0],
-            studentId: `STU-${cred.user.uid.slice(0, 4).toUpperCase()}`,
-            department: 'Computer Science & Eng',
-            role: 'student',
-            createdAt: new Date().toISOString()
-          };
-      await setDoc(doc(db, USERS_COL, cred.user.uid), profile);
-      this.currentUser = profile;
-      this.notifyListeners();
-      return profile;
+      cred = await signInWithEmailAndPassword(auth, cleanEmail, password);
     } catch (err: any) {
-      // Auto-provision seeded dev test accounts on first click in a brand-new Firebase project
-      const code = err?.code || '';
-      const seededMatch = APP_CONFIG.ALLOW_DEV_QUICK_LOGIN
-        ? SEEDED_ACCOUNTS.find((a) => a.profile.email === cleanEmail && a.password === password)
-        : undefined;
-      if (
-        seededMatch &&
-        (code === 'auth/user-not-found' || code === 'auth/invalid-credential')
-      ) {
-        return this.registerWithEmail({
-          email: seededMatch.profile.email,
-          password: seededMatch.password,
-          name: seededMatch.profile.name,
-          studentId: seededMatch.profile.studentId,
-          department: seededMatch.profile.department,
-          role: seededMatch.profile.role
-        });
-      }
       throw new Error(mapFirebaseAuthError(err));
     }
+    await this.requireVerified(cred.user, cleanEmail);
+    try {
+      this.currentUser = await this.buildProfile(cred.user);
+    } catch (err: any) {
+      throw new Error(mapFirebaseAuthError(err));
+    }
+    this.notifyListeners();
+    return this.currentUser;
   }
 
   async registerWithEmail(input: RegisterInput): Promise<UserProfile> {
@@ -301,35 +305,34 @@ class FirebaseAuthManager implements IAuthRepository {
     if (!EMAIL_REGEX.test(cleanEmail)) {
       throw new Error('Please enter a valid email address.');
     }
+    if (!emailInDomain(cleanEmail, APP_CONFIG.COLLEGE_DOMAIN)) {
+      throw new Error(`Please use your @${APP_CONFIG.COLLEGE_DOMAIN} college email.`);
+    }
     if (!input.password || input.password.length < 6) {
       throw new Error('Password must be at least 6 characters.');
     }
 
+    let cred;
     try {
-      const cred = await createUserWithEmailAndPassword(auth, cleanEmail, input.password);
-      // Client-supplied roles are honoured only for dev quick-login seeding.
-      const assignedRole: UserRole = APP_CONFIG.ALLOW_DEV_QUICK_LOGIN ? input.role || 'student' : 'student';
-      const assignedId =
-        input.studentId?.trim() ||
-        `${assignedRole === 'admin' ? 'STAFF' : 'STU'}-${cred.user.uid.slice(0, 4).toUpperCase()}`;
-
-      const profile: UserProfile = {
-        uid: cred.user.uid,
-        email: cleanEmail,
-        name: cleanName,
-        studentId: assignedId.toUpperCase(),
-        department: cleanDept,
-        role: assignedRole,
-        createdAt: new Date().toISOString()
-      };
-
-      await setDoc(doc(db, USERS_COL, cred.user.uid), profile);
-      this.currentUser = profile;
-      this.notifyListeners();
-      return profile;
+      cred = await createUserWithEmailAndPassword(auth, cleanEmail, input.password);
     } catch (err: any) {
       throw new Error(mapFirebaseAuthError(err));
     }
+    // The profile is created on the first verified sign-in (rules deny everything to unverified users).
+    // Roles are never client-supplied: the claim is the only authority.
+    await AsyncStorage.setItem(
+      pendingKey(cleanEmail),
+      JSON.stringify({ name: cleanName, studentId: input.studentId?.trim(), department: cleanDept })
+    );
+    try {
+      await sendEmailVerification(cred.user);
+    } catch {
+      // the next sign-in attempt re-sends the link
+    }
+    await firebaseSignOut(auth);
+    throw new VerificationRequiredError(
+      `Account created. We have sent a verification link to ${cleanEmail}. Verify it, then sign in.`
+    );
   }
 
   async signOut(): Promise<void> {
@@ -342,6 +345,7 @@ class FirebaseAuthManager implements IAuthRepository {
   switchRoleForDev?: (role: UserRole) => Promise<UserProfile | null>;
 
   private async switchRoleForDevImpl(role: UserRole): Promise<UserProfile | null> {
+    // Dev accounts must exist in the Auth emulator with their claim: run `npm run seed:emulator`.
     const seeded = SEEDED_ACCOUNTS.find((a) => a.profile.role === role);
     if (!seeded) return null;
     return this.signInWithEmail(seeded.profile.email, seeded.password);
