@@ -45,6 +45,23 @@ describe('decodeCatalogPack', () => {
     expect(c.search('', { dept: 'ECE' }).map((t) => t.id).sort()).toEqual(['T3', 'T6']);
     expect(c.search('621').map((t) => t.id)).toEqual(['T3']);
   });
+  it('decodes packs published before V4 (no topics column) as empty topics', () => {
+    expect(c.getTitle('T1')?.topics).toEqual([]);
+    expect(c.getTitle('T4')?.topics).toEqual([]);
+  });
+  it('decodes the V4 topics column (indices into the pack topic list), schema still 1', () => {
+    const v4 = {
+      ...pack,
+      topics: ['calculus', 'operating-systems'],
+      cols: [...COLS, 'topics'],
+      rows: pack.rows.map((r, i) => [...r, i === 0 ? [0, 1] : i === 4 ? [1] : []])
+    };
+    const d = decodeCatalogPack(JSON.stringify(v4));
+    expect(d.getTitle('T1')?.topics).toEqual(['calculus', 'operating-systems']);
+    expect(d.getTitle('T5')?.topics).toEqual(['operating-systems']);
+    expect(d.getTitle('T2')?.topics).toEqual([]);
+    expect(d.search('algo').map((t) => t.id)).toEqual(['T4', 'T1']);
+  });
   it('rejects an unknown schema', () => {
     expect(() => decodeCatalogPack(JSON.stringify({ ...pack, schema: 2 }))).toThrow(/schema/);
   });

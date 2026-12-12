@@ -4,7 +4,7 @@ jest.mock('firebase/firestore', () => ({ doc: jest.fn(), getDoc: jest.fn() }));
 import { indexOf, CatalogTitle } from '../../catalogRepository';
 import { neighboursFrom } from '../shelfService';
 
-const t = (id: string, callNo?: string): CatalogTitle => ({ id, title: `Title ${id}`, authors: [], departments: ['CSE'], callNo, copies: 1, issuable: 1, hasContent: false, acc0: 1, section: 'SH-CS-1' });
+const t = (id: string, callNo?: string): CatalogTitle => ({ id, title: `Title ${id}`, authors: [], departments: ['CSE'], callNo, copies: 1, issuable: 1, hasContent: false, acc0: 1, section: 'SH-CS-1', topics: [] });
 
 describe('neighboursFrom', () => {
   const idx = indexOf([t('T1', '005.10'), t('T2', '005.12'), t('T3', '005.14'), t('T4', '005.20'), t('T5', '005.30'), t('T6', '900'), t('T7'), t('T8', 'QA76'), t('SELF', '005.13')], ['CSE']);

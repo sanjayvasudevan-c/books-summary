@@ -37,6 +37,14 @@ class DocNotFound(Exception):
     code = "doc_not_found"
 
 
+class UnknownTopic(Exception):
+    code = "unknown_topic"
+
+    def __init__(self, slugs: list[str]):
+        super().__init__("unknown_topic")
+        self.slugs = slugs
+
+
 @dataclass
 class PublishOutcome:
     id: str
@@ -235,6 +243,30 @@ class CmsService:
         config_v = bump_config_version(self.publisher)
         audit(self.store, {"actorUid": actor, "action": "settings.save", "target": "config/app", "summary": f"configV={config_v}"})
         return {"configV": config_v, "config": doc}
+
+    # ---- title topics (human edits always win over the tagger) ----
+    def set_title_topics(self, title_id: str, add: list[str], remove: list[str], actor: str) -> list[dict]:
+        from app.topics.tagger import _sort_key
+
+        title = self.store.get("titles", title_id)
+        if title is None:
+            raise DocNotFound(title_id)
+        known = {r["id"] for r in self.store.list("topics")}
+        unknown = sorted({s for s in [*add, *remove] if s not in known})
+        if unknown:
+            raise UnknownTopic(unknown)
+        overlap = sorted(set(add) & set(remove))
+        if overlap:
+            raise UnknownTopic(overlap)
+        topics = [e for e in title.get("topics") or [] if e["slug"] not in set(add) | set(remove)]
+        topics += [{"slug": s, "source": "admin"} for s in sorted(set(add))]
+        removed = (set(title.get("topicsRemoved") or []) | set(remove)) - set(add)
+        topics.sort(key=_sort_key)
+        self.store.set("titles", title_id, {"topics": topics, "topicsRemoved": sorted(removed)}, merge=True)
+        self.publisher.mark_dirty(["catalog"])
+        audit(self.store, {"actorUid": actor, "action": "title.topics", "target": f"titles/{title_id}",
+                           "summary": f"add={len(add)} remove={len(remove)}"})
+        return topics
 
     @staticmethod
     def new_id() -> str:

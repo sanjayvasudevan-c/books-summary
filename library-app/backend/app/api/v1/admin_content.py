@@ -14,7 +14,7 @@ from app.cms.deps import get_cms_service
 from app.cms.importers import MAX_ROWS, TooManyRows, coerce_row, import_items
 from app.cms.register import TooManyCopies, TooManyMissing, register_apply, register_diff
 from app.cms.registry import POST_TYPES, TYPE_INFO, collection_for
-from app.cms.service import CmsService, ContentInvalid, DocNotFound, PublishOutcome
+from app.cms.service import CmsService, ContentInvalid, DocNotFound, PublishOutcome, UnknownTopic
 
 router = APIRouter()
 require_admin_or_editor = require_roles("admin", "editor")
@@ -42,6 +42,11 @@ class RegisterBody(BaseModel):
     copies: list[dict]
     apply: bool = False
     allowMissing: bool = False
+
+
+class TopicsBody(BaseModel):
+    add: list[str] = []
+    remove: list[str] = []
 
 
 class SettingsBody(BaseModel):
@@ -180,3 +185,14 @@ def save_settings(body: SettingsBody, user: CurrentUser = Depends(require_admin_
         return svc.save_settings(body.value, user.uid)
     except ContentInvalid as exc:
         return _invalid(exc)
+
+
+@router.post("/titles/{title_id}/topics")
+def title_topics(title_id: str, body: TopicsBody, user: CurrentUser = Depends(require_admin_or_editor),
+                 svc: CmsService = Depends(get_cms_service)):
+    try:
+        return {"topics": svc.set_title_topics(title_id, body.add, body.remove, user.uid)}
+    except DocNotFound:
+        raise HTTPException(status_code=404, detail="title_not_found")
+    except UnknownTopic as exc:
+        return JSONResponse(status_code=422, content={"detail": "unknown_topic", "slugs": exc.slugs})

@@ -18,6 +18,8 @@ export interface CatalogTitle {
   hasContent: boolean;
   acc0: number;
   section: string;
+  /** Vocabulary topic slugs (empty when the pack predates the topics column). */
+  topics: string[];
 }
 
 export interface CatalogIndex {
@@ -37,6 +39,7 @@ interface RawPack {
   schema: number;
   depts: string[];
   sections: string[];
+  topics?: string[];
   cols: string[];
   rows: unknown[][];
 }
@@ -52,6 +55,8 @@ export function decodeCatalogPack(text: string): CatalogIndex {
   const [cId, cTitle, cAuth, cYear, cDepts, cCall, cCopies, cIss, cHas, cAcc, cSec] = [
     'id', 'title', 'authors', 'year', 'depts', 'callNo', 'copies', 'issuable', 'hasContent', 'acc0', 'sec'
   ].map(col);
+  const cTopics = col('topics'); // -1 for packs published before V4
+  const slugs = pack.topics ?? [];
   const titles: CatalogTitle[] = pack.rows.map((r) => ({
     id: r[cId] as string,
     title: r[cTitle] as string,
@@ -63,7 +68,8 @@ export function decodeCatalogPack(text: string): CatalogIndex {
     issuable: r[cIss] as number,
     hasContent: r[cHas] === 1,
     acc0: r[cAcc] as number,
-    section: (r[cSec] as number) >= 0 ? pack.sections[r[cSec] as number] : 'SH-REF-1'
+    section: (r[cSec] as number) >= 0 ? pack.sections[r[cSec] as number] : 'SH-REF-1',
+    topics: cTopics >= 0 && Array.isArray(r[cTopics]) ? (r[cTopics] as number[]).map((i) => slugs[i]).filter(Boolean) : []
   }));
   return indexOf(titles, pack.depts);
 }
@@ -105,7 +111,8 @@ export function catalogFromBooks(books: Book[]): CatalogIndex {
       issuable: 1,
       hasContent: false,
       acc0: b.accNo ?? 0,
-      section: b.shelfId
+      section: b.shelfId,
+      topics: []
     });
   }
   return indexOf([...map.values()], [...new Set(books.map((b) => b.category))].sort());

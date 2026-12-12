@@ -77,3 +77,13 @@ def test_real_pack_size():
     blob = encode_pack(build_catalog_pack(titles))
     print("REAL PACK", blob.rows, "rows raw", blob.bytes, "gz", len(blob.gz))
     assert blob.rows == 4223 and len(blob.gz) <= 300_000 and blob.bytes <= 1_200_000
+
+
+def test_topics_column_is_additive_sorted_and_schema_stays_one(tmp_path):
+    titles = titles_for(tmp_path)
+    titles[0]["topics"] = [{"slug": "zeta", "source": "ddc"}, {"slug": "alpha", "source": "admin"}]
+    pack = build_catalog_pack(titles)
+    assert pack["schema"] == 1 and pack["cols"][-1] == "topics" and pack["topics"] == ["alpha", "zeta"]
+    row = dict(zip(pack["cols"], pack["rows"][0]))
+    assert [pack["topics"][i] for i in row["topics"]] == ["alpha", "zeta"]
+    assert dict(zip(pack["cols"], pack["rows"][1]))["topics"] == []  # none is an empty list, never missing

@@ -15,7 +15,7 @@ const slotsOf = (bays: number, rows: number, cap: number) => {
   for (let b = 1; b <= bays; b++) for (let r = 1; r <= rows; r++) o[shelfSlotKey(b, r)] = { cap, used: 0 };
   return o;
 };
-const ct = (id: string, callNo: string): CatalogTitle => ({ id, title: `Title ${id}`, authors: [], departments: ['CSE'], callNo, copies: 1, issuable: 1, hasContent: false, acc0: 1, section: 'SH-CS-1' });
+const ct = (id: string, callNo: string): CatalogTitle => ({ id, title: `Title ${id}`, authors: [], departments: ['CSE'], callNo, copies: 1, issuable: 1, hasContent: false, acc0: 1, section: 'SH-CS-1', topics: [] });
 const catalog = indexOf([ct('N1', '005.12'), ct('N2', '005.14'), ct('N3', '005.20'), ct('N4', '600'), ct('N5', '700'), ct('T1', '005.13')], ['CSE']);
 const copyDoc = (acc: number, extra: Record<string, unknown> = {}) => ({
   accNo: acc, titleId: 'T1', title: 'Algo', department: 'CSE', callNo: '005.13', status: 'on_shelf', resourceType: 'issuable', shelfId: 'SH-CS-1', row: 1, loc: null, ...extra
