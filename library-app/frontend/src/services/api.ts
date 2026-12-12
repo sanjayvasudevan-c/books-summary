@@ -2,6 +2,7 @@ import { Book, BookInput, BookHistoryEntry, BookReview, Category, IBookRepositor
 import { APP_CONFIG } from '../config/env';
 import { generateNextBookId } from '../utils/bookId';
 import { FirestoreBookRepository } from './firestoreAdapter';
+import { apiFetch } from './apiClient';
 
 // Local Mock Data imports for Phase 1/offline execution
 import mockLayout from '../../assets/data/layout.json';
@@ -41,9 +42,7 @@ class LocalBookRepository implements IBookRepository {
       return mockLayout as LayoutConfig;
     }
     try {
-      const res = await fetch(`${APP_CONFIG.BACKEND_URL}/api/layout`);
-      if (!res.ok) throw new Error('Failed to fetch layout');
-      return await res.json();
+      return await apiFetch<LayoutConfig>(`/api/layout`);
     } catch {
       return mockLayout as LayoutConfig;
     }
@@ -54,9 +53,7 @@ class LocalBookRepository implements IBookRepository {
       return mockCategories as Category[];
     }
     try {
-      const res = await fetch(`${APP_CONFIG.BACKEND_URL}/api/categories`);
-      if (!res.ok) throw new Error('Failed to fetch categories');
-      return await res.json();
+      return await apiFetch<Category[]>(`/api/categories`);
     } catch {
       return mockCategories as Category[];
     }
@@ -77,9 +74,7 @@ class LocalBookRepository implements IBookRepository {
       const query = new URLSearchParams();
       if (category) query.append('category', category);
       if (shelfId) query.append('shelfId', shelfId);
-      const res = await fetch(`${APP_CONFIG.BACKEND_URL}/api/books?${query.toString()}`);
-      if (!res.ok) throw new Error('Failed to fetch books');
-      return await res.json();
+      return await apiFetch<Book[]>(`/api/books?${query.toString()}`);
     } catch {
       return localBooksState.filter((b) => !shelfId || b.shelfId === shelfId);
     }
@@ -92,9 +87,7 @@ class LocalBookRepository implements IBookRepository {
       return localMatch ? { ...localMatch } : null;
     }
     try {
-      const res = await fetch(`${APP_CONFIG.BACKEND_URL}/api/books/${encodeURIComponent(id)}`);
-      if (!res.ok) return null;
-      return await res.json();
+      return await apiFetch<Book>(`/api/books/${encodeURIComponent(id)}`);
     } catch {
       return null;
     }
@@ -121,7 +114,7 @@ class LocalBookRepository implements IBookRepository {
 
     if (!APP_CONFIG.USE_MOCK_DATA) {
       try {
-        await fetch(`${APP_CONFIG.BACKEND_URL}/api/books`, {
+        await apiFetch(`/api/books`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(input)
@@ -144,7 +137,7 @@ class LocalBookRepository implements IBookRepository {
 
     if (!APP_CONFIG.USE_MOCK_DATA) {
       try {
-        await fetch(`${APP_CONFIG.BACKEND_URL}/api/books/${id}`, {
+        await apiFetch(`/api/books/${id}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(input)
@@ -189,7 +182,7 @@ class LocalBookRepository implements IBookRepository {
 
     if (!APP_CONFIG.USE_MOCK_DATA) {
       try {
-        await fetch(`${APP_CONFIG.BACKEND_URL}/api/books/${id}/status`, {
+        await apiFetch(`/api/books/${id}/status`, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ status, unavailableUntil, currentOwner, history: updatedHistory })
@@ -253,7 +246,7 @@ class LocalBookRepository implements IBookRepository {
 
     if (!APP_CONFIG.USE_MOCK_DATA) {
       try {
-        await fetch(`${APP_CONFIG.BACKEND_URL}/api/books/${id}`, {
+        await apiFetch(`/api/books/${id}`, {
           method: 'DELETE'
         });
       } catch (err) {
