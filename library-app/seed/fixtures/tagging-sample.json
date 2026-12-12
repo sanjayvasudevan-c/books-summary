@@ -1,0 +1,19 @@
+{
+ "titles": [
+  {"id": "F001", "title": "Hadoop Operations", "callNoClean": "004.36 SAM", "department": "CSE", "topics": [], "topicsRemoved": []},
+  {"id": "F002", "title": "Cassandra: The Definitive Guide", "callNoClean": "005.7585 CAR", "department": "CSE", "topics": [], "topicsRemoved": []},
+  {"id": "F003", "title": "Computer Graphics", "callNoClean": "6.6", "department": "CSE", "topics": [], "topicsRemoved": []},
+  {"id": "F004", "title": "Understanding the Linux Kernel", "callNoClean": "5.432", "department": "CSE", "topics": [], "topicsRemoved": []},
+  {"id": "F005", "title": "Discrete Mathematics and Its Applications", "callNoClean": "511", "department": "Maths", "topics": [], "topicsRemoved": []},
+  {"id": "F006", "title": "Zephyr Tales", "callNoClean": "999 XYZ", "department": "General", "topics": [], "topicsRemoved": []},
+  {"id": "F007", "title": "Emotional Intelligence", "callNoClean": "152.4", "department": "General", "topics": [], "topicsRemoved": []},
+  {"id": "F008", "title": "A Guide to Soil Mechanics", "callNoClean": "624.15136", "department": "Civil", "topics": [], "topicsRemoved": []},
+  {"id": "F009", "title": "Modern Information Retrieval", "callNoClean": "025.04 BAE", "department": "CSE", "topics": [], "topicsRemoved": []},
+  {"id": "F010", "title": "Heat and Mass Transfer Data Book", "callNoClean": null, "department": "Mech; Mctr", "topics": [], "topicsRemoved": []}
+ ],
+ "content": {
+  "F010": {"keyTopics": ["Thermophysical properties of solids, liquids and gases", "Forced and natural convection correlations", "Heat exchanger effectiveness (NTU) charts"], "subjectsServed": ["Heat and Mass Transfer", "Refrigeration and Air Conditioning"]},
+  "F004": {"keyTopics": ["Process scheduling", "Virtual memory and paging", "Linux kernel internals"], "subjectsServed": ["Operating Systems"]},
+  "F009": {"keyTopics": ["Search engines", "Indexing and ranking"], "subjectsServed": ["Information Retrieval"]}
+ }
+}
