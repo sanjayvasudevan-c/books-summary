@@ -34,6 +34,8 @@ export interface PageOpts {
   status?: CmsStatus;
   after?: string | null;
   limit?: number;
+  /** Club owners must filter by their club: the rules only let them read their own club's posts. */
+  clubId?: string | null;
 }
 export const PAGE_SIZE = 50;
 
@@ -43,6 +45,7 @@ const SYSTEM_KEYS = [
   'publishedAt', 'publishedBy', 'unpublishedAt', 'archivedAt', 'scheduleError'
 ];
 
+const idCache = new Map<string, string[]>();
 const colOf = (type: ContentType) => SPECS[type].collection;
 const nowIso = () => new Date().toISOString();
 
@@ -55,6 +58,7 @@ export const cmsRepository = {
     const size = Math.min(opts.limit ?? PAGE_SIZE, PAGE_SIZE);
     const cs: QueryConstraint[] = [];
     if (isPostType(type)) cs.push(where('kind', '==', type));
+    if (opts.clubId) cs.push(where('clubId', '==', opts.clubId));
     if (opts.status) cs.push(where('status', '==', opts.status));
     cs.push(orderBy('updatedAt', 'desc'), orderBy(documentId(), 'desc'));
     if (opts.after) {
@@ -114,6 +118,20 @@ export const cmsRepository = {
     };
     const [draft, published, review] = await Promise.all([base('draft'), base('published'), base('needs_review')]);
     return { draft: draft.data().count, published: published.data().count, needs_review: review.data().count };
+  },
+
+  /** Every doc id of a small collection (topics, clubs), read once per app session for reference checks and suggestions. */
+  async allIds(col: 'topics' | 'clubs'): Promise<string[]> {
+    const hit = idCache.get(col);
+    if (hit) return hit;
+    const snap = await getDocs(query(collection(db, col)));
+    const ids = snap.docs.map((d) => d.id).sort();
+    idCache.set(col, ids);
+    return ids;
+  },
+
+  forgetIds(): void {
+    idCache.clear();
   },
 
   async loadManifest(): Promise<Manifest | null> {
