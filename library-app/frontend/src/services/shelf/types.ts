@@ -115,3 +115,19 @@ export interface ReshelveTask {
   doneBy?: string;
   finalSlot?: Slot;
 }
+
+export interface RangeSuggestion {
+  id: string;
+  rangeIndex: number;
+  from: { shelfId: string; bay: number; fromCall: string; toCall: string };
+  to: { shelfId: string; bay: number };
+  count: number;
+  status: 'open' | 'applied' | 'dismissed';
+  text: string;
+}
+
+export interface SetupSummary {
+  shelves: { id: string; label: string; bays: number; rows: number; slotCapacity: number; placed: number; capacity: number; fillPct: number }[];
+  suggestions: RangeSuggestion[];
+  lastRun: { id: string; createdAt?: string; status?: string; copies?: number } | null;
+}

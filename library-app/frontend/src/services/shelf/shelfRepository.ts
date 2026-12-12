@@ -1,8 +1,8 @@
-import { collection, doc, runTransaction, Transaction, DocumentReference } from 'firebase/firestore';
+import { collection, doc, getDoc, getDocs, limit, orderBy, query, runTransaction, Transaction, DocumentReference } from 'firebase/firestore';
 import { auth, db } from '../../config/firebase';
 import { Book, Slot } from '../../types';
 import { inGeometry, sameSlot, shelfSlotKey, slotKey } from './slots';
-import { LocSource, PlacementReason, ShelfRules, Suggestion } from './types';
+import { LocSource, PlacementReason, RangeSuggestion, SetupSummary, ShelfRules, Suggestion } from './types';
 
 export class SlotFullError extends Error {
   slot: Slot;
@@ -194,4 +194,69 @@ export function writePlacement(tx: Transaction, st: PlacementState, args: Confir
 
 export async function confirmPlacement(args: ConfirmArgs): Promise<PlacementResult> {
   return runTransaction(db, async (tx) => writePlacement(tx, await readPlacementState(tx, args), args));
+}
+
+export class StaleSuggestionError extends Error {
+  constructor() {
+    super('This suggestion is out of date. The shelf rules changed since it was made.');
+    this.name = 'StaleSuggestionError';
+  }
+}
+
+const SUGGESTIONS = ['shelfModel', 'suggestions'] as const;
+
+function mark(items: RangeSuggestion[], id: string, status: RangeSuggestion['status']): RangeSuggestion[] {
+  return items.map((i) => (i.id === id ? { ...i, status } : i));
+}
+
+/** Admin tap: moves one call range to the suggested bay. Only when the stored range still matches what was suggested. */
+export async function applyRangeSuggestion(s: RangeSuggestion): Promise<void> {
+  const rulesRef = doc(db, 'config', 'shelfRules');
+  const sugRef = doc(db, ...SUGGESTIONS);
+  await runTransaction(db, async (tx) => {
+    const rules = await tx.get(rulesRef);
+    const sugs = await tx.get(sugRef);
+    const data = rules.exists() ? (rules.data() as Doc) : null;
+    const cur = data?.callRanges?.[s.rangeIndex];
+    if (!data || !cur || cur.shelfId !== s.from.shelfId || cur.bay !== s.from.bay || cur.from !== s.from.fromCall || cur.to !== s.from.toCall) {
+      throw new StaleSuggestionError();
+    }
+    const callRanges = (data.callRanges as Doc[]).map((r, i) => (i === s.rangeIndex ? { ...r, shelfId: s.to.shelfId, bay: s.to.bay } : r));
+    tx.update(rulesRef, { callRanges, v: (data.v ?? 0) + 1 });
+    const items = ((sugs.data() as Doc | undefined)?.items ?? []) as RangeSuggestion[];
+    tx.set(sugRef, { ...(sugs.data() ?? {}), items: mark(items, s.id, 'applied') });
+  });
+}
+
+export async function dismissSuggestion(id: string): Promise<void> {
+  const sugRef = doc(db, ...SUGGESTIONS);
+  await runTransaction(db, async (tx) => {
+    const sugs = await tx.get(sugRef);
+    if (!sugs.exists()) return;
+    const items = ((sugs.data() as Doc).items ?? []) as RangeSuggestion[];
+    tx.set(sugRef, { ...(sugs.data() as Doc), items: mark(items, id, 'dismissed') });
+  });
+}
+
+/** Everything the admin Setup panel shows: 7 shelf docs, the suggestions doc and the latest placement run. */
+export async function loadSetupSummary(): Promise<SetupSummary> {
+  const [shelfSnap, sugSnap, runSnap] = await Promise.all([
+    getDocs(collection(db, 'shelves')),
+    getDoc(doc(db, ...SUGGESTIONS)),
+    getDocs(query(collection(db, 'placementRuns'), orderBy('createdAt', 'desc'), limit(1)))
+  ]);
+  const shelves = shelfSnap.docs
+    .map((d) => ({ ...(d.data() as Doc), id: d.id }) as Doc)
+    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+    .map((d) => {
+      const placed = Object.values((d.slots ?? {}) as Record<string, { used?: number }>).reduce((n, v) => n + (v.used ?? 0), 0);
+      const capacity = d.bays * d.rows * d.slotCapacity;
+      return {
+        id: d.id, label: d.label ?? d.id, bays: d.bays, rows: d.rows, slotCapacity: d.slotCapacity,
+        placed, capacity, fillPct: capacity ? Math.round((placed / capacity) * 1000) / 10 : 0
+      };
+    });
+  const suggestions = ((sugSnap.exists() ? (sugSnap.data() as Doc).items : []) ?? []) as RangeSuggestion[];
+  const run = runSnap.docs[0];
+  return { shelves, suggestions: suggestions.filter((x) => x.status === 'open'), lastRun: run ? { id: run.id, ...(run.data() as Doc) } : null };
 }

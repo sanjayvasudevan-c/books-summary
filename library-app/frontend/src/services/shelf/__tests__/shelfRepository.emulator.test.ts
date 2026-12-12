@@ -1,4 +1,4 @@
-import { confirmPlacement, ReferenceSlotError, SlotFullError, SlotOutsideGeometryError } from '../shelfRepository';
+import { applyRangeSuggestion, confirmPlacement, dismissSuggestion, loadSetupSummary, ReferenceSlotError, StaleSuggestionError, SlotFullError, SlotOutsideGeometryError } from '../shelfRepository';
 import { shelfSlotKey } from '../slots';
 import { Suggestion } from '../types';
 import { adminCount, adminGet, adminSet, clearFirestore, createUser, signInAs } from '../../../../tests/support/emulatorAuth';
@@ -175,3 +175,49 @@ async function listEventIds(): Promise<string[]> {
     }).on('error', reject);
   });
 }
+
+describe('rule-change suggestions and setup summary', () => {
+  const range = (bay: number, shelfId = 'SH-A') => ({ shelfId, bay, from: '621.30', to: '621.50' });
+  const sugg = (id: string, over: Record<string, unknown> = {}) => ({
+    id, rangeIndex: 1, from: { shelfId: 'SH-A', bay: 2, fromCall: '621.30', toCall: '621.50' }, to: { shelfId: 'SH-A', bay: 3 },
+    count: 3, status: 'open', text: 'Update range 621.30-621.50 to Bay 3?', ...over
+  });
+  beforeEach(async () => {
+    await adminSet('config', 'shelfRules', { v: 4, referencePolicy: 'ref_shelf', referenceShelf: 'SH-REF', referenceRow: 1, callRanges: [range(1), range(2), range(3)] });
+    await adminSet('shelfModel', 'suggestions', { items: [sugg('RS-a'), sugg('RS-b', { rangeIndex: 0, from: { shelfId: 'SH-A', bay: 9, fromCall: '1', toCall: '2' } })], generatedAt: 'x' });
+  });
+
+  it('applyRangeSuggestion changes only the matched range, bumps v and marks it applied', async () => {
+    await applyRangeSuggestion(sugg('RS-a') as any);
+    const r = await adminGet('config', 'shelfRules');
+    expect(r.v).toBe(5);
+    expect(r.callRanges).toEqual([range(1), { ...range(3) }, range(3)]);
+    const items = (await adminGet('shelfModel', 'suggestions')).items;
+    expect(items.find((i: any) => i.id === 'RS-a').status).toBe('applied');
+    expect(items.find((i: any) => i.id === 'RS-b').status).toBe('open');
+  });
+
+  it('a stale suggestion is refused and nothing changes', async () => {
+    await expect(applyRangeSuggestion(sugg('RS-b', { rangeIndex: 0, from: { shelfId: 'SH-A', bay: 9, fromCall: '1', toCall: '2' } }) as any)).rejects.toBeInstanceOf(StaleSuggestionError);
+    const r = await adminGet('config', 'shelfRules');
+    expect(r.v).toBe(4);
+    expect(r.callRanges).toEqual([range(1), range(2), range(3)]);
+  });
+
+  it('dismissSuggestion marks only that item dismissed', async () => {
+    await dismissSuggestion('RS-a');
+    const items = (await adminGet('shelfModel', 'suggestions')).items;
+    expect(items.map((i: any) => i.status)).toEqual(['dismissed', 'open']);
+  });
+
+  it('loadSetupSummary reports per-shelf fill, open suggestions and the latest run', async () => {
+    await shelf('SH-A', 1, { B01R1: 2, B02R2: 1 });
+    await adminSet('placementRuns', 'run-1', { createdAt: '2026-12-01T00:00:00.000Z', status: 'applied', copies: 3 });
+    await adminSet('placementRuns', 'run-2', { createdAt: '2026-12-02T00:00:00.000Z', status: 'applied', copies: 5 });
+    const s = await loadSetupSummary();
+    const a = s.shelves.find((x) => x.id === 'SH-A')!;
+    expect(a).toMatchObject({ bays: 3, rows: 2, slotCapacity: 2, placed: 3, capacity: 12, fillPct: 25 });
+    expect(s.suggestions.map((x) => x.id)).toEqual(['RS-a', 'RS-b']);
+    expect(s.lastRun).toMatchObject({ id: 'run-2' });
+  });
+});
