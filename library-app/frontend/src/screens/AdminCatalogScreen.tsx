@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import {
   View,
   Text,
@@ -9,10 +9,7 @@ import {
   ScrollView,
   Platform
 } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { LibraryApiService } from '../services/api';
-import { LendingService } from '../services/lendingService';
 import { AuthService } from '../services/authService';
 import { QRCodeModal } from '../components/QRCodeModal';
 import { Map3DView } from '../components/Map3DView';
@@ -22,8 +19,12 @@ import { BookAuditTrailModal } from '../components/admin/BookAuditTrailModal';
 import { TermsModal } from '../components/admin/TermsModal';
 import { AdminBottomNavBar, AdminNavTab } from '../components/BottomNavBar';
 import { formatShelfAndRow, getReadableShelfName } from '../utils/shelfUtils';
-import { formatDisplayDate, parseLibraryDate } from '../utils/dateUtils';
-import { Book, Category, LayoutConfig, ShelfItem, ActiveRequest } from '../types';
+import { formatDisplayDate } from '../utils/dateUtils';
+import { Book, ShelfItem } from '../types';
+import { useAdminData } from './admin/useAdminData';
+import { GuidedReshelveModal } from './admin/GuidedReshelveModal';
+import { ReshelveTab } from './admin/ReshelveTab';
+import { getTodayIso, toIsoDay } from './admin/reshelveStorage';
 import {
   HistoryIcon,
   CheckMarkIcon,
@@ -41,39 +42,28 @@ interface AdminCatalogScreenProps {
   onSignOut?: () => void;
 }
 
-interface ReshelveItem {
-  id: string;
-  bookId: string;
-  bookTitle: string;
-  shelfId: string;
-  row: number;
-  returnedDate: string; // YYYY-MM-DD
-  reshelved: boolean;
-}
-
-const RESHELVE_STORAGE_KEY = 'admin_reshelve_queue_v2';
-
-function getTodayIso(): string {
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, '0');
-  const d = String(now.getDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
-}
-
-function toIsoDay(dateStr?: string): string {
-  const d = parseLibraryDate(dateStr);
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
-}
-
 export const AdminCatalogScreen: React.FC<AdminCatalogScreenProps> = ({ onSignOut }) => {
   const insets = useSafeAreaInsets();
-  const [books, setBooks] = useState<Book[]>([]);
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [layout, setLayout] = useState<LayoutConfig | null>(null);
+  const {
+    books,
+    categories,
+    layout,
+    pendingBorrows,
+    pendingReturns,
+    reshelveQueue,
+    busyRequestId,
+    actionError,
+    dismissActionError,
+    reload: loadCatalog,
+    approveBorrow: handleApproveBorrow,
+    declineBorrow: handleDeclineBorrow,
+    confirmReturn: handleConfirmReturn,
+    declineReturn: handleDeclineReturn,
+    markReshelved: handleMarkReshelved,
+    addBook,
+    deleteBook: handleDeleteBook,
+    moveBookRow: handleMoveBookRow
+  } = useAdminData();
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState<AdminNavTab>('home');
 
@@ -85,12 +75,7 @@ export const AdminCatalogScreen: React.FC<AdminCatalogScreenProps> = ({ onSignOu
   const [selectedShelf, setSelectedShelf] = useState<ShelfItem | null>(null);
   const [shelfModalVisible, setShelfModalVisible] = useState(false);
 
-  const [pendingBorrows, setPendingBorrows] = useState<ActiveRequest[]>([]);
-  const [pendingReturns, setPendingReturns] = useState<ActiveRequest[]>([]);
-  const [reshelveQueue, setReshelveQueue] = useState<ReshelveItem[]>([]);
   const [showOlderHistory, setShowOlderHistory] = useState(false);
-  const [busyRequestId, setBusyRequestId] = useState<string | null>(null);
-  const [actionError, setActionError] = useState<string | null>(null);
 
   const [modalVisible, setModalVisible] = useState(false);
   const [qrModalVisible, setQrModalVisible] = useState(false);
@@ -108,116 +93,6 @@ export const AdminCatalogScreen: React.FC<AdminCatalogScreenProps> = ({ onSignOu
     row: string;
   } | null>(null);
 
-  useEffect(() => {
-    AsyncStorage.getItem(RESHELVE_STORAGE_KEY)
-      .then((raw) => {
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) setReshelveQueue(parsed);
-        }
-      })
-      .catch(() => {});
-  }, []);
-
-  const persistReshelveQueue = (next: ReshelveItem[]) => {
-    setReshelveQueue(next);
-    AsyncStorage.setItem(RESHELVE_STORAGE_KEY, JSON.stringify(next)).catch(() => {});
-  };
-
-  useEffect(() => {
-    loadCatalog();
-
-    const unsubBooks = LibraryApiService.subscribeToBooks(() => loadCatalog());
-    const unsubLending = LendingService.subscribe(() => loadCatalog());
-    return () => {
-      unsubBooks();
-      unsubLending();
-    };
-  }, []);
-
-  const loadCatalog = async () => {
-    const [bRes, cRes, lRes, pBorrows, pReturns] = await Promise.all([
-      LibraryApiService.getBooks(),
-      LibraryApiService.getCategories(),
-      LibraryApiService.getLayout(),
-      LendingService.getPendingBorrowRequests(),
-      LendingService.getPendingReturnRequests()
-    ]);
-    setBooks(bRes);
-    setCategories(cRes);
-    setLayout(lRes);
-    setPendingBorrows(pBorrows);
-    setPendingReturns(pReturns);
-  };
-
-  const handleApproveBorrow = async (requestId: string) => {
-    setActionError(null);
-    setBusyRequestId(requestId);
-    try {
-      await LendingService.approveBorrowRequest(requestId);
-      await loadCatalog();
-    } catch (err: any) {
-      setActionError(err?.message || 'Failed to approve borrow request.');
-    } finally {
-      setBusyRequestId(null);
-    }
-  };
-
-  const handleDeclineBorrow = async (requestId: string) => {
-    setActionError(null);
-    setBusyRequestId(requestId);
-    try {
-      await LendingService.declineBorrowRequest(requestId);
-      await loadCatalog();
-    } finally {
-      setBusyRequestId(null);
-    }
-  };
-
-  const handleConfirmReturn = async (req: ActiveRequest) => {
-    setActionError(null);
-    setBusyRequestId(req.id);
-    try {
-      const ok = await LendingService.confirmReturnRequest(req.id);
-      if (ok) {
-        const matchedBook = books.find((b) => b.id === req.bookId);
-        const item: ReshelveItem = {
-          id: `RESHELVE-${req.id}-${Date.now()}`,
-          bookId: req.bookId,
-          bookTitle: req.bookTitle,
-          shelfId: matchedBook?.shelfId || req.shelfId,
-          row: matchedBook?.row || 1,
-          returnedDate: getTodayIso(),
-          reshelved: false
-        };
-        persistReshelveQueue([item, ...reshelveQueue]);
-      }
-      await loadCatalog();
-    } catch (err: any) {
-      setActionError(err?.message || 'Failed to confirm return.');
-    } finally {
-      setBusyRequestId(null);
-    }
-  };
-
-  const handleMarkReshelved = (reshelveId: string) => {
-    const next = reshelveQueue.map((item) =>
-      item.id === reshelveId ? { ...item, reshelved: true } : item
-    );
-    persistReshelveQueue(next);
-  };
-
-  const handleDeclineReturn = async (requestId: string) => {
-    setActionError(null);
-    setBusyRequestId(requestId);
-    try {
-      await LendingService.declineReturnRequest(requestId);
-      await loadCatalog();
-    } finally {
-      setBusyRequestId(null);
-    }
-  };
-
   const handleSaveBook = async (input: {
     title: string;
     author: string;
@@ -225,18 +100,13 @@ export const AdminCatalogScreen: React.FC<AdminCatalogScreenProps> = ({ onSignOu
     shelfId: string;
     row: number;
   }) => {
-    const newBook = await LibraryApiService.addBook(input);
+    const newBook = await addBook(input);
 
     setModalVisible(false);
     await loadCatalog();
 
     setSelectedBookForQR(newBook);
     setQrModalVisible(true);
-  };
-
-  const handleDeleteBook = async (id: string) => {
-    await LibraryApiService.deleteBook(id);
-    await loadCatalog();
   };
 
   const handleOpenAddFromShelfRow = (shelf: ShelfItem, rowNum: number) => {
@@ -247,19 +117,6 @@ export const AdminCatalogScreen: React.FC<AdminCatalogScreenProps> = ({ onSignOu
     });
     setShelfModalVisible(false);
     setModalVisible(true);
-  };
-
-  const handleMoveBookRow = async (book: Book, newRow: number) => {
-    if (book.row === newRow) return;
-    await LibraryApiService.updateBook(book.id, {
-      title: book.title,
-      author: book.author,
-      category: book.category,
-      shelfId: book.shelfId,
-      row: newRow,
-      description: book.description
-    });
-    await loadCatalog();
   };
 
   const currentAdmin = AuthService.getCurrentUser();
@@ -292,55 +149,6 @@ export const AdminCatalogScreen: React.FC<AdminCatalogScreenProps> = ({ onSignOu
   );
 
   const activeGuideItem = pendingReshelve[0] || null;
-  const todayIso = getTodayIso();
-
-  const todayReturnsList = useMemo(
-    () => reshelveQueue.filter((item) => item.returnedDate === todayIso),
-    [reshelveQueue, todayIso]
-  );
-
-  // Google Photos-style grouped return history across reshelveQueue + book.history
-  const groupedHistoryDays = useMemo(() => {
-    const dayMap = new Map<
-      string,
-      { id: string; bookTitle: string; bookId: string; shelfId: string; row: number; reshelved: boolean }[]
-    >();
-
-    for (const item of reshelveQueue) {
-      const dayKey = item.returnedDate || todayIso;
-      if (!dayMap.has(dayKey)) dayMap.set(dayKey, []);
-      dayMap.get(dayKey)!.push(item);
-    }
-
-    for (const b of books) {
-      for (const h of b.history || []) {
-        if (h.returnedDate) {
-          const dayKey = toIsoDay(h.returnedDate);
-          if (!dayMap.has(dayKey)) dayMap.set(dayKey, []);
-          const arr = dayMap.get(dayKey)!;
-          if (!arr.some((x) => x.bookId === b.id)) {
-            arr.push({
-              id: `${b.id}-${h.loanId}`,
-              bookTitle: b.title,
-              bookId: b.id,
-              shelfId: b.shelfId,
-              row: b.row,
-              reshelved: true
-            });
-          }
-        }
-      }
-    }
-
-    return Array.from(dayMap.entries())
-      .sort((a, b) => b[0].localeCompare(a[0]))
-      .map(([dayIso, items]) => ({
-        dayIso,
-        label: dayIso === todayIso ? `Today • ${formatDisplayDate(dayIso)}` : formatDisplayDate(dayIso),
-        items
-      }));
-  }, [reshelveQueue, books, todayIso]);
-
   return (
     <View className="flex-1 bg-appBg relative">
       <View className="flex-1">
@@ -443,7 +251,7 @@ export const AdminCatalogScreen: React.FC<AdminCatalogScreenProps> = ({ onSignOu
                 <Text className="text-xs font-semibold text-rose-700 flex-1 mr-2">
                   {actionError}
                 </Text>
-                <Pressable onPress={() => setActionError(null)}>
+                <Pressable onPress={dismissActionError}>
                   <Text className="text-xs font-bold text-rose-900">Dismiss</Text>
                 </Pressable>
               </View>
@@ -678,138 +486,20 @@ export const AdminCatalogScreen: React.FC<AdminCatalogScreenProps> = ({ onSignOu
         {/* TAB 3: RESHELVE (TODAY'S RETURNS + GOOGLE PHOTOS HISTORY) */}
         {/* ========================================================= */}
         {activeTab === 'reshelve' && (
-          <View className="flex-1 bg-appBg">
-            <View
-              style={{ paddingTop: safeTopPadding + 8 }}
-              className="px-5 pb-3 flex-row items-center justify-between"
-            >
-              <Text className="text-xl font-black text-slate-900 tracking-tight">
-                Reshelve
-              </Text>
-              <Pressable
-                onPress={() => setShowOlderHistory(!showOlderHistory)}
-                style={({ pressed }) => [{ opacity: pressed ? 0.75 : 1 }]}
-                className="px-3.5 py-1.5 rounded-full bg-white"
-              >
-                <Text className="text-xs font-bold text-sky-700">
-                  {showOlderHistory ? 'Today Only' : 'View Older History'}
-                </Text>
-              </Pressable>
-            </View>
-
-            <ScrollView
-              contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 130 }}
-              showsVerticalScrollIndicator={false}
-            >
-              {!showOlderHistory ? (
-                <>
-                  {pendingReshelve.length > 0 && (
-                    <Pressable
-                      onPress={() => {
-                        setGuidedReshelveOpen(true);
-                        setMapModalVisible(true);
-                      }}
-                      className="bg-sky-600 rounded-xl p-4 mb-4 flex-row items-center justify-between"
-                    >
-                      <View className="flex-1 pr-3">
-                        <Text className="text-sm font-black text-white">
-                          Open 3D Reshelve Guide ({pendingReshelve.length})
-                        </Text>
-                        <Text className="text-xs text-sky-100 mt-0.5">
-                          Point bright 3D arrow to each shelf step-by-step
-                        </Text>
-                      </View>
-                      <Cube3DIcon color="#ffffff" />
-                    </Pressable>
-                  )}
-
-                  {todayReturnsList.length === 0 ? (
-                    <View className="py-20 items-center">
-                      <Text className="text-sm font-bold text-slate-600">
-                        No books returned today
-                      </Text>
-                      <Text className="text-xs text-slate-400 mt-1 text-center">
-                        Tap "View Older History" above to browse past returned books.
-                      </Text>
-                    </View>
-                  ) : (
-                    todayReturnsList.map((item) => {
-                      const readableLoc = formatShelfAndRow(item.shelfId, item.row, layout);
-                      return (
-                        <View
-                          key={item.id}
-                          className="bg-white rounded-xl p-4 mb-2.5 flex-row items-center justify-between shadow-xs"
-                        >
-                          <View className="flex-1 pr-3">
-                            <Text className="text-sm font-bold text-slate-900 leading-5">
-                              {item.reshelved
-                                ? `Reshelved ${item.bookTitle}`
-                                : `Reshelve ${item.bookTitle} to ${readableLoc}`}
-                            </Text>
-                            <Text className="text-[11px] text-slate-500 mt-0.5">
-                              {readableLoc} • {item.bookId}
-                            </Text>
-                          </View>
-
-                          {!item.reshelved ? (
-                            <Pressable
-                              onPress={() => handleMarkReshelved(item.id)}
-                              hitSlop={10}
-                              className="w-10 h-10 rounded-full bg-emerald-50 items-center justify-center"
-                            >
-                              <CheckMarkIcon color="#16a34a" />
-                            </Pressable>
-                          ) : (
-                            <View className="w-8 h-8 rounded-full bg-slate-100 items-center justify-center">
-                              <CheckMarkIcon color="#16a34a" />
-                            </View>
-                          )}
-                        </View>
-                      );
-                    })
-                  )}
-                </>
-              ) : groupedHistoryDays.length === 0 ? (
-                <View className="py-20 items-center">
-                  <Text className="text-sm font-bold text-slate-600">No return history yet</Text>
-                </View>
-              ) : (
-                groupedHistoryDays.map((group) => (
-                  <View key={group.dayIso} className="mb-5">
-                    {/* Google Photos-Style Day ---- Header */}
-                    <View className="flex-row items-center mb-2.5 px-1">
-                      <Text className="text-xs font-bold text-slate-500 uppercase tracking-wider mr-3">
-                        {group.label}
-                      </Text>
-                      <View className="flex-1 h-[1px] bg-slate-300/70 mr-1" />
-                    </View>
-
-                    {group.items.map((item) => {
-                      const readableLoc = formatShelfAndRow(item.shelfId, item.row, layout);
-                      return (
-                        <View
-                          key={item.id}
-                          className="bg-white rounded-xl p-3.5 mb-2 flex-row items-center justify-between"
-                        >
-                          <View className="flex-1 pr-2">
-                            <Text className="text-sm font-bold text-slate-900" numberOfLines={1}>
-                              {item.bookTitle}
-                            </Text>
-                            <Text className="text-xs text-slate-500 mt-0.5">
-                              {readableLoc} • {item.bookId}
-                            </Text>
-                          </View>
-                          <View className="w-7 h-7 rounded-full bg-emerald-50 items-center justify-center">
-                            <CheckMarkIcon color="#16a34a" />
-                          </View>
-                        </View>
-                      );
-                    })}
-                  </View>
-                ))
-              )}
-            </ScrollView>
-          </View>
+          <ReshelveTab
+            safeTopPadding={safeTopPadding}
+            layout={layout}
+            books={books}
+            reshelveQueue={reshelveQueue}
+            pendingReshelve={pendingReshelve}
+            showOlderHistory={showOlderHistory}
+            onToggleOlderHistory={() => setShowOlderHistory(!showOlderHistory)}
+            onOpenGuide={() => {
+              setGuidedReshelveOpen(true);
+              setMapModalVisible(true);
+            }}
+            onMarkReshelved={handleMarkReshelved}
+          />
         )}
 
         {/* ========================================================= */}
@@ -900,129 +590,36 @@ export const AdminCatalogScreen: React.FC<AdminCatalogScreenProps> = ({ onSignOu
       {/* ========================================================= */}
       {/* FULL-SCREEN 3D MAP MODAL + GUIDED RESHELVE FLOW           */}
       {/* ========================================================= */}
-      <Modal
+      <GuidedReshelveModal
         visible={mapModalVisible}
-        animationType="fade"
-        transparent={false}
         onRequestClose={() => setMapModalVisible(false)}
-      >
-        <View className="flex-1 bg-slate-200 relative">
-          <Map3DView
-            layout={layout}
-            selectedShelfId={selectedShelf?.shelfId || null}
-            onSelectShelf={(shelf) => {
-              setSelectedShelf(shelf);
-              setShelfModalVisible(true);
-            }}
-            hideLibrarian={true}
-            arrowShelfId={guidedReshelveOpen && activeGuideItem ? activeGuideItem.shelfId : null}
-          />
-
-          {/* Top-Left '<' Back Button */}
-          <View
-            style={{ top: safeTopPadding }}
-            className="absolute left-4 z-50"
-          >
-            <Pressable
-              onPress={() => {
-                setGuidedReshelveOpen(false);
-                setMapModalVisible(false);
-              }}
-              hitSlop={10}
-              className="w-9 h-9 rounded-full bg-white/90 items-center justify-center shadow-md"
-            >
-              <ChevronLeftIcon color="#0f172a" />
-            </Pressable>
-          </View>
-
-          {/* Bottom Reshelve Prompt Banner (when books wait & guided card is closed) */}
-          {pendingReshelve.length > 0 && !guidedReshelveOpen && (
-            <View
-              style={{ bottom: safeBottomPadding + 8 }}
-              className="absolute left-5 right-5 bg-white rounded-xl p-4 shadow-2xl flex-row items-center justify-between"
-            >
-              <View className="flex-1 pr-3">
-                <Text className="text-base font-black text-slate-900">
-                  {hasDismissedGuideOnce
-                    ? `${pendingReshelve.length} More book${pendingReshelve.length === 1 ? '' : 's'} to reshelve`
-                    : 'Reshelve books'}
-                </Text>
-                <Text className="text-xs text-slate-500 mt-0.5">
-                  Tap OK for step-by-step shelf guidance
-                </Text>
-              </View>
-
-              <Pressable
-                onPress={() => setGuidedReshelveOpen(true)}
-                className="px-5 py-2.5 bg-sky-600 rounded-lg"
-              >
-                <Text className="text-xs font-black text-white uppercase tracking-wider">
-                  OK
-                </Text>
-              </Pressable>
-            </View>
-          )}
-
-          {/* Bottom-Half Guided Reshelve Card */}
-          {guidedReshelveOpen && activeGuideItem && (
-            <View
-              style={{ paddingBottom: safeBottomPadding }}
-              className="absolute left-0 right-0 bottom-0 h-[50%] bg-white rounded-t-xl p-6 justify-between shadow-2xl"
-            >
-              {/* Top-Left Close Button */}
-              <View className="flex-row items-center justify-between">
-                <Pressable
-                  onPress={() => {
-                    setGuidedReshelveOpen(false);
-                    setHasDismissedGuideOnce(true);
-                  }}
-                  hitSlop={10}
-                  className="w-9 h-9 rounded-full bg-slate-200 items-center justify-center"
-                >
-                  <CloseXIcon color="#0f172a" />
-                </Pressable>
-                <Text className="text-xs font-bold text-slate-400">
-                  {pendingReshelve.length} remaining
-                </Text>
-              </View>
-
-              {/* Center High-Visibility Placement Instructions */}
-              <View className="flex-1 justify-center items-center px-3">
-                <Text
-                  className="text-2xl font-black text-slate-900 text-center leading-8"
-                  numberOfLines={3}
-                >
-                  {activeGuideItem.bookTitle}
-                </Text>
-                <Text className="text-sm font-semibold text-slate-400 my-2">
-                  goes to
-                </Text>
-                <Text className="text-2xl font-black text-sky-700 text-center">
-                  {formatShelfAndRow(activeGuideItem.shelfId, activeGuideItem.row, layout)}
-                </Text>
-              </View>
-
-              {/* Bottom-Right Next Button */}
-              <View className="flex-row justify-end">
-                <Pressable
-                  onPress={() => {
-                    handleMarkReshelved(activeGuideItem.id);
-                    if (pendingReshelve.length <= 1) {
-                      setGuidedReshelveOpen(false);
-                      setHasDismissedGuideOnce(false);
-                    }
-                  }}
-                  className="px-7 py-3.5 bg-sky-600 rounded-full shadow-sm active:bg-sky-700"
-                >
-                  <Text className="text-sm font-black text-white">
-                    {pendingReshelve.length <= 1 ? 'Done' : 'Next'}
-                  </Text>
-                </Pressable>
-              </View>
-            </View>
-          )}
-        </View>
-      </Modal>
+        layout={layout}
+        selectedShelfId={selectedShelf?.shelfId || null}
+        onSelectShelf={(shelf) => {
+          setSelectedShelf(shelf);
+          setShelfModalVisible(true);
+        }}
+        safeTopPadding={safeTopPadding}
+        safeBottomPadding={safeBottomPadding}
+        guidedReshelveOpen={guidedReshelveOpen}
+        hasDismissedGuideOnce={hasDismissedGuideOnce}
+        pendingReshelve={pendingReshelve}
+        activeGuideItem={activeGuideItem}
+        onBack={() => {
+          setGuidedReshelveOpen(false);
+          setMapModalVisible(false);
+        }}
+        onStartGuide={() => setGuidedReshelveOpen(true)}
+        onDismissGuide={() => {
+          setGuidedReshelveOpen(false);
+          setHasDismissedGuideOnce(true);
+        }}
+        onMarkReshelved={handleMarkReshelved}
+        onGuideComplete={() => {
+          setGuidedReshelveOpen(false);
+          setHasDismissedGuideOnce(false);
+        }}
+      />
 
       {/* Interactive Shelf Books Modal (Admin Mode) */}
       <ShelfBooksModal
