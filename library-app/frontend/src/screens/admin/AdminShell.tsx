@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useRef, useState, useMemo } from 'react';
 import { View, Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AuthService } from '../../services/authService';
@@ -9,11 +9,14 @@ import { BookAuditTrailModal } from '../../components/admin/BookAuditTrailModal'
 import { TermsModal } from '../../components/admin/TermsModal';
 import { LabelSheetModal } from '../../components/admin/LabelSheetModal';
 import { AdminBottomNavBar, AdminNavTab } from '../../components/BottomNavBar';
-import { Book, ShelfItem } from '../../types';
+import { Book, BookInput, ShelfItem } from '../../types';
+import { Suggestion } from '../../services/shelf/types';
+import { suggestForNewBook } from '../../services/shelf/shelfService';
 import { LendingDeskTab } from './LendingDeskTab';
 import { CatalogTab } from './CatalogTab';
 import { AdminProfileTab } from './AdminProfileTab';
 import { useAdminData } from './useAdminData';
+import { APP_CONFIG } from '../../config/env';
 import { useAdminCatalog } from '../../hooks/useAdminCatalog';
 import { useShelfBooks } from '../../hooks/useShelfBooks';
 import { GuidedReshelveModal } from './GuidedReshelveModal';
@@ -23,6 +26,8 @@ interface AdminShellProps {
   onBack?: () => void;
   onSignOut?: () => void;
 }
+
+const SHELF_MEMORY_ON = APP_CONFIG.DATA_PROVIDER === 'firestore';
 
 export const AdminShell: React.FC<AdminShellProps> = ({ onSignOut }) => {
   const insets = useSafeAreaInsets();
@@ -82,14 +87,32 @@ export const AdminShell: React.FC<AdminShellProps> = ({ onSignOut }) => {
     row: string;
   } | null>(null);
 
-  const handleSaveBook = async (input: {
-    title: string;
-    author: string;
-    category: string;
-    shelfId: string;
-    row: number;
-  }) => {
-    const newBook = await addBook(input);
+  const [addSuggestion, setAddSuggestion] = useState<Suggestion | null>(null);
+  const [addSuggestionError, setAddSuggestionError] = useState<string | undefined>(undefined);
+  const suggestSeq = useRef(0);
+  const requestAddSuggestion = (category: string, shelfId: string) => {
+    if (!SHELF_MEMORY_ON) return;
+    const seq = ++suggestSeq.current;
+    suggestForNewBook({ category, hintShelfId: shelfId })
+      .then((s) => {
+        if (seq !== suggestSeq.current) return;
+        setAddSuggestion(s);
+        setAddSuggestionError(undefined);
+      })
+      .catch((e: Error) => {
+        if (seq !== suggestSeq.current) return;
+        setAddSuggestion(null);
+        setAddSuggestionError(e.message);
+      });
+  };
+
+  const handleSaveBook = async (input: BookInput) => {
+    let newBook: Book;
+    try {
+      newBook = await addBook(input);
+    } catch {
+      return; // the hook already set a readable actionError; keep the sheet open
+    }
 
     setModalVisible(false);
     await loadCatalog();
@@ -299,6 +322,9 @@ export const AdminShell: React.FC<AdminShellProps> = ({ onSignOut }) => {
         initial={addBookInitial}
         onClose={() => setModalVisible(false)}
         onSave={handleSaveBook}
+        suggestion={addSuggestion}
+        suggestionError={addSuggestionError}
+        onRequestSuggestion={SHELF_MEMORY_ON ? requestAddSuggestion : undefined}
       />
 
       <TermsModal visible={termsModalVisible} onClose={() => setTermsModalVisible(false)} />

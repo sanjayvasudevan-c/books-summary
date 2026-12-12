@@ -16,7 +16,9 @@ export const ShelfElevationView: React.FC<ShelfElevationViewProps> = ({
   onViewQR
 }) => {
   const [selectedBook, setSelectedBook] = useState<Book | null>(null);
-  const rows = [1, 2, 3];
+  // Rows 1-3 always; deeper rows (4-7 on the real shelves) appear when copies live there.
+  const maxRow = Math.max(3, ...books.map((b) => b.row || 0));
+  const rows = Array.from({ length: maxRow }, (_, i) => i + 1);
 
   const dotColor = shelf.color || '#0284c7';
 

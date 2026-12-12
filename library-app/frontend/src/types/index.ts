@@ -1,3 +1,4 @@
+import type { Suggestion } from '../services/shelf/types';
 export type BookStatus = 'on_shelf' | 'borrowed' | 'return_pending';
 
 export interface BookOwner {
@@ -69,6 +70,10 @@ export interface BookInput {
   shelfId: string;
   row: number;
   description?: string;
+  /** Bay the shelf-memory allocator (or the librarian) chose; optional for legacy callers. */
+  bay?: number;
+  /** When present the copy is created and placed in ONE transaction (Firestore only). */
+  placement?: { slot: Slot; suggestion?: Suggestion | null; note?: string };
 }
 
 export interface ActiveRequest {

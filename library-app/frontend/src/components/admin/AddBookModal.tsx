@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Modal, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { getReadableShelfName } from '../../utils/shelfUtils';
-import { Category, LayoutConfig, ShelfItem } from '../../types';
+import { Category, LayoutConfig, ShelfItem, Slot } from '../../types';
+import { Suggestion } from '../../services/shelf/types';
 
 export interface AddBookModalProps {
   visible: boolean;
@@ -10,7 +11,19 @@ export interface AddBookModalProps {
   /** Pre-fill (e.g. from a shelf row). Applied whenever a new object is passed. */
   initial: { category?: string; shelfId: string; row: string } | null;
   onClose: () => void;
-  onSave: (input: { title: string; author: string; category: string; shelfId: string; row: number }) => Promise<void>;
+  onSave: (input: {
+    title: string;
+    author: string;
+    category: string;
+    shelfId: string;
+    row: number;
+    bay?: number;
+    placement?: { slot: Slot; suggestion?: Suggestion | null };
+  }) => Promise<void>;
+  /** Shelf-memory suggestion for the chosen category/shelf; absent = modal renders as before. */
+  suggestion?: Suggestion | null;
+  suggestionError?: string;
+  onRequestSuggestion?: (category: string, shelfId: string) => void;
 }
 
 export const AddBookModal: React.FC<AddBookModalProps> = ({
@@ -19,7 +32,9 @@ export const AddBookModal: React.FC<AddBookModalProps> = ({
   layout,
   initial,
   onClose,
-  onSave
+  onSave,
+  suggestion,
+  onRequestSuggestion
 }) => {
   const [title, setTitle] = useState('');
   const [author, setAuthor] = useState('');
@@ -27,8 +42,24 @@ export const AddBookModal: React.FC<AddBookModalProps> = ({
   const [shelfId, setShelfId] = useState('SH-CS-1');
   const [row, setRow] = useState('1');
 
+  // Shelf/row stop following the suggestion once the librarian edits them.
+  const touched = useRef(false);
+
+  useEffect(() => {
+    if (visible && onRequestSuggestion) onRequestSuggestion(category, shelfId);
+    // Only when the sheet opens; chip handlers request again themselves.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visible]);
+
+  useEffect(() => {
+    if (!suggestion || touched.current) return;
+    setShelfId(suggestion.best.slot.shelfId);
+    setRow(String(suggestion.best.slot.row));
+  }, [suggestion]);
+
   useEffect(() => {
     if (!initial) return;
+    touched.current = true;
     if (initial.category) setCategory(initial.category);
     setShelfId(initial.shelfId);
     setRow(initial.row);
@@ -42,12 +73,16 @@ export const AddBookModal: React.FC<AddBookModalProps> = ({
   const handleSave = async () => {
     if (!title.trim() || !author.trim()) return;
 
+    const rowNum = parseInt(row, 10) || 1;
+    const best = suggestion?.best.slot;
+    const useSuggested = !!best && best.shelfId === shelfId && best.row === rowNum;
     await onSave({
       title: title.trim(),
       author: author.trim(),
       category,
       shelfId,
-      row: parseInt(row, 10) || 1
+      row: rowNum,
+      ...(useSuggested && best ? { bay: best.bay, placement: { slot: best, suggestion } } : {})
     });
 
     setTitle('');
@@ -93,8 +128,10 @@ export const AddBookModal: React.FC<AddBookModalProps> = ({
                 <Pressable
                   key={c.id}
                   onPress={() => {
+                    touched.current = false;
                     setCategory(c.name);
                     setShelfId(c.shelfId);
+                    onRequestSuggestion?.(c.name, c.shelfId);
                   }}
                   className={`px-3 py-1.5 rounded-lg mr-2 mb-2 flex-row items-center ${
                     category === c.name ? 'bg-sky-100' : 'bg-slate-100'
@@ -125,7 +162,11 @@ export const AddBookModal: React.FC<AddBookModalProps> = ({
                 return (
                   <Pressable
                     key={sh.id}
-                    onPress={() => setShelfId(targetId)}
+                    onPress={() => {
+                      touched.current = true;
+                      setShelfId(targetId);
+                      onRequestSuggestion?.(category, targetId);
+                    }}
                     className={`px-3.5 py-2.5 rounded-lg mr-2 ${
                       isSelected ? 'bg-sky-100' : 'bg-slate-100'
                     }`}
@@ -159,12 +200,21 @@ export const AddBookModal: React.FC<AddBookModalProps> = ({
                 </Text>
                 <TextInput
                   value={row}
-                  onChangeText={setRow}
+                  onChangeText={(v) => {
+                    touched.current = true;
+                    setRow(v);
+                  }}
                   keyboardType="numeric"
                   className="bg-slate-100 text-slate-900 px-3 py-3 rounded-lg text-xs"
                 />
               </View>
             </View>
+
+            {suggestion && suggestion.best.slot.shelfId === shelfId && String(suggestion.best.slot.row) === row ? (
+              <Text className="text-xs text-slate-400 -mt-4 mb-4">
+                Bay {suggestion.best.slot.bay}: {suggestion.best.reason}
+              </Text>
+            ) : null}
 
             <Pressable
               onPress={handleSave}

@@ -32,7 +32,8 @@ jest.mock('../../../services/shelf/shelfService', () => ({
   createReshelveTask: jest.fn(),
   listPendingTasks: jest.fn(async () => []),
   confirmTask: jest.fn(),
-  refreshTaskSuggestion: jest.fn()
+  refreshTaskSuggestion: jest.fn(),
+  resolveSlotForAdd: jest.fn()
 }));
 jest.mock('../../../services/shelf/shelfRepository', () => {
   class SlotFullError extends Error {
@@ -46,6 +47,7 @@ jest.mock('../../../services/shelf/shelfRepository', () => {
 });
 
 import { useAdminData } from '../useAdminData';
+import { LibraryApiService } from '../../../services/api';
 import * as shelfService from '../../../services/shelf/shelfService';
 import { SlotFullError, confirmPlacement } from '../../../services/shelf/shelfRepository';
 
@@ -180,5 +182,47 @@ describe('reshelve integration', () => {
       await result.current.moveBookRow({ ...mockBook, loc: { shelfId: 'SH-CS-1', bay: 4, row: 1 } } as Book, 3);
     });
     expect(confirmPlacement).toHaveBeenCalledWith(expect.objectContaining({ copyId: 'LIB1:ACC-7', reason: 'move', slot: { shelfId: 'SH-CS-1', bay: 4, row: 3 } }));
+  });
+
+  describe('addBook', () => {
+    const input = { title: 'T', author: 'A', category: 'CS', shelfId: 'SH-CS-1', row: 2 };
+    const api = LibraryApiService as jest.Mocked<typeof LibraryApiService>;
+    it('a typed shelf/row resolves a bay and creates the copy with a placement', async () => {
+      svc.resolveSlotForAdd.mockResolvedValue({ shelfId: 'SH-CS-1', bay: 6, row: 2 });
+      api.addBook.mockResolvedValue({ id: 'LIB1:ACC-9' } as Book);
+      const { result } = await ready();
+      await act(async () => {
+        await result.current.addBook(input);
+      });
+      expect(api.addBook).toHaveBeenCalledWith({ ...input, bay: 6, placement: { slot: { shelfId: 'SH-CS-1', bay: 6, row: 2 } } });
+    });
+    it('a ready-made placement is passed through untouched', async () => {
+      api.addBook.mockResolvedValue({ id: 'LIB1:ACC-9' } as Book);
+      const placement = { slot: { shelfId: 'SH-CS-1', bay: 4, row: 2 } };
+      const { result } = await ready();
+      await act(async () => {
+        await result.current.addBook({ ...input, bay: 4, placement });
+      });
+      expect(svc.resolveSlotForAdd).not.toHaveBeenCalled();
+      expect(api.addBook).toHaveBeenCalledWith({ ...input, bay: 4, placement });
+    });
+    it('a full row falls back to the legacy add', async () => {
+      svc.resolveSlotForAdd.mockResolvedValue(null);
+      api.addBook.mockResolvedValue({ id: 'LIB1:ACC-9' } as Book);
+      const { result } = await ready();
+      await act(async () => {
+        await result.current.addBook(input);
+      });
+      expect(api.addBook).toHaveBeenCalledWith(input);
+    });
+    it('SlotFullError from the transaction sets a readable actionError and rethrows', async () => {
+      svc.resolveSlotForAdd.mockResolvedValue({ shelfId: 'SH-CS-1', bay: 6, row: 2 });
+      api.addBook.mockRejectedValue(new SlotFullError({ shelfId: 'SH-CS-1', bay: 6, row: 2 } as any));
+      const { result } = await ready();
+      await act(async () => {
+        await expect(result.current.addBook(input)).rejects.toBeInstanceOf(SlotFullError);
+      });
+      expect(result.current.actionError).toMatch(/just filled up/);
+    });
   });
 });

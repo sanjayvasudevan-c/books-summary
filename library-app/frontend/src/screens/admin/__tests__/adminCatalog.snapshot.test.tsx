@@ -67,7 +67,8 @@ jest.mock('../../../services/shelf/shelfRepository', () => ({
 jest.mock('../../../services/shelf/shelfService', () => ({
   listPendingTasks: jest.fn(async () => []),
   createReshelveTask: jest.fn(),
-  suggestForNewBook: jest.fn(),
+  suggestForNewBook: jest.fn(async () => { throw new Error('Shelf rules are not set up yet'); }),
+  resolveSlotForAdd: jest.fn(async () => null),
   refreshTaskSuggestion: jest.fn()
 }));
 jest.mock('../../../services/lendingService', () => ({

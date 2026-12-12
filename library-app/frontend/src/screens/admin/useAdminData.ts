@@ -5,7 +5,7 @@ import { LendingService } from '../../services/lendingService';
 import { Book, BookInput, Category, LayoutConfig, ActiveRequest, Slot } from '../../types';
 import { APP_CONFIG } from '../../config/env';
 import { confirmPlacement, SlotFullError } from '../../services/shelf/shelfRepository';
-import { confirmTask, createReshelveTask, listPendingTasks, refreshTaskSuggestion } from '../../services/shelf/shelfService';
+import { confirmTask, createReshelveTask, listPendingTasks, refreshTaskSuggestion, resolveSlotForAdd } from '../../services/shelf/shelfService';
 import { ReshelveTask } from '../../services/shelf/types';
 import { ReshelveItem, getTodayIso, itemFromTask, loadReshelveQueue, mergeTasksIntoQueue, saveReshelveQueue } from './reshelveStorage';
 
@@ -203,7 +203,24 @@ export function useAdminData() {
   const markReshelvedAt = (reshelveId: string, slot: Slot, note?: string) => placeItem(reshelveId, slot, note);
 
   /** Creates the book only; callers decide when to reload (matches the original save flow). */
-  const addBook = (input: BookInput): Promise<Book> => LibraryApiService.addBook(input);
+  const addBook = async (input: BookInput): Promise<Book> => {
+    try {
+      if (SHELF_MEMORY && !input.placement) {
+        // Librarian typed a shelf/row: find a bay with room so memory still updates; legacy add when none.
+        let slot = null;
+        try {
+          slot = await resolveSlotForAdd(input.shelfId, input.row, input.bay);
+        } catch {
+          /* fall through to the plain add */
+        }
+        if (slot) return await LibraryApiService.addBook({ ...input, bay: slot.bay, placement: { slot } });
+      }
+      return await LibraryApiService.addBook(input);
+    } catch (e) {
+      if (e instanceof SlotFullError) setActionError('That spot just filled up. Pick another row or shelf.');
+      throw e;
+    }
+  };
 
   const deleteBook = async (id: string) => {
     await LibraryApiService.deleteBook(id);

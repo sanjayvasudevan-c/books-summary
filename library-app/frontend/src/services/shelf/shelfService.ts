@@ -2,7 +2,7 @@ import { collection, doc, documentId, getDoc, getDocs, limit, orderBy, query, ru
 import { db } from '../../config/firebase';
 import { Book, Slot } from '../../types';
 import { CatalogIndex, loadCatalog } from '../catalogRepository';
-import { suggest } from './allocator';
+import { resolveManualSlot, suggest } from './allocator';
 import { callKey, callNumber, compareCall, normalizeCallNo } from './callNo';
 import { confirmPlacement, PlacementResult } from './shelfRepository';
 import { AllocCtx, AllocInput, Neighbour, ReshelveTask, ShelfGeom, ShelfRules, Suggestion, TitleMemory } from './types';
@@ -130,4 +130,12 @@ export async function refreshTaskSuggestion(task: ReshelveTask, deps: ServiceDep
   const suggestion = await suggestForCopy({ ...(snap.data() as Book), id: snap.id }, deps);
   await updateDoc(doc(db, 'reshelveTasks', task.id), { suggestion });
   return { ...task, suggestion };
+}
+
+/** First free bay in the chosen shelf/row (hint bay first); null when the row is full or the shelf is unknown. */
+export async function resolveSlotForAdd(shelfId: string, row: number, bayHint?: number): Promise<Slot | null> {
+  const snap = await getDoc(doc(db, 'shelves', shelfId));
+  if (!snap.exists()) return null;
+  const shelves = { [shelfId]: { ...(snap.data() as Omit<ShelfGeom, 'shelfId'>), shelfId } };
+  return resolveManualSlot(shelves, shelfId, row, bayHint);
 }

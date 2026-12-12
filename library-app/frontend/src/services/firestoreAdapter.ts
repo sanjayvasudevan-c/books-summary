@@ -21,6 +21,7 @@ import {
   Transaction,
   DocumentSnapshot
 } from 'firebase/firestore';
+import { readPlacementState, writePlacement } from './shelf/shelfRepository';
 import { auth, db } from '../config/firebase';
 import { newId } from '../utils/ids';
 import {
@@ -259,6 +260,14 @@ export class FirestoreBookRepository implements IBookRepository {
         loc: null,
         description: input.description || ''
       };
+      if (input.placement) {
+        // Same transaction: copy create + accession bump + slot counter + title memory + event.
+        const args = { copyId: copy.id, slot: input.placement.slot, reason: 'add' as const, suggestion: input.placement.suggestion ?? null, overrideNote: input.placement.note };
+        const st = await readPlacementState(tx, args, copy);
+        const placed = writePlacement(tx, st, args);
+        tx.set(counterRef, { next: accNo + 1 });
+        return { ...copy, shelfId: placed.slot.shelfId, row: placed.slot.row, loc: { ...placed.slot, source: placed.source } } as Book;
+      }
       tx.set(doc(db, BOOKS_COL, copy.id), copy);
       tx.set(counterRef, { next: accNo + 1 });
       return copy;

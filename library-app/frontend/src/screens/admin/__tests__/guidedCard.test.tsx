@@ -41,25 +41,25 @@ describe('guided reshelve card', () => {
 
   it('Confirm confirms the suggested spot once and advances', async () => {
     const { ui, props } = await setup(withSuggestion);
-    fireEvent.press(await ui.findByText('Confirm'));
+    await await fireEvent.press(await ui.findByText('Confirm'));
     await waitFor(() => expect(props.onMarkReshelved).toHaveBeenCalledWith('RT-1'));
     expect(props.onMarkReshelved).toHaveBeenCalledTimes(1);
   });
 
   it('Choose another lists the two alternatives and confirms the tapped one as an override', async () => {
     const { ui, props } = await setup(withSuggestion);
-    fireEvent.press(await ui.findByText('Choose another'));
+    await await fireEvent.press(await ui.findByText('Choose another'));
     expect(await ui.findByText(/Bay 6 · Row 3/)).toBeTruthy();
-    fireEvent.press(ui.getByText(/Bay 5 · Row 1/));
+    await fireEvent.press(ui.getByText(/Bay 5 · Row 1/));
     await waitFor(() => expect(props.onMarkReshelvedAt).toHaveBeenCalledWith('RT-1', slot(5, 1)));
   });
 
   it('the last book calls onGuideComplete after a successful confirm, and not after a failed one', async () => {
     const ok = await setup(withSuggestion, { pendingReshelve: [withSuggestion] });
-    fireEvent.press(await ok.ui.findByText('Confirm'));
+    await await fireEvent.press(await ok.ui.findByText('Confirm'));
     await waitFor(() => expect(ok.props.onGuideComplete).toHaveBeenCalledTimes(1));
     const bad = await setup(withSuggestion, { pendingReshelve: [withSuggestion], onMarkReshelved: jest.fn(async () => false) });
-    fireEvent.press(await bad.ui.findByText('Confirm'));
+    await await fireEvent.press(await bad.ui.findByText('Confirm'));
     await waitFor(() => expect(bad.props.onMarkReshelved).toHaveBeenCalled());
     expect(bad.props.onGuideComplete).not.toHaveBeenCalled();
   });
@@ -81,9 +81,10 @@ describe('guided reshelve card', () => {
     const slow = jest.fn(() => new Promise<boolean>((r) => { release = r; }));
     const { ui } = await setup(withSuggestion, { onMarkReshelved: slow });
     const btn = await ui.findByText('Confirm');
-    fireEvent.press(btn);
-    fireEvent.press(btn);
-    expect(slow).toHaveBeenCalledTimes(1);
+    const p1 = fireEvent.press(btn);
+    const p2 = fireEvent.press(btn);
     await act(async () => { release(true); });
+    await Promise.all([p1, p2]);
+    expect(slow).toHaveBeenCalledTimes(1);
   });
 });
