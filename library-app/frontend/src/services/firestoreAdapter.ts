@@ -524,7 +524,9 @@ export class FirestoreLendingRepository implements ILendingRepository {
         issueDate: issuedIso,
         dueDate: formattedDueDate,
         status: 'active',
-        lateFeePerDay: '$1.00'
+        lateFeePerDay: '$1.00',
+        dueAt: dueDate.toISOString().split('T')[0],
+        renewals: 0
       };
 
       tx.set(doc(db, LOANS_COL, loanId), newLoan);

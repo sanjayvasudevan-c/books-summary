@@ -165,6 +165,9 @@ interface CollectionBookCardModalProps {
   description?: string;
   isBusy: boolean;
   onReturnBook: (loanId: string) => void;
+  /** When given, an active loan shows a Renew button. */
+  onRenew?: (loanId: string) => void;
+  renewMessage?: string | null;
   onClose: () => void;
 }
 
@@ -175,6 +178,8 @@ export const CollectionBookCardModal: React.FC<CollectionBookCardModalProps> = (
   description,
   isBusy,
   onReturnBook,
+  onRenew,
+  renewMessage,
   onClose
 }) => {
   if (!loan) return null;
@@ -313,6 +318,18 @@ export const CollectionBookCardModal: React.FC<CollectionBookCardModalProps> = (
                 </Text>
               </View>
             ) : (
+              <>
+              {onRenew ? (
+                <Pressable
+                  testID="renew-button"
+                  onPress={() => onRenew(loan.loanId)}
+                  disabled={isBusy}
+                  className="w-full py-3 mb-2 rounded-xl bg-white border border-sky-600 items-center justify-center"
+                >
+                  <Text className="text-xs font-bold text-sky-700 uppercase tracking-wider">Renew once</Text>
+                </Pressable>
+              ) : null}
+              {renewMessage ? <Text className="text-xs text-slate-600 mb-2 text-center">{renewMessage}</Text> : null}
               <Pressable
                 onPress={() => onReturnBook(loan.loanId)}
                 disabled={isBusy}
@@ -323,6 +340,7 @@ export const CollectionBookCardModal: React.FC<CollectionBookCardModalProps> = (
                   {isBusy ? 'Submitting Return...' : 'Return Book'}
                 </Text>
               </Pressable>
+              </>
             )}
           </View>
         </View>

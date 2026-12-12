@@ -31,7 +31,7 @@ const COVERED = new Set([
   'titles', 'titleContent', 'topics', 'clubs', 'posts', 'reels', 'roadmaps', 'weeklyIssues',
   'reshelveTasks', 'placementRuns', 'shelfModel', 'locationEvents',
   'feedback', 'bookRequests', 'userRoadmaps',
-  'userStats', 'leaderboards', 'usage', 'rateLimits', 'insights', 'auditLog'
+  'userStats', 'leaderboards', 'usage', 'rateLimits', 'insights', 'auditLog', 'notifications', 'mailLog'
 ]);
 
 describe('coverage guard', () => {
@@ -295,6 +295,28 @@ describe('loans', () => {
     await assertSucceeds(upd('admin', 'loans/L9', { status: 'returned' }));
     await assertFails(del('alice', 'loans/L9'));
     await assertSucceeds(del('admin', 'loans/L9'));
+  });
+});
+
+describe('notifications and mailLog', () => {
+  beforeEach(() => put('notifications/N1', { uid: UID.alice, type: 'due_soon', readAt: null, title: 't' }));
+  it('owner reads and marks read; others cannot', async () => {
+    await assertSucceeds(get('alice', 'notifications/N1'));
+    await assertFails(get('bob', 'notifications/N1'));
+    await assertSucceeds(upd('alice', 'notifications/N1', { readAt: 'now' }));
+    await assertFails(upd('alice', 'notifications/N1', { title: 'x' }));
+    await assertFails(upd('bob', 'notifications/N1', { readAt: 'now' }));
+  });
+  it('nobody creates or deletes from the client', async () => {
+    await assertFails(set('alice', 'notifications/N2', { uid: UID.alice }));
+    await assertFails(set('admin', 'notifications/N2', { uid: UID.alice }));
+    await assertFails(del('alice', 'notifications/N1'));
+  });
+  it('mailLog is admin-read, never client-written', async () => {
+    await put('mailLog/M1', { to: 'a@college.edu' });
+    await assertFails(get('alice', 'mailLog/M1'));
+    await assertSucceeds(get('admin', 'mailLog/M1'));
+    await assertFails(set('admin', 'mailLog/M2', { to: 'x' }));
   });
 });
 

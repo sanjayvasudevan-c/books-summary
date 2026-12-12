@@ -112,6 +112,10 @@ export interface StudentLoan {
   returnedDate?: string;
   returnApprovedBy?: string;
   lateFeePerDay?: string;
+  /** Due date as YYYY-MM-DD (set on approval; older loans only have the display string `dueDate`). */
+  dueAt?: string;
+  /** Renewals used so far (the server allows one). */
+  renewals?: number;
 }
 
 export interface Category {

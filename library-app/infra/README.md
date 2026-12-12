@@ -100,3 +100,11 @@ What it does: on add-book, return and reshelve the app suggests the exact shelf,
 7. Indexes: `firestore.indexes.json` has four new ones (location queries, tasks, events); deploy with `firebase deploy --only firestore:indexes` for a real project.
 8. The owner must confirm: real bays, rows and copies per slot per section; the department-to-section table (CSE is split across two sections by call number 5.133 median); whether textbook bulk titles (T4046, T4134) get their own bank later (`textbookBank`); what to do with the sections that spill (the summary lists `suggestedBays` per section, for example ME 26, CE 23, EC 20 against 17 today).
 9. Checks: `npm test`, `npm run typecheck`, `npm run test:emulator`, `npm run test:rules`, `npm run test:rules:storage`, `PYTHON=<venv python> npm run test:import:emulator` in `frontend`; `python -m pytest -q` in `backend`.
+
+## Library ops (V11): renewals, reminders, email
+
+- `POST /v1/loans/{id}/renew` (student ID token): one renewal of `renewalDays` (default 14), refused once overdue or when another student has a pending request for the copy.
+- Scheduler job `morning` at 09:00 IST (`0 9 * * *`, `Asia/Kolkata`, OIDC as the scheduler service account) calls `POST /internal/jobs/morning`: due-soon reminders and overdue notices. Every loan is flagged after its notice, so a rerun sends nothing new.
+- Tunables live in the Firestore doc `config/rules` (`loanDays`, `renewalDays`, `maxRenewals`, `reminderLeadDays`, `overdueRepeatDays`, `overdueMaxNotices`); defaults apply when it is missing.
+- Email is off until `BREVO_API_KEY` and `MAIL_SENDER` (a verified sender) are set on Cloud Run; keep the key in Secret Manager.
+- Loans approved before V11 have no `dueAt`; the server falls back to the `dueDate` display string, so they still renew and remind.

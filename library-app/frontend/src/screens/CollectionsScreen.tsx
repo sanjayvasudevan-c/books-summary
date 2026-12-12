@@ -13,6 +13,7 @@ import {
   getPastelBookTheme
 } from '../components/CollectionBookCardModal';
 import { BookReviewModal } from '../components/BookReviewModal';
+import { renewLoan, renewMessage } from '../services/loanRenewal';
 import {
   formatShortSlashDate,
   getLoanTimingInfo,
@@ -145,6 +146,25 @@ export const CollectionsScreen: React.FC<CollectionsScreenProps> = ({ onBack }) 
       unsubAuth();
     };
   }, [loadData, user?.studentId]);
+
+  const [renewNote, setRenewNote] = useState<string | null>(null);
+  const handleRenew = async (loanId: string) => {
+    if (busyLoanId) return;
+    setBusyLoanId(loanId);
+    setRenewNote(null);
+    try {
+      const r = await renewLoan(loanId);
+      setSelectedLoan((prev) =>
+        prev && prev.loanId === loanId ? { ...prev, dueDate: r.dueDate, dueAt: r.dueAt, renewals: r.renewals } : prev
+      );
+      setRenewNote(`Renewed. New due date: ${r.dueDate}.`);
+      loadData(user?.studentId);
+    } catch (e) {
+      setRenewNote(renewMessage(e));
+    } finally {
+      setBusyLoanId(null);
+    }
+  };
 
   const handleReturnBook = async (loanId: string) => {
     if (busyLoanId) return;
@@ -431,7 +451,12 @@ export const CollectionsScreen: React.FC<CollectionsScreenProps> = ({ onBack }) 
         description={selectedLoan ? booksById[selectedLoan.bookId]?.description : undefined}
         isBusy={busyLoanId === selectedLoan?.loanId}
         onReturnBook={handleReturnBook}
-        onClose={() => setSelectedLoan(null)}
+        onRenew={handleRenew}
+        renewMessage={renewNote}
+        onClose={() => {
+          setSelectedLoan(null);
+          setRenewNote(null);
+        }}
       />
 
       <BookReviewModal

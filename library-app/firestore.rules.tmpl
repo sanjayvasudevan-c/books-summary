@@ -79,6 +79,13 @@ service cloud.firestore {
             && resource.data.status == 'active'
             && request.resource.data.status == 'return_pending');
     }
+    // Written by the server (reminders, renewals); the student reads their own and marks them read.
+    match /notifications/{n} {
+      allow read: if authed() && resource.data.uid == me();
+      allow update: if authed() && resource.data.uid == me() && onlyKeys(['readAt']);
+      allow create, delete: if false;
+    }
+    match /mailLog/{m} { allow read: if isAdmin(); allow write: if false; }
     match /readLater/{u} { allow read, write: if authed() && u == me(); }
 
     // CMS docs: clients create drafts and edit without changing status or version; only the server

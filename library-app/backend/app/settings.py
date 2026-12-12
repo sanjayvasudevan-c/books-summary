@@ -15,6 +15,9 @@ class Settings(BaseSettings):
     internal_audience: str = ""
     # Cloud Storage bucket for packs (empty = not configured; the emulator host selects the Storage emulator).
     packs_bucket: str = ""
+    # Transactional email (Brevo). Empty key = email off; in-app and push notices still go out.
+    brevo_api_key: str = ""
+    mail_sender: str = ""
 
 
 @lru_cache
