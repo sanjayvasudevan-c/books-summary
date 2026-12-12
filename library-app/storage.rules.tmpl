@@ -8,6 +8,7 @@ service firebase.storage {
         && request.auth.token.email.lower().matches('[^@]+@__COLLEGE_DOMAIN_RE__');
     }
     function isAdmin() { return authed() && request.auth.token.get('role', '') == 'admin'; }
+    function isEditor() { return authed() && request.auth.token.get('role', '') in ['admin', 'editor']; }
 
     // Catalog/search packs: written only by the server (Admin SDK bypasses rules).
     match /packs/{allPaths=**} {
@@ -21,7 +22,7 @@ service firebase.storage {
     }
     match /cms/img/{allPaths=**} {
       allow read: if authed();
-      allow write: if isAdmin() && request.resource.contentType.matches('image/.*')
+      allow write: if isEditor() && request.resource.contentType.matches('image/.*')
         && request.resource.size < 500 * 1024;
     }
     match /exports/{allPaths=**} {

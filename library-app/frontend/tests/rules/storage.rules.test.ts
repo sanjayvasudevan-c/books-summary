@@ -45,6 +45,13 @@ describe('storage rules', () => {
     await assertFails(put('alice', 'cms/img/s.png', 1024, 'image/png'));
     await assertSucceeds(read('alice', 'cms/img/a.png'));
   });
+  it('cms/img: editor may upload images, club owner and student may not; ambient stays admin only', async () => {
+    await assertSucceeds(put('editor', 'cms/img/e.png', 100 * 1024, 'image/png'));
+    await assertFails(put('editor', 'cms/img/big.png', 600 * 1024, 'image/png'));
+    await assertFails(put('clubOwner', 'cms/img/o.png', 1024, 'image/png'));
+    await assertFails(put('editor', 'ambient/e.m4a', 1024, 'audio/mp4'));
+    await assertFails(put('editor', 'exports/e.csv', 10, 'text/csv'));
+  });
   it('exports: admin only', async () => {
     await assertSucceeds(put('admin', 'exports/p.csv', 100, 'text/csv'));
     await assertSucceeds(read('admin', 'exports/p.csv'));

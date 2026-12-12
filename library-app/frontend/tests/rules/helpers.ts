@@ -9,6 +9,9 @@ export async function makeEnv(): Promise<RulesTestEnvironment> {
 
 export type Who =
   | 'admin'
+  | 'editor'
+  | 'clubOwner'
+  | 'clubOwner2'
   | 'alice'
   | 'bob'
   | 'upper'
@@ -18,12 +21,18 @@ export type Who =
   | 'lookalike2Admin'
   | 'anon';
 
-export const UID = { admin: 'admin1', alice: 'alice1', bob: 'bob1' } as const;
+export const UID = { admin: 'admin1', alice: 'alice1', bob: 'bob1', editor: 'editor1', clubOwner: 'owner1', clubOwner2: 'owner2' } as const;
 
 export function ctx(env: RulesTestEnvironment, who: Who) {
   switch (who) {
     case 'admin':
       return env.authenticatedContext(UID.admin, { email: `admin@${DOMAIN}`, email_verified: true, role: 'admin' });
+    case 'editor':
+      return env.authenticatedContext(UID.editor, { email: `editor@${DOMAIN}`, email_verified: true, role: 'editor' });
+    case 'clubOwner':
+      return env.authenticatedContext(UID.clubOwner, { email: `o1@${DOMAIN}`, email_verified: true, role: 'club_owner', clubId: 'club-a' });
+    case 'clubOwner2':
+      return env.authenticatedContext(UID.clubOwner2, { email: `o2@${DOMAIN}`, email_verified: true, role: 'club_owner', clubId: 'club-b' });
     case 'alice':
       return env.authenticatedContext(UID.alice, { email: `alice@${DOMAIN}`, email_verified: true });
     case 'bob':

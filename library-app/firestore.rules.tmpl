@@ -8,6 +8,11 @@ service cloud.firestore {
         && request.auth.token.email.lower().matches('[^@]+@__COLLEGE_DOMAIN_RE__');
     }
     function isAdmin() { return authed() && request.auth.token.get('role', '') == 'admin'; }
+    function isEditor() { return authed() && request.auth.token.get('role', '') in ['admin', 'editor']; }
+    function ownsClub(c) {
+      return authed() && request.auth.token.get('role', '') == 'club_owner'
+        && request.auth.token.get('clubId', '') == c;
+    }
     function me() { return request.auth.uid; }
     function onlyKeys(k) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(k); }
 
@@ -76,6 +81,15 @@ service cloud.firestore {
     }
     match /readLater/{u} { allow read, write: if authed() && u == me(); }
 
+    // CMS docs: clients create drafts and edit without changing status or version; only the server
+    // (Admin SDK) publishes, unpublishes, archives and bumps the version.
+    function cmsCreate() { return request.resource.data.get('status', '') == 'draft'; }
+    function cmsUpdate() {
+      return request.resource.data.get('status', '') == resource.data.get('status', '')
+        && request.resource.data.get('version', 0) == resource.data.get('version', 0);
+    }
+    function cmsDelete() { return resource.data.get('status', '') in ['draft', 'needs_review']; }
+
     // ---- readable config (admin-written) ----
     match /meta/{d}         { allow read: if authed(); allow write: if isAdmin(); }
     match /config/{d}       { allow read: if authed(); allow write: if isAdmin(); }
@@ -111,13 +125,31 @@ service cloud.firestore {
     match /{path=**}/reviews/{r} {
       allow read: if authed() && resource.data.uid == me();
     }
-    match /titleContent/{x} { allow read, write: if isAdmin(); }
-    match /topics/{x}       { allow read, write: if isAdmin(); }
-    match /clubs/{x}        { allow read, write: if isAdmin(); }
-    match /posts/{x}        { allow read, write: if isAdmin(); }
-    match /reels/{x}        { allow read, write: if isAdmin(); }
-    match /roadmaps/{x}     { allow read, write: if isAdmin(); }
-    match /weeklyIssues/{x} { allow read, write: if isAdmin(); }
+    match /titleContent/{x} { allow read: if isEditor(); allow create: if isEditor() && cmsCreate();
+                               allow update: if isEditor() && cmsUpdate(); allow delete: if isEditor() && cmsDelete(); }
+    match /topics/{x}       { allow read: if isEditor(); allow create: if isEditor() && cmsCreate();
+                               allow update: if isEditor() && cmsUpdate(); allow delete: if isEditor() && cmsDelete(); }
+    match /reels/{x}        { allow read: if isEditor(); allow create: if isEditor() && cmsCreate();
+                               allow update: if isEditor() && cmsUpdate(); allow delete: if isEditor() && cmsDelete(); }
+    match /roadmaps/{x}     { allow read: if isEditor(); allow create: if isEditor() && cmsCreate();
+                               allow update: if isEditor() && cmsUpdate(); allow delete: if isEditor() && cmsDelete(); }
+    match /weeklyIssues/{x} { allow read: if isEditor(); allow create: if isEditor() && cmsCreate();
+                               allow update: if isEditor() && cmsUpdate(); allow delete: if isEditor() && cmsDelete(); }
+    match /clubs/{x} {
+      allow read: if isEditor() || ownsClub(x);
+      allow create: if isAdmin() && cmsCreate();
+      allow update: if (isAdmin() && cmsUpdate())
+        || (ownsClub(x) && cmsUpdate()
+            && onlyKeys(['tagline', 'description', 'logoUrl', 'links', 'contactEmail', 'updatedAt', 'updatedBy']));
+      allow delete: if isAdmin() && cmsDelete();
+    }
+    match /posts/{x} {
+      allow read: if isEditor() || ownsClub(resource.data.clubId);
+      allow create: if cmsCreate() && (isEditor() || ownsClub(request.resource.data.clubId));
+      allow update: if cmsUpdate() && (isEditor()
+        || (ownsClub(resource.data.clubId) && request.resource.data.clubId == resource.data.clubId));
+      allow delete: if cmsDelete() && (isEditor() || ownsClub(resource.data.clubId));
+    }
 
     // ---- shelf operations (admin) ----
     match /reshelveTasks/{x} {

@@ -319,14 +319,120 @@ describe('read-all / admin-write config collections', () => {
   }
 });
 
-describe('admin-only content collections (students use published packs)', () => {
-  for (const col of ['titles', 'titleContent', 'topics', 'clubs', 'posts', 'reels', 'roadmaps', 'weeklyIssues']) {
-    it(`${col}: student denied read and write, admin allowed`, async () => {
-      await put(`${col}/d1`, { a: 1 });
-      await assertFails(get('alice', `${col}/d1`));
-      await assertFails(set('alice', `${col}/d2`, { a: 1 }));
-      await assertSucceeds(get('admin', `${col}/d1`));
-      await assertSucceeds(set('admin', `${col}/d2`, { a: 1 }));
+describe('titles: admin only (students use the catalog pack)', () => {
+  it('student denied read and write, admin allowed', async () => {
+    await put('titles/d1', { a: 1 });
+    await assertFails(get('alice', 'titles/d1'));
+    await assertFails(set('alice', 'titles/d2', { a: 1 }));
+    await assertSucceeds(get('admin', 'titles/d1'));
+    await assertSucceeds(set('admin', 'titles/d2', { a: 1 }));
+    await assertFails(get('editor', 'titles/d1'));
+    await assertFails(set('editor', 'titles/d2', { a: 1 }));
+  });
+});
+
+// CMS collections (design 5.1): drafts straight from the client, publishing only by the server.
+const CMS_COLS = ['titleContent', 'topics', 'reels', 'roadmaps', 'weeklyIssues', 'clubs', 'posts'];
+describe('CMS collections: students never read, clients only write drafts', () => {
+  for (const col of CMS_COLS) {
+    const doc = (over: object = {}) => ({ status: 'draft', version: 0, clubId: 'club-a', title: 't', ...over });
+    const P = `${col}/d1`;
+    it(`${col}: student and club_owner of nothing are denied`, async () => {
+      await put(P, doc());
+      await assertFails(get('alice', P));
+      await assertFails(set('alice', `${col}/d2`, doc()));
+      await assertFails(upd('alice', P, { title: 'x' }));
+      await assertFails(del('alice', P));
+    });
+    it(`${col}: admin creates a draft and edits it, but cannot publish, bump version or delete a published doc`, async () => {
+      await assertSucceeds(set('admin', `${col}/n1`, doc()));
+      await put(P, doc());
+      await assertSucceeds(upd('admin', P, { title: 'edited' }));
+      await assertFails(set('admin', `${col}/n2`, doc({ status: 'published' })));
+      await assertFails(set('admin', `${col}/n3`, { title: 'no status' }));
+      await assertFails(upd('admin', P, { status: 'published' }));
+      await assertFails(upd('admin', P, { status: 'archived' }));
+      await assertFails(upd('admin', P, { version: 5 }));
+      await assertSucceeds(del('admin', P));
+      await put(`${col}/pub`, doc({ status: 'published', version: 2 }));
+      await assertSucceeds(upd('admin', `${col}/pub`, { title: 'edit published' }));
+      await assertFails(del('admin', `${col}/pub`));
+    });
+    if (col !== 'clubs') {
+      it(`${col}: editor does the same as admin`, async () => {
+        await put(P, doc());
+        await assertSucceeds(get('editor', P));
+        await assertSucceeds(set('editor', `${col}/e1`, doc()));
+        await assertSucceeds(upd('editor', P, { title: 'by editor' }));
+        await assertFails(upd('editor', P, { status: 'published' }));
+        await assertFails(set('editor', `${col}/e2`, doc({ status: 'published' })));
+        await assertFails(upd('editor', P, { version: 1 }));
+        await assertSucceeds(del('editor', P));
+      });
+    }
+    it(`${col}: bad identities denied even with role=admin`, async () => {
+      await put(P, doc());
+      for (const who of BAD_IDENTITIES) {
+        await assertFails(get(who, P));
+        await assertFails(set(who, `${col}/x`, doc()));
+      }
+    });
+  }
+  it('clubs: editor reads but cannot create, update or delete', async () => {
+    await put('clubs/club-a', { status: 'draft', version: 0, name: 'A' });
+    await assertSucceeds(get('editor', 'clubs/club-a'));
+    await assertFails(set('editor', 'clubs/new', { status: 'draft', version: 0 }));
+    await assertFails(upd('editor', 'clubs/club-a', { name: 'B' }));
+    await assertFails(del('editor', 'clubs/club-a'));
+  });
+  it('clubs: owner of club-a edits only the allowed profile keys of club-a', async () => {
+    await put('clubs/club-a', { status: 'published', version: 1, name: 'A', order: 1, tagline: 't' });
+    await put('clubs/club-b', { status: 'published', version: 1, name: 'B', order: 2, tagline: 't' });
+    await assertSucceeds(get('clubOwner', 'clubs/club-a'));
+    await assertFails(get('clubOwner', 'clubs/club-b'));
+    await assertSucceeds(upd('clubOwner', 'clubs/club-a', { tagline: 'new', updatedAt: 'x', updatedBy: 'owner1' }));
+    await assertFails(upd('clubOwner', 'clubs/club-b', { tagline: 'new' }));
+    await assertFails(upd('clubOwner', 'clubs/club-a', { name: 'hijack' }));
+    await assertFails(upd('clubOwner', 'clubs/club-a', { order: 0 }));
+    await assertFails(upd('clubOwner', 'clubs/club-a', { status: 'draft' }));
+    await assertFails(set('clubOwner', 'clubs/club-c', { status: 'draft', version: 0 }));
+    await assertFails(del('clubOwner', 'clubs/club-a'));
+  });
+  it('posts: club owner creates and edits drafts of their own club only', async () => {
+    await put('posts/p-a', { status: 'draft', version: 0, clubId: 'club-a', title: 'a' });
+    await put('posts/p-b', { status: 'draft', version: 0, clubId: 'club-b', title: 'b' });
+    await assertSucceeds(set('clubOwner', 'posts/new', { status: 'draft', version: 0, clubId: 'club-a' }));
+    await assertFails(set('clubOwner', 'posts/new2', { status: 'draft', version: 0, clubId: 'club-b' }));
+    await assertFails(set('clubOwner', 'posts/new3', { status: 'published', version: 0, clubId: 'club-a' }));
+    await assertSucceeds(get('clubOwner', 'posts/p-a'));
+    await assertFails(get('clubOwner', 'posts/p-b'));
+    await assertSucceeds(upd('clubOwner', 'posts/p-a', { title: 'edited' }));
+    await assertFails(upd('clubOwner', 'posts/p-a', { clubId: 'club-b' }));
+    await assertFails(upd('clubOwner', 'posts/p-a', { status: 'published' }));
+    await assertFails(upd('clubOwner', 'posts/p-b', { title: 'x' }));
+    await assertSucceeds(del('clubOwner', 'posts/p-a'));
+    await assertFails(del('clubOwner', 'posts/p-b'));
+    await assertFails(get('clubOwner2', 'posts/p-a'));
+  });
+  it('club owner cannot touch other CMS collections', async () => {
+    for (const col of ['titleContent', 'topics', 'reels', 'roadmaps', 'weeklyIssues']) {
+      await put(`${col}/d1`, { status: 'draft', version: 0 });
+      await assertFails(get('clubOwner', `${col}/d1`));
+      await assertFails(set('clubOwner', `${col}/d2`, { status: 'draft', version: 0 }));
+    }
+  });
+});
+
+describe('meta and config: only admin writes (editors and owners denied)', () => {
+  for (const p of ['meta/manifest', 'meta/packHistory', 'meta/cmsDirty', 'config/app']) {
+    it(`${p}`, async () => {
+      await put(p, { a: 1 });
+      await assertSucceeds(get('alice', p));
+      for (const who of ['alice', 'editor', 'clubOwner'] as Who[]) {
+        await assertFails(set(who, p, { a: 2 }));
+        await assertFails(upd(who, p, { a: 2 }));
+      }
+      await assertSucceeds(upd('admin', p, { a: 2 }));
     });
   }
 });
