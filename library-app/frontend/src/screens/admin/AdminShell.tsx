@@ -1,0 +1,286 @@
+import React, { useState, useMemo } from 'react';
+import { View, Platform } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { AuthService } from '../../services/authService';
+import { QRCodeModal } from '../../components/QRCodeModal';
+import { ShelfBooksModal } from '../../components/ShelfBooksModal';
+import { AddBookModal } from '../../components/admin/AddBookModal';
+import { BookAuditTrailModal } from '../../components/admin/BookAuditTrailModal';
+import { TermsModal } from '../../components/admin/TermsModal';
+import { AdminBottomNavBar, AdminNavTab } from '../../components/BottomNavBar';
+import { Book, ShelfItem } from '../../types';
+import { LendingDeskTab } from './LendingDeskTab';
+import { CatalogTab } from './CatalogTab';
+import { AdminProfileTab } from './AdminProfileTab';
+import { useAdminData } from './useAdminData';
+import { GuidedReshelveModal } from './GuidedReshelveModal';
+import { ReshelveTab } from './ReshelveTab';
+
+interface AdminShellProps {
+  onBack?: () => void;
+  onSignOut?: () => void;
+}
+
+export const AdminShell: React.FC<AdminShellProps> = ({ onSignOut }) => {
+  const insets = useSafeAreaInsets();
+  const {
+    books,
+    categories,
+    layout,
+    pendingBorrows,
+    pendingReturns,
+    reshelveQueue,
+    busyRequestId,
+    actionError,
+    dismissActionError,
+    reload: loadCatalog,
+    approveBorrow: handleApproveBorrow,
+    declineBorrow: handleDeclineBorrow,
+    confirmReturn: handleConfirmReturn,
+    declineReturn: handleDeclineReturn,
+    markReshelved: handleMarkReshelved,
+    addBook,
+    deleteBook: handleDeleteBook,
+    moveBookRow: handleMoveBookRow
+  } = useAdminData();
+  const [searchQuery, setSearchQuery] = useState('');
+  const [activeTab, setActiveTab] = useState<AdminNavTab>('home');
+
+  // Full-screen 3D map modal & guided reshelve state
+  const [mapModalVisible, setMapModalVisible] = useState(false);
+  const [guidedReshelveOpen, setGuidedReshelveOpen] = useState(false);
+  const [hasDismissedGuideOnce, setHasDismissedGuideOnce] = useState(false);
+
+  const [selectedShelf, setSelectedShelf] = useState<ShelfItem | null>(null);
+  const [shelfModalVisible, setShelfModalVisible] = useState(false);
+
+  const [showOlderHistory, setShowOlderHistory] = useState(false);
+
+  const [modalVisible, setModalVisible] = useState(false);
+  const [qrModalVisible, setQrModalVisible] = useState(false);
+  const [selectedBookForQR, setSelectedBookForQR] = useState<Book | null>(null);
+  const [termsModalVisible, setTermsModalVisible] = useState(false);
+
+  // Book Audit History Modal
+  const [auditModalVisible, setAuditModalVisible] = useState(false);
+  const [auditBook, setAuditBook] = useState<Book | null>(null);
+
+  // Optional pre-fill for the Add Book modal (set when opened from a shelf row)
+  const [addBookInitial, setAddBookInitial] = useState<{
+    category?: string;
+    shelfId: string;
+    row: string;
+  } | null>(null);
+
+  const handleSaveBook = async (input: {
+    title: string;
+    author: string;
+    category: string;
+    shelfId: string;
+    row: number;
+  }) => {
+    const newBook = await addBook(input);
+
+    setModalVisible(false);
+    await loadCatalog();
+
+    setSelectedBookForQR(newBook);
+    setQrModalVisible(true);
+  };
+
+  const handleOpenAddFromShelfRow = (shelf: ShelfItem, rowNum: number) => {
+    setAddBookInitial({
+      category: shelf.category || 'Computer Science',
+      shelfId: shelf.shelfId || shelf.id,
+      row: String(rowNum)
+    });
+    setShelfModalVisible(false);
+    setModalVisible(true);
+  };
+
+  const currentAdmin = AuthService.getCurrentUser();
+  const liveAuditBook = auditBook
+    ? books.find((b) => b.id === auditBook.id) || auditBook
+    : null;
+
+  const safeTopPadding = Math.max(insets.top, Platform.OS === 'android' ? 24 : 16);
+  const safeBottomPadding = Math.max(insets.bottom, 16);
+
+  const pendingReshelve = useMemo(
+    () => reshelveQueue.filter((item) => !item.reshelved),
+    [reshelveQueue]
+  );
+
+  const activeGuideItem = pendingReshelve[0] || null;
+  return (
+    <View className="flex-1 bg-appBg relative">
+      <View className="flex-1">
+        {/* ========================================================= */}
+        {/* TAB 1: HOME (SMALL 3D PREVIEW + STATS + BLUE/GREEN QUEUES)*/}
+        {/* ========================================================= */}
+        {activeTab === 'home' && (
+          <LendingDeskTab
+            safeTopPadding={safeTopPadding}
+            layout={layout}
+            books={books}
+            pendingBorrows={pendingBorrows}
+            pendingReturns={pendingReturns}
+            busyRequestId={busyRequestId}
+            actionError={actionError}
+            activeGuideShelfId={activeGuideItem?.shelfId || null}
+            onOpenMap={() => {
+              setGuidedReshelveOpen(false);
+              setMapModalVisible(true);
+            }}
+            onDismissError={dismissActionError}
+            onApprove={handleApproveBorrow}
+            onDeclineBorrow={handleDeclineBorrow}
+            onConfirmReturn={handleConfirmReturn}
+            onRejectReturn={handleDeclineReturn}
+          />
+        )}
+
+        {/* ========================================================= */}
+        {/* TAB 2: CATALOG INVENTORY                                  */}
+        {/* ========================================================= */}
+        {activeTab === 'catalog' && (
+          <CatalogTab
+            safeTopPadding={safeTopPadding}
+            books={books}
+            layout={layout}
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            onAddBook={() => setModalVisible(true)}
+            onAudit={(book) => {
+              setAuditBook(book);
+              setAuditModalVisible(true);
+            }}
+            onShowQR={(book) => {
+              setSelectedBookForQR(book);
+              setQrModalVisible(true);
+            }}
+            onDelete={handleDeleteBook}
+          />
+        )}
+
+        {/* ========================================================= */}
+        {/* TAB 3: RESHELVE (TODAY'S RETURNS + GOOGLE PHOTOS HISTORY) */}
+        {/* ========================================================= */}
+        {activeTab === 'reshelve' && (
+          <ReshelveTab
+            safeTopPadding={safeTopPadding}
+            layout={layout}
+            books={books}
+            reshelveQueue={reshelveQueue}
+            pendingReshelve={pendingReshelve}
+            showOlderHistory={showOlderHistory}
+            onToggleOlderHistory={() => setShowOlderHistory(!showOlderHistory)}
+            onOpenGuide={() => {
+              setGuidedReshelveOpen(true);
+              setMapModalVisible(true);
+            }}
+            onMarkReshelved={handleMarkReshelved}
+          />
+        )}
+
+        {/* ========================================================= */}
+        {/* TAB 4: ADMIN PROFILE (NO STATS NUMBERS, NO FAVORITES)     */}
+        {/* ========================================================= */}
+        {activeTab === 'profile' && (
+          <AdminProfileTab
+            safeTopPadding={safeTopPadding}
+            currentAdmin={currentAdmin}
+            onOpenTerms={() => setTermsModalVisible(true)}
+            onSignOut={() => (onSignOut ? onSignOut() : AuthService.signOut())}
+          />
+        )}
+      </View>
+
+      {/* Bottom Floating Nav Bar */}
+      <AdminBottomNavBar
+        currentTab={activeTab}
+        onSelectTab={(tab) => setActiveTab(tab)}
+        pendingCount={pendingReshelve.length}
+      />
+
+      {/* ========================================================= */}
+      {/* FULL-SCREEN 3D MAP MODAL + GUIDED RESHELVE FLOW           */}
+      {/* ========================================================= */}
+      <GuidedReshelveModal
+        visible={mapModalVisible}
+        onRequestClose={() => setMapModalVisible(false)}
+        layout={layout}
+        selectedShelfId={selectedShelf?.shelfId || null}
+        onSelectShelf={(shelf) => {
+          setSelectedShelf(shelf);
+          setShelfModalVisible(true);
+        }}
+        safeTopPadding={safeTopPadding}
+        safeBottomPadding={safeBottomPadding}
+        guidedReshelveOpen={guidedReshelveOpen}
+        hasDismissedGuideOnce={hasDismissedGuideOnce}
+        pendingReshelve={pendingReshelve}
+        activeGuideItem={activeGuideItem}
+        onBack={() => {
+          setGuidedReshelveOpen(false);
+          setMapModalVisible(false);
+        }}
+        onStartGuide={() => setGuidedReshelveOpen(true)}
+        onDismissGuide={() => {
+          setGuidedReshelveOpen(false);
+          setHasDismissedGuideOnce(true);
+        }}
+        onMarkReshelved={handleMarkReshelved}
+        onGuideComplete={() => {
+          setGuidedReshelveOpen(false);
+          setHasDismissedGuideOnce(false);
+        }}
+      />
+
+      {/* Interactive Shelf Books Modal (Admin Mode) */}
+      <ShelfBooksModal
+        visible={shelfModalVisible}
+        shelf={selectedShelf}
+        books={
+          selectedShelf ? books.filter((b) => b.shelfId === selectedShelf.shelfId) : []
+        }
+        adminMode={true}
+        onClose={() => setShelfModalVisible(false)}
+        onAddBookToRow={handleOpenAddFromShelfRow}
+        onSelectBook={(book) => {
+          setAuditBook(book);
+          setAuditModalVisible(true);
+        }}
+        onSelectBookQR={(book) => {
+          setSelectedBookForQR(book);
+          setQrModalVisible(true);
+        }}
+      />
+
+      <BookAuditTrailModal
+        visible={auditModalVisible}
+        book={liveAuditBook}
+        layout={layout}
+        onClose={() => setAuditModalVisible(false)}
+        onMoveRow={handleMoveBookRow}
+      />
+
+      <AddBookModal
+        visible={modalVisible}
+        categories={categories}
+        layout={layout}
+        initial={addBookInitial}
+        onClose={() => setModalVisible(false)}
+        onSave={handleSaveBook}
+      />
+
+      <TermsModal visible={termsModalVisible} onClose={() => setTermsModalVisible(false)} />
+
+      <QRCodeModal
+        visible={qrModalVisible}
+        book={selectedBookForQR}
+        onClose={() => setQrModalVisible(false)}
+      />
+    </View>
+  );
+};
