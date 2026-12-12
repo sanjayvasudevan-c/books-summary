@@ -1,0 +1,47 @@
+{
+ "type": "titleContent",
+ "value": {
+  "titleId": "T1551",
+  "summary": "s",
+  "verification": "partial"
+ },
+ "ctx": {
+  "titleIds": [
+   "T1551",
+   "T1326",
+   "T0934",
+   "T0859",
+   "T4046",
+   "T1643",
+   "T3489",
+   "T0635",
+   "T1203"
+  ],
+  "topicSlugs": [
+   "linux",
+   "c-programming",
+   "databases",
+   "networking",
+   "operating-systems",
+   "statistics",
+   "ai",
+   "security",
+   "thermodynamics"
+  ],
+  "clubIds": [
+   "tech-circle"
+  ],
+  "stageIds": [
+   "devops/linux-shell"
+  ],
+  "postIds": [
+   "post-1"
+  ],
+  "issueIds": [
+   "2026-W50"
+  ],
+  "now": "2026-12-12T00:00:00Z",
+  "publishing": false
+ },
+ "expect": []
+}

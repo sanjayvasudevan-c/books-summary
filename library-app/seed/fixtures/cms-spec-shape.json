@@ -1,0 +1,931 @@
+{
+ "club": {
+  "collection": "clubs",
+  "naturalKey": "slug",
+  "fields": [
+   {
+    "key": "name",
+    "kind": "text",
+    "required": true,
+    "max": 80
+   },
+   {
+    "key": "slug",
+    "kind": "text",
+    "required": true,
+    "max": 60,
+    "pattern": "slug"
+   },
+   {
+    "key": "tagline",
+    "kind": "text",
+    "max": 120
+   },
+   {
+    "key": "description",
+    "kind": "longtext",
+    "required": true,
+    "max": 2000
+   },
+   {
+    "key": "logoUrl",
+    "kind": "image"
+   },
+   {
+    "key": "links",
+    "kind": "list",
+    "maxItems": 6,
+    "of": [
+     {
+      "key": "label",
+      "kind": "text",
+      "required": true,
+      "max": 40
+     },
+     {
+      "key": "url",
+      "kind": "url",
+      "required": true
+     }
+    ]
+   },
+   {
+    "key": "contactEmail",
+    "kind": "text",
+    "max": 120
+   },
+   {
+    "key": "order",
+    "kind": "number",
+    "max": 999,
+    "min": 0
+   }
+  ]
+ },
+ "topic": {
+  "collection": "topics",
+  "naturalKey": "slug",
+  "fields": [
+   {
+    "key": "slug",
+    "kind": "text",
+    "required": true,
+    "max": 60,
+    "pattern": "slug"
+   },
+   {
+    "key": "name",
+    "kind": "text",
+    "required": true,
+    "max": 60
+   },
+   {
+    "key": "aliases",
+    "kind": "tags",
+    "maxItems": 12
+   },
+   {
+    "key": "parent",
+    "kind": "text",
+    "max": 60,
+    "pattern": "slug"
+   },
+   {
+    "key": "ddcPrefixes",
+    "kind": "tags"
+   },
+   {
+    "key": "freeResources",
+    "kind": "list",
+    "maxItems": 5,
+    "of": [
+     {
+      "key": "label",
+      "kind": "text",
+      "required": true,
+      "max": 80
+     },
+     {
+      "key": "url",
+      "kind": "url",
+      "required": true
+     },
+     {
+      "key": "kind",
+      "kind": "select",
+      "options": [
+       "article",
+       "video",
+       "docs",
+       "course"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "article": {
+  "collection": "posts",
+  "naturalKey": "id",
+  "fields": [
+   {
+    "key": "clubId",
+    "kind": "text",
+    "required": true,
+    "max": 80,
+    "refKind": "club"
+   },
+   {
+    "key": "title",
+    "kind": "text",
+    "required": true,
+    "max": 120
+   },
+   {
+    "key": "excerpt",
+    "kind": "longtext",
+    "required": true,
+    "max": 280
+   },
+   {
+    "key": "body",
+    "kind": "markdown",
+    "required": true,
+    "max": 20000
+   },
+   {
+    "key": "topics",
+    "kind": "topicRefs",
+    "minItems": 1
+   },
+   {
+    "key": "linkedTitleIds",
+    "kind": "titleRefs"
+   },
+   {
+    "key": "linkedRoadmapIds",
+    "kind": "tags"
+   },
+   {
+    "key": "coverUrl",
+    "kind": "image"
+   }
+  ]
+ },
+ "podcast": {
+  "collection": "posts",
+  "naturalKey": "id",
+  "fields": [
+   {
+    "key": "clubId",
+    "kind": "text",
+    "required": true,
+    "max": 80,
+    "refKind": "club"
+   },
+   {
+    "key": "title",
+    "kind": "text",
+    "required": true,
+    "max": 120
+   },
+   {
+    "key": "excerpt",
+    "kind": "longtext",
+    "required": true,
+    "max": 280
+   },
+   {
+    "key": "showNotes",
+    "kind": "markdown",
+    "max": 20000
+   },
+   {
+    "key": "audioUrl",
+    "kind": "url",
+    "required": true
+   },
+   {
+    "key": "durationMin",
+    "kind": "number",
+    "max": 600,
+    "min": 1
+   },
+   {
+    "key": "topics",
+    "kind": "topicRefs",
+    "minItems": 1
+   },
+   {
+    "key": "linkedTitleIds",
+    "kind": "titleRefs"
+   }
+  ]
+ },
+ "event": {
+  "collection": "posts",
+  "naturalKey": "id",
+  "fields": [
+   {
+    "key": "clubId",
+    "kind": "text",
+    "required": true,
+    "max": 80,
+    "refKind": "club"
+   },
+   {
+    "key": "title",
+    "kind": "text",
+    "required": true,
+    "max": 120
+   },
+   {
+    "key": "excerpt",
+    "kind": "longtext",
+    "required": false,
+    "max": 280
+   },
+   {
+    "key": "eventAt",
+    "kind": "date",
+    "required": true
+   },
+   {
+    "key": "venue",
+    "kind": "text",
+    "max": 120
+   },
+   {
+    "key": "linkUrl",
+    "kind": "url"
+   },
+   {
+    "key": "topics",
+    "kind": "topicRefs"
+   },
+   {
+    "key": "linkedTitleIds",
+    "kind": "titleRefs"
+   }
+  ]
+ },
+ "titleContent": {
+  "collection": "titleContent",
+  "naturalKey": "titleId",
+  "fields": [
+   {
+    "key": "titleId",
+    "kind": "text",
+    "required": true,
+    "max": 20,
+    "refKind": "title"
+   },
+   {
+    "key": "summary",
+    "kind": "longtext",
+    "required": true,
+    "max": 4000
+   },
+   {
+    "key": "chapters",
+    "kind": "list",
+    "maxItems": 80,
+    "of": [
+     {
+      "key": "",
+      "kind": "text",
+      "max": 200
+     }
+    ]
+   },
+   {
+    "key": "keyTopics",
+    "kind": "tags",
+    "max": 120,
+    "maxItems": 20
+   },
+   {
+    "key": "prerequisites",
+    "kind": "tags",
+    "max": 120,
+    "maxItems": 10
+   },
+   {
+    "key": "difficulty",
+    "kind": "select",
+    "options": [
+     "Beginner",
+     "Intermediate",
+     "Advanced"
+    ]
+   },
+   {
+    "key": "subjectsServed",
+    "kind": "tags",
+    "max": 120,
+    "maxItems": 12
+   },
+   {
+    "key": "bestFor",
+    "kind": "longtext",
+    "max": 600
+   },
+   {
+    "key": "hook",
+    "kind": "text",
+    "max": 280
+   },
+   {
+    "key": "moodTags",
+    "kind": "tags",
+    "max": 120,
+    "maxItems": 10
+   },
+   {
+    "key": "hotspots",
+    "kind": "list",
+    "maxItems": 8,
+    "of": [
+     {
+      "key": "concept",
+      "kind": "text",
+      "required": true,
+      "max": 300
+     },
+     {
+      "key": "angle",
+      "kind": "text",
+      "max": 400
+     }
+    ]
+   },
+   {
+    "key": "facts",
+    "kind": "list",
+    "maxItems": 8,
+    "of": [
+     {
+      "key": "",
+      "kind": "text",
+      "max": 400
+     }
+    ]
+   },
+   {
+    "key": "similar",
+    "kind": "titleRefs",
+    "maxItems": 8
+   },
+   {
+    "key": "verification",
+    "kind": "select",
+    "required": true,
+    "options": [
+     "verified",
+     "partial",
+     "unverified"
+    ]
+   },
+   {
+    "key": "editionNote",
+    "kind": "text",
+    "max": 600
+   },
+   {
+    "key": "sources",
+    "kind": "list",
+    "maxItems": 8,
+    "of": [
+     {
+      "key": "",
+      "kind": "url"
+     }
+    ]
+   }
+  ]
+ },
+ "reel": {
+  "collection": "reels",
+  "naturalKey": "id",
+  "fields": [
+   {
+    "key": "type",
+    "kind": "select",
+    "required": true,
+    "options": [
+     "hook",
+     "fact",
+     "concept",
+     "quiz",
+     "stat",
+     "analogy",
+     "myth",
+     "where",
+     "roadmap",
+     "club"
+    ]
+   },
+   {
+    "key": "layout",
+    "kind": "select",
+    "options": [
+     "gradient",
+     "cover",
+     "split",
+     "stat"
+    ]
+   },
+   {
+    "key": "palette",
+    "kind": "text",
+    "required": false,
+    "max": 20
+   },
+   {
+    "key": "headline",
+    "kind": "text",
+    "required": true,
+    "max": 90
+   },
+   {
+    "key": "body",
+    "kind": "longtext",
+    "max": 220
+   },
+   {
+    "key": "bullets",
+    "kind": "list",
+    "maxItems": 6,
+    "of": [
+     {
+      "key": "",
+      "kind": "text",
+      "max": 90
+     }
+    ]
+   },
+   {
+    "key": "titleId",
+    "kind": "text",
+    "max": 20,
+    "refKind": "title"
+   },
+   {
+    "key": "ctaKind",
+    "kind": "select",
+    "options": [
+     "title",
+     "stage",
+     "post",
+     "issue",
+     "url"
+    ]
+   },
+   {
+    "key": "ctaId",
+    "kind": "text",
+    "required": false,
+    "max": 200
+   },
+   {
+    "key": "sourceNote",
+    "kind": "text",
+    "required": false,
+    "max": 200
+   },
+   {
+    "key": "sourceUrl",
+    "kind": "url"
+   },
+   {
+    "key": "topics",
+    "kind": "topicRefs",
+    "minItems": 1
+   },
+   {
+    "key": "ambient",
+    "kind": "select",
+    "options": [
+     "soft-pad",
+     "rain-hush",
+     "warm-drone",
+     "night-bells"
+    ]
+   },
+   {
+    "key": "durationHintSec",
+    "kind": "number",
+    "max": 60,
+    "min": 3
+   }
+  ],
+  "variantKey": "type",
+  "variants": {
+   "hook": [
+    {
+     "key": "titleId",
+     "kind": "text",
+     "required": true,
+     "max": 20,
+     "refKind": "title"
+    }
+   ],
+   "fact": [],
+   "concept": [
+    {
+     "key": "bullets",
+     "kind": "list",
+     "minItems": 2,
+     "maxItems": 4,
+     "of": [
+      {
+       "key": "",
+       "kind": "text",
+       "max": 90
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "key": "front",
+     "kind": "text",
+     "required": true,
+     "max": 140
+    },
+    {
+     "key": "back",
+     "kind": "text",
+     "required": true,
+     "max": 140
+    }
+   ],
+   "stat": [
+    {
+     "key": "statValue",
+     "kind": "text",
+     "required": true,
+     "max": 20
+    },
+    {
+     "key": "statUnit",
+     "kind": "text",
+     "required": false,
+     "max": 20
+    },
+    {
+     "key": "statCaption",
+     "kind": "text",
+     "required": true,
+     "max": 80
+    }
+   ],
+   "analogy": [],
+   "myth": [
+    {
+     "key": "myth",
+     "kind": "text",
+     "required": true,
+     "max": 140
+    },
+    {
+     "key": "fact",
+     "kind": "text",
+     "required": true,
+     "max": 140
+    }
+   ],
+   "where": [
+    {
+     "key": "titleId",
+     "kind": "text",
+     "required": true,
+     "max": 20,
+     "refKind": "title"
+    }
+   ],
+   "roadmap": [
+    {
+     "key": "ctaKind",
+     "kind": "select",
+     "required": true,
+     "options": [
+      "stage"
+     ]
+    }
+   ],
+   "club": [
+    {
+     "key": "ctaKind",
+     "kind": "select",
+     "required": true,
+     "options": [
+      "post"
+     ]
+    }
+   ]
+  }
+ },
+ "roadmap": {
+  "collection": "roadmaps",
+  "naturalKey": "slug",
+  "fields": [
+   {
+    "key": "slug",
+    "kind": "text",
+    "required": true,
+    "max": 60,
+    "pattern": "slug"
+   },
+   {
+    "key": "title",
+    "kind": "text",
+    "required": true,
+    "max": 100
+   },
+   {
+    "key": "domain",
+    "kind": "text",
+    "required": true,
+    "max": 60
+   },
+   {
+    "key": "summary",
+    "kind": "longtext",
+    "required": true,
+    "max": 600
+   },
+   {
+    "key": "level",
+    "kind": "select",
+    "options": [
+     "Beginner",
+     "Intermediate",
+     "Advanced"
+    ]
+   },
+   {
+    "key": "estWeeks",
+    "kind": "number",
+    "max": 104,
+    "min": 1
+   },
+   {
+    "key": "order",
+    "kind": "number",
+    "max": 999,
+    "min": 0
+   },
+   {
+    "key": "stages",
+    "kind": "list",
+    "minItems": 3,
+    "maxItems": 15,
+    "of": [
+     {
+      "key": "id",
+      "kind": "text",
+      "required": true,
+      "max": 60,
+      "pattern": "slug"
+     },
+     {
+      "key": "title",
+      "kind": "text",
+      "required": true,
+      "max": 80
+     },
+     {
+      "key": "description",
+      "kind": "longtext",
+      "required": true,
+      "max": 500
+     },
+     {
+      "key": "topics",
+      "kind": "topicRefs",
+      "minItems": 1
+     },
+     {
+      "key": "outcomes",
+      "kind": "list",
+      "maxItems": 5,
+      "of": [
+       {
+        "key": "",
+        "kind": "text",
+        "max": 120
+       }
+      ]
+     },
+     {
+      "key": "pinnedTitleIds",
+      "kind": "titleRefs"
+     },
+     {
+      "key": "freeResources",
+      "kind": "list",
+      "maxItems": 5,
+      "of": [
+       {
+        "key": "label",
+        "kind": "text",
+        "required": true,
+        "max": 80
+       },
+       {
+        "key": "url",
+        "kind": "url",
+        "required": true
+       }
+      ]
+     },
+     {
+      "key": "optional",
+      "kind": "bool"
+     },
+     {
+      "key": "estHours",
+      "kind": "number",
+      "max": 500,
+      "min": 0
+     }
+    ]
+   }
+  ]
+ },
+ "weeklyIssue": {
+  "collection": "weeklyIssues",
+  "naturalKey": "week",
+  "fields": [
+   {
+    "key": "week",
+    "kind": "text",
+    "required": true,
+    "pattern": "isoweek"
+   },
+   {
+    "key": "title",
+    "kind": "text",
+    "required": true,
+    "max": 100
+   },
+   {
+    "key": "intro",
+    "kind": "longtext",
+    "max": 600
+   },
+   {
+    "key": "items",
+    "kind": "list",
+    "minItems": 5,
+    "maxItems": 12,
+    "of": [
+     {
+      "key": "kind",
+      "kind": "select",
+      "required": true,
+      "options": [
+       "news",
+       "repo"
+      ]
+     },
+     {
+      "key": "title",
+      "kind": "text",
+      "required": true,
+      "max": 140
+     },
+     {
+      "key": "url",
+      "kind": "url",
+      "required": true
+     },
+     {
+      "key": "source",
+      "kind": "text",
+      "required": true,
+      "max": 60
+     },
+     {
+      "key": "note",
+      "kind": "longtext",
+      "required": true,
+      "max": 240
+     },
+     {
+      "key": "topics",
+      "kind": "topicRefs"
+     },
+     {
+      "key": "linkedTitleIds",
+      "kind": "titleRefs"
+     },
+     {
+      "key": "repoStars",
+      "kind": "number",
+      "max": 10000000,
+      "min": 0
+     },
+     {
+      "key": "repoLanguage",
+      "kind": "text",
+      "max": 40
+     },
+     {
+      "key": "repoLicense",
+      "kind": "text",
+      "max": 40
+     }
+    ]
+   }
+  ]
+ },
+ "settings": {
+  "collection": "config",
+  "naturalKey": "app",
+  "fields": [
+   {
+    "key": "quietStart",
+    "kind": "text",
+    "required": true,
+    "pattern": "hhmm"
+   },
+   {
+    "key": "quietEnd",
+    "kind": "text",
+    "required": true,
+    "pattern": "hhmm"
+   },
+   {
+    "key": "reelSessionSize",
+    "kind": "number",
+    "required": true,
+    "max": 20,
+    "min": 3
+   },
+   {
+    "key": "reelSessionsPerDay",
+    "kind": "number",
+    "required": true,
+    "max": 10,
+    "min": 1
+   },
+   {
+    "key": "assistantDailyLimit",
+    "kind": "number",
+    "required": true,
+    "max": 100,
+    "min": 1
+   },
+   {
+    "key": "opusPerUserPerDay",
+    "kind": "number",
+    "required": true,
+    "max": 20,
+    "min": 0
+   },
+   {
+    "key": "assistantMonthlyBudgetUsd",
+    "kind": "number",
+    "required": true,
+    "max": 500,
+    "min": 0
+   },
+   {
+    "key": "modelCheap",
+    "kind": "select",
+    "required": true,
+    "options": [
+     "claude-haiku-5-5"
+    ]
+   },
+   {
+    "key": "modelDeep",
+    "kind": "select",
+    "required": true,
+    "options": [
+     "claude-opus-5-5"
+    ]
+   },
+   {
+    "key": "xpWeeklyCap",
+    "kind": "number",
+    "required": true,
+    "max": 2000,
+    "min": 0
+   },
+   {
+    "key": "ambientDefault",
+    "kind": "select",
+    "required": true,
+    "options": [
+     "soft-pad",
+     "rain-hush",
+     "warm-drone",
+     "night-bells"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "type": "roadmap",
+ "value": {
+  "slug": "devops",
+  "title": "DevOps",
+  "domain": "Infrastructure",
+  "summary": "s",
+  "level": "Beginner",
+  "estWeeks": 12,
+  "stages": [
+   {
+    "id": "stage-1",
+    "title": "Stage 1",
+    "description": "d",
+    "topics": [
+     "linux"
+    ],
+    "pinnedTitleIds": [
+     "T1203"
+    ],
+    "freeResources": [
+     {
+      "label": "Docs",
+      "url": "https://git-scm.com/book"
+     }
+    ],
+    "outcomes": [
+     "o"
+    ]
+   },
+   "not an object",
+   {
+    "id": "stage-3",
+    "title": "Stage 3",
+    "description": "d",
+    "topics": [
+     "linux"
+    ],
+    "optional": true,
+    "estHours": 10
+   }
+  ]
+ },
+ "ctx": {
+  "titleIds": [
+   "T1551",
+   "T1326",
+   "T0934",
+   "T0859",
+   "T4046",
+   "T1643",
+   "T3489",
+   "T0635",
+   "T1203"
+  ],
+  "topicSlugs": [
+   "linux",
+   "c-programming",
+   "databases",
+   "networking",
+   "operating-systems",
+   "statistics",
+   "ai",
+   "security",
+   "thermodynamics"
+  ],
+  "clubIds": [
+   "tech-circle"
+  ],
+  "stageIds": [
+   "devops/linux-shell"
+  ],
+  "postIds": [
+   "post-1"
+  ],
+  "issueIds": [
+   "2026-W50"
+  ],
+  "now": "2026-12-12T00:00:00Z",
+  "publishing": false
+ },
+ "expect": [
+  {
+   "field": "stages.1",
+   "code": "bad_type"
+  }
+ ]
+}

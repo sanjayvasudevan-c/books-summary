@@ -1,0 +1,93 @@
+{
+ "type": "weeklyIssue",
+ "value": {
+  "week": "2026-W50",
+  "title": "Tech Weekly",
+  "intro": "Hi",
+  "items": [
+   {
+    "kind": "news",
+    "title": "Item 1",
+    "url": "https://example.org/1",
+    "source": "Example",
+    "note": "Why it matters."
+   },
+   {
+    "kind": "repo",
+    "title": "Item 2",
+    "url": "https://example.org/2",
+    "source": "Example",
+    "note": "Why it matters.",
+    "repoStars": 120,
+    "repoLanguage": "Python",
+    "repoLicense": "MIT",
+    "linkedTitleIds": [
+     "T1551"
+    ],
+    "topics": [
+     "linux"
+    ]
+   },
+   {
+    "kind": "news",
+    "title": "Item 3",
+    "url": "https://example.org/3",
+    "source": "Example",
+    "note": "Why it matters."
+   },
+   {
+    "kind": "news",
+    "title": "Item 4",
+    "url": "https://example.org/4",
+    "source": "Example",
+    "note": "Why it matters."
+   },
+   {
+    "kind": "news",
+    "title": "Item 5",
+    "url": "https://example.org/5",
+    "source": "Example",
+    "note": "Why it matters."
+   }
+  ]
+ },
+ "ctx": {
+  "titleIds": [
+   "T1551",
+   "T1326",
+   "T0934",
+   "T0859",
+   "T4046",
+   "T1643",
+   "T3489",
+   "T0635",
+   "T1203"
+  ],
+  "topicSlugs": [
+   "linux",
+   "c-programming",
+   "databases",
+   "networking",
+   "operating-systems",
+   "statistics",
+   "ai",
+   "security",
+   "thermodynamics"
+  ],
+  "clubIds": [
+   "tech-circle"
+  ],
+  "stageIds": [
+   "devops/linux-shell"
+  ],
+  "postIds": [
+   "post-1"
+  ],
+  "issueIds": [
+   "2026-W50"
+  ],
+  "now": "2026-12-12T00:00:00Z",
+  "publishing": false
+ },
+ "expect": []
+}
