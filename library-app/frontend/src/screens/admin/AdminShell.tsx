@@ -7,6 +7,7 @@ import { ShelfBooksModal } from '../../components/ShelfBooksModal';
 import { AddBookModal } from '../../components/admin/AddBookModal';
 import { BookAuditTrailModal } from '../../components/admin/BookAuditTrailModal';
 import { TermsModal } from '../../components/admin/TermsModal';
+import { LabelSheetModal } from '../../components/admin/LabelSheetModal';
 import { AdminBottomNavBar, AdminNavTab } from '../../components/BottomNavBar';
 import { Book, ShelfItem } from '../../types';
 import { LendingDeskTab } from './LendingDeskTab';
@@ -67,6 +68,7 @@ export const AdminShell: React.FC<AdminShellProps> = ({ onSignOut }) => {
   const [qrModalVisible, setQrModalVisible] = useState(false);
   const [selectedBookForQR, setSelectedBookForQR] = useState<Book | null>(null);
   const [termsModalVisible, setTermsModalVisible] = useState(false);
+  const [labelsModalVisible, setLabelsModalVisible] = useState(false);
 
   // Book Audit History Modal
   const [auditModalVisible, setAuditModalVisible] = useState(false);
@@ -207,6 +209,7 @@ export const AdminShell: React.FC<AdminShellProps> = ({ onSignOut }) => {
             safeTopPadding={safeTopPadding}
             currentAdmin={currentAdmin}
             onOpenTerms={() => setTermsModalVisible(true)}
+            onOpenLabels={() => setLabelsModalVisible(true)}
             onSignOut={() => (onSignOut ? onSignOut() : AuthService.signOut())}
           />
         )}
@@ -296,6 +299,7 @@ export const AdminShell: React.FC<AdminShellProps> = ({ onSignOut }) => {
       />
 
       <TermsModal visible={termsModalVisible} onClose={() => setTermsModalVisible(false)} />
+      <LabelSheetModal visible={labelsModalVisible} onClose={() => setLabelsModalVisible(false)} />
 
       <QRCodeModal
         visible={qrModalVisible}

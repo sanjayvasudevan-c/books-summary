@@ -12,6 +12,8 @@ interface AdminProfileTabProps {
   safeTopPadding: number;
   currentAdmin: UserProfile | null;
   onOpenTerms: () => void;
+  /** When given, a "Print QR labels" row is shown. */
+  onOpenLabels?: () => void;
   onSignOut: () => void;
 }
 
@@ -19,6 +21,7 @@ export const AdminProfileTab: React.FC<AdminProfileTabProps> = ({
   safeTopPadding,
   currentAdmin,
   onOpenTerms,
+  onOpenLabels,
   onSignOut
 }) => {
   return (
@@ -82,6 +85,20 @@ export const AdminProfileTab: React.FC<AdminProfileTabProps> = ({
           </View>
           <ChevronRightIcon color="#64748b" />
         </Pressable>
+
+        {onOpenLabels ? (
+          <Pressable
+            onPress={onOpenLabels}
+            style={({ pressed }) => [{ opacity: pressed ? 0.65 : 1 }]}
+            className="flex-row items-center justify-between py-3.5"
+          >
+            <View className="flex-row items-center">
+              <TermsDocIcon color="#334155" />
+              <Text className="text-sm font-bold text-slate-800 ml-3">Print QR labels</Text>
+            </View>
+            <ChevronRightIcon color="#64748b" />
+          </Pressable>
+        ) : null}
 
         <Pressable
           onPress={onSignOut}
