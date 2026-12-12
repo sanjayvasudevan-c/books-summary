@@ -1,8 +1,10 @@
 from fastapi import APIRouter, Depends
 
+from app.api.v1.admin import router as admin_router
 from app.auth import CurrentUser, require_user
 
 router = APIRouter()
+router.include_router(admin_router, prefix="/admin")
 
 
 @router.get("/me")
