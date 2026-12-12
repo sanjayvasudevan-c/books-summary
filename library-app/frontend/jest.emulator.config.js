@@ -6,7 +6,7 @@ module.exports = {
   testEnvironment: 'node',
   testMatch: ['**/*.emulator.test.ts'],
   setupFiles: ['<rootDir>/jest.emulator.env.js'],
-  setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
+  setupFilesAfterEnv: ['<rootDir>/jest.setup.ts', '<rootDir>/jest.emulator.setup.ts'],
   // Firebase ships ESM for the react-native condition; transform it as well.
   transformIgnorePatterns: [
     preset.transformIgnorePatterns[0].replace('standard-navigation)', 'standard-navigation|firebase|@firebase)'),

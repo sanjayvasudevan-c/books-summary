@@ -1,8 +1,7 @@
 import http from 'http';
-import { doc, setDoc, getDoc, getDocs, collection } from 'firebase/firestore';
-import { db } from '../../config/firebase';
 import { FirestoreLendingRepository } from '../firestoreAdapter';
 import { Book } from '../../types';
+import { createUser, signInAs, adminSet, adminGet, adminCount } from '../../../tests/support/emulatorAuth';
 
 const repo = new FirestoreLendingRepository();
 
@@ -42,9 +41,23 @@ function clearAll(): Promise<void> {
     req.end();
   });
 }
-const seed = (b: Book) => setDoc(doc(db, 'books', b.id), b);
-const get = async (col: string, id: string) => (await getDoc(doc(db, col, id))).data() as any;
-const count = async (col: string) => (await getDocs(collection(db, col))).size;
+// Privileged (rules-bypassing) seeding and assertions, independent of who is signed in.
+const seed = (b: Book) => adminSet('books', b.id, b as unknown as Record<string, unknown>);
+const get = adminGet;
+const count = adminCount;
+
+const ADMIN_EMAIL = 'admin@college.edu';
+const ALICE_EMAIL = 'alice@college.edu';
+const BOB_EMAIL = 'bob@college.edu';
+const asAdmin = () => signInAs(ADMIN_EMAIL);
+const asAlice = () => signInAs(ALICE_EMAIL);
+const asBob = () => signInAs(BOB_EMAIL);
+
+beforeAll(async () => {
+  await createUser(ADMIN_EMAIL, { role: 'admin' });
+  await createUser(ALICE_EMAIL);
+  await createUser(BOB_EMAIL);
+});
 
 beforeEach(async () => {
   await clearAll();
@@ -52,8 +65,15 @@ beforeEach(async () => {
 });
 
 describe('lending (Firestore emulator)', () => {
+  // Student submits, admin approves: switch the signed-in user like the real app would.
+  async function aliceRequests() {
+    await asAlice();
+    return repo.submitBorrowRequest(mkBook('LIB1:CS01-1'), A.id, A.name);
+  }
+
   it('borrow request then approve', async () => {
-    const req = await repo.submitBorrowRequest(mkBook('LIB1:CS01-1'), A.id, A.name);
+    const req = await aliceRequests();
+    await asAdmin();
     const loan = await repo.approveBorrowRequest(req.id);
     expect(loan?.status).toBe('active');
     const book = await get('books', 'LIB1:CS01-1');
@@ -70,41 +90,48 @@ describe('lending (Firestore emulator)', () => {
   });
 
   it('double approve creates exactly one loan', async () => {
-    const req = await repo.submitBorrowRequest(mkBook('LIB1:CS01-1'), A.id, A.name);
+    const req = await aliceRequests();
+    await asAdmin();
     expect(await repo.approveBorrowRequest(req.id)).not.toBeNull();
     expect(await repo.approveBorrowRequest(req.id)).toBeNull();
     expect(await count('loans')).toBe(1);
   });
 
   it('approve fails when copy left the shelf', async () => {
-    const req = await repo.submitBorrowRequest(mkBook('LIB1:CS01-1'), A.id, A.name);
-    await setDoc(doc(db, 'books', 'LIB1:CS01-1'), { status: 'borrowed' }, { merge: true });
+    const req = await aliceRequests();
+    await adminSet('books', 'LIB1:CS01-1', { status: 'borrowed' }, true);
+    await asAdmin();
     await expect(repo.approveBorrowRequest(req.id)).rejects.toThrow(/no longer available/);
     expect(await count('loans')).toBe(0);
   });
 
   it('two students requesting one copy', async () => {
-    const first = await repo.submitBorrowRequest(mkBook('LIB1:CS01-1'), A.id, A.name);
+    const first = await aliceRequests();
+    await asBob();
     await expect(repo.submitBorrowRequest(mkBook('LIB1:CS01-1'), B.id, B.name)).rejects.toThrow(
       /Another student already has a pending/
     );
+    await asAlice();
     const again = await repo.submitBorrowRequest(mkBook('LIB1:CS01-1'), A.id, A.name);
     expect(again.id).toBe(first.id);
     expect(await count('activeRequests')).toBe(1);
   });
 
   async function borrowed() {
-    const req = await repo.submitBorrowRequest(mkBook('LIB1:CS01-1'), A.id, A.name);
+    const req = await aliceRequests();
+    await asAdmin();
     return (await repo.approveBorrowRequest(req.id))!;
   }
 
   it('return request then confirm', async () => {
     const loan = await borrowed();
+    await asAlice();
     const ret = await repo.submitReturnRequest(loan.loanId);
     expect(ret?.type).toBe('return');
     expect((await get('books', 'LIB1:CS01-1')).status).toBe('return_pending');
     expect((await get('loans', loan.loanId)).status).toBe('return_pending');
 
+    await asAdmin();
     expect(await repo.confirmReturnRequest(ret!.id, 'Dr. Rao')).toBe(true);
     const book = await get('books', 'LIB1:CS01-1');
     expect(book.status).toBe('on_shelf');
@@ -117,7 +144,9 @@ describe('lending (Firestore emulator)', () => {
 
   it('decline return restores active/borrowed', async () => {
     const loan = await borrowed();
+    await asAlice();
     const ret = await repo.submitReturnRequest(loan.loanId);
+    await asAdmin();
     expect(await repo.declineReturnRequest(ret!.id)).toBe(true);
     expect((await get('loans', loan.loanId)).status).toBe('active');
     expect((await get('books', 'LIB1:CS01-1')).status).toBe('borrowed');
@@ -125,7 +154,8 @@ describe('lending (Firestore emulator)', () => {
   });
 
   it('decline borrow sets request rejected, book untouched', async () => {
-    const req = await repo.submitBorrowRequest(mkBook('LIB1:CS01-1'), A.id, A.name);
+    const req = await aliceRequests();
+    await asAdmin();
     expect(await repo.declineBorrowRequest(req.id)).toBe(true);
     expect((await get('activeRequests', req.id)).status).toBe('rejected');
     expect((await get('books', 'LIB1:CS01-1')).status).toBe('on_shelf');

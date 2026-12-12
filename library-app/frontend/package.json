@@ -10,7 +10,7 @@
     "web": "expo start --web",
     "test": "jest",
     "typecheck": "tsc --noEmit",
-    "test:emulator": "firebase emulators:exec --only firestore,auth --project demo-library \"jest -c jest.emulator.config.js\"",
+    "test:emulator": "firebase emulators:exec --only firestore,auth --project demo-library \"jest -c jest.emulator.config.js --forceExit\"",
     "test:rules": "firebase emulators:exec --only firestore --project demo-library \"jest -c jest.rules.config.js\"",
     "rules:build": "node ../scripts/build-rules.cjs",
     "pretest:rules": "COLLEGE_DOMAIN=${COLLEGE_DOMAIN:-college.edu} npm run rules:build",
