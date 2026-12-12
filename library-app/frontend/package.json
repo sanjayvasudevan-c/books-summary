@@ -39,6 +39,7 @@
     "@babel/core": "^7.20.0",
     "@firebase/rules-unit-testing": "^6.0.0",
     "@react-native/jest-preset": "^0.88.2",
+    "@testing-library/react-native": "^14.1.1",
     "@types/jest": "^29.5.14",
     "@types/react": "^19.1.1",
     "firebase-tools": "^15.39.0",
@@ -46,6 +47,7 @@
     "jest-expo": "~58.0.16",
     "jsqr": "^1.4.0",
     "react-server-dom-webpack": "^19.3.0",
+    "react-test-renderer": "^19.3.0",
     "typescript": "^5.3.3"
   },
   "private": true
