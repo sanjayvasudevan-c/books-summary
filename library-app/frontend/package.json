@@ -11,10 +11,12 @@
     "test": "jest",
     "typecheck": "tsc --noEmit",
     "test:emulator": "firebase emulators:exec --only firestore,auth --project demo-library \"jest -c jest.emulator.config.js --forceExit\"",
-    "test:rules": "firebase emulators:exec --only firestore --project demo-library \"jest -c jest.rules.config.js\"",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-library \"jest -c jest.rules.config.js --testPathIgnorePatterns storage\"",
     "rules:build": "node ../scripts/build-rules.cjs",
     "pretest:rules": "COLLEGE_DOMAIN=${COLLEGE_DOMAIN:-college.edu} npm run rules:build",
-    "pretest:emulator": "COLLEGE_DOMAIN=${COLLEGE_DOMAIN:-college.edu} npm run rules:build"
+    "pretest:emulator": "COLLEGE_DOMAIN=${COLLEGE_DOMAIN:-college.edu} npm run rules:build",
+    "test:rules:storage": "firebase emulators:exec --only storage --project demo-library \"jest -c jest.rules.config.js storage --forceExit\"",
+    "pretest:rules:storage": "COLLEGE_DOMAIN=${COLLEGE_DOMAIN:-college.edu} npm run rules:build"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
