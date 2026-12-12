@@ -256,6 +256,16 @@ describe('lending (Firestore emulator)', () => {
     expect(forStudent.history).toBeUndefined();
   });
 
+  it('student can still post and edit a review on a copy under the real rules', async () => {
+    await asAlice();
+    const first = await bookRepo.addOrUpdateBookReview('LIB1:CS01-1', { studentId: A.id, studentName: A.name, rating: 5, comment: 'great' });
+    expect(first.ratingsCount).toBe(1);
+    const again = await bookRepo.addOrUpdateBookReview('LIB1:CS01-1', { studentId: A.id, studentName: A.name, rating: 3, comment: 'ok' });
+    expect(again.ratingsCount).toBe(1);
+    expect(again.averageRating).toBe(3);
+    expect((await get('books', 'LIB1:CS01-1')).title).toBe('Title LIB1:CS01-1');
+  });
+
   it('getBooks never seeds an empty catalog', async () => {
     await clearAll();
     await asAlice();
