@@ -37,3 +37,9 @@ def get_pack_storage(settings: Settings = Depends(get_settings)) -> PackStorage:
 
 def get_publisher(store: CmsStore = Depends(get_store), storage: PackStorage = Depends(get_pack_storage)) -> Publisher:
     return Publisher(store, storage)
+
+
+def get_cms_service(store: CmsStore = Depends(get_store), publisher: Publisher = Depends(get_publisher)):
+    from app.cms.service import CmsService
+
+    return CmsService(store, publisher)
