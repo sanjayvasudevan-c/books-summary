@@ -1,0 +1,20 @@
+from functools import lru_cache
+from typing import Literal
+
+from pydantic_settings import BaseSettings
+
+
+class Settings(BaseSettings):
+    # Fail closed: anything not explicitly 'dev' is production.
+    app_env: Literal["dev", "prod"] = "prod"
+    # Empty domain denies every user (fail closed).
+    college_domain: str = ""
+    cors_origins: list[str] = []
+    gcp_project: str = ""
+    scheduler_sa_email: str = ""
+    internal_audience: str = ""
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

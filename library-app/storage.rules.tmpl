@@ -1,0 +1,32 @@
+rules_version = '2';
+// GENERATED from storage.rules.tmpl by scripts/build-rules.cjs. Do not edit storage.rules.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function authed() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower().matches('[^@]+@__COLLEGE_DOMAIN_RE__');
+    }
+    function isAdmin() { return authed() && request.auth.token.get('role', '') == 'admin'; }
+
+    // Catalog/search packs: written only by the server (Admin SDK bypasses rules).
+    match /packs/{allPaths=**} {
+      allow read: if authed();
+      allow write: if false;
+    }
+    match /ambient/{allPaths=**} {
+      allow read: if authed();
+      allow write: if isAdmin() && request.resource.contentType == 'audio/mp4'
+        && request.resource.size < 300 * 1024;
+    }
+    match /cms/img/{allPaths=**} {
+      allow read: if authed();
+      allow write: if isAdmin() && request.resource.contentType.matches('image/.*')
+        && request.resource.size < 500 * 1024;
+    }
+    match /exports/{allPaths=**} {
+      allow read, write: if isAdmin();
+    }
+    match /{allPaths=**} { allow read, write: if false; }
+  }
+}

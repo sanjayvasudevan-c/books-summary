@@ -1,0 +1,91 @@
+import logging
+from dataclasses import dataclass
+
+from fastapi import Depends, Header, HTTPException
+from firebase_admin import auth as firebase_auth
+
+from app.firebase import init_firebase
+from app.settings import Settings, get_settings
+
+log = logging.getLogger(__name__)
+
+
+@dataclass(frozen=True)
+class CurrentUser:
+    uid: str
+    email: str
+    role: str  # 'student' | 'admin'
+
+
+def email_in_domain(email: str, domain: str) -> bool:
+    """Exact match of the part after the last '@', case-insensitive. Empty domain denies all."""
+    if not email or not domain or "@" not in email:
+        return False
+    return email.rpartition("@")[2].strip().lower() == domain.strip().lower()
+
+
+def verify_firebase_token(token: str) -> dict:
+    """Test seam: wraps Firebase ID-token verification (checks revocation)."""
+    init_firebase()
+    return firebase_auth.verify_id_token(token, check_revoked=True)
+
+
+def verify_google_oidc(token: str, audience: str) -> dict:
+    """Test seam: wraps Google OIDC token verification."""
+    from google.auth.transport import requests as g_requests
+    from google.oauth2 import id_token
+
+    return id_token.verify_oauth2_token(token, g_requests.Request(), audience)
+
+
+def _bearer_token(authorization: str | None) -> str:
+    if not authorization:
+        raise HTTPException(status_code=401, detail="missing_token")
+    parts = authorization.split(" ")
+    if len(parts) != 2 or parts[0].lower() != "bearer" or not parts[1].strip():
+        raise HTTPException(status_code=401, detail="invalid_authorization_header")
+    return parts[1].strip()
+
+
+def require_user(
+    authorization: str | None = Header(None),
+    settings: Settings = Depends(get_settings),
+) -> CurrentUser:
+    token = _bearer_token(authorization)
+    try:
+        claims = verify_firebase_token(token)
+    except Exception as exc:  # revoked, expired, invalid, cert fetch failure, anything else
+        log.warning("firebase token rejected: %s", type(exc).__name__)
+        raise HTTPException(status_code=401, detail="invalid_token")
+
+    if claims.get("email_verified") is not True:
+        raise HTTPException(status_code=403, detail="email_not_verified")
+    email = claims.get("email")
+    if not isinstance(email, str) or not email_in_domain(email, settings.college_domain):
+        raise HTTPException(status_code=403, detail="domain_not_allowed")
+
+    role = "admin" if claims.get("role") == "admin" else "student"
+    return CurrentUser(uid=str(claims.get("uid") or claims.get("user_id") or ""), email=email, role=role)
+
+
+def require_admin(user: CurrentUser = Depends(require_user)) -> CurrentUser:
+    if user.role != "admin":
+        raise HTTPException(status_code=403, detail="admin_required")
+    return user
+
+
+def require_google_oidc(
+    authorization: str | None = Header(None),
+    settings: Settings = Depends(get_settings),
+) -> dict:
+    token = _bearer_token(authorization)
+    try:
+        claims = verify_google_oidc(token, settings.internal_audience)
+    except Exception as exc:
+        log.warning("oidc token rejected: %s", type(exc).__name__)
+        raise HTTPException(status_code=401, detail="invalid_token")
+
+    sa = settings.scheduler_sa_email
+    if not sa or claims.get("email") != sa or claims.get("email_verified") is not True:
+        raise HTTPException(status_code=403, detail="forbidden")
+    return claims
