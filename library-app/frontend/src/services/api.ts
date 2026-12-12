@@ -200,52 +200,6 @@ class LocalBookRepository implements IBookRepository {
     return localBooksState[idx];
   }
 
-  async addOrUpdateBookReview(
-    bookId: string,
-    review: {
-      studentId: string;
-      studentName: string;
-      rating: number;
-      comment: string;
-    }
-  ): Promise<Book> {
-    const idx = localBooksState.findIndex((b) => b.id === bookId);
-    if (idx === -1) throw new Error('Book not found');
-
-    const existing = [...(localBooksState[idx].ratings || [])];
-    const entry: BookReview = {
-      id: `REV-${review.studentId}-${Date.now()}`,
-      studentId: review.studentId,
-      studentName: review.studentName,
-      rating: Math.min(5, Math.max(1, Math.round(review.rating))),
-      comment: review.comment.trim(),
-      createdAt: new Date().toISOString(),
-      moderationStatus: 'pending'
-    };
-
-    const existingIdx = existing.findIndex((r) => r.studentId === review.studentId);
-    if (existingIdx >= 0) {
-      existing[existingIdx] = entry;
-    } else {
-      existing.unshift(entry);
-    }
-
-    const ratingsCount = existing.length;
-    const averageRating =
-      ratingsCount > 0
-        ? Number((existing.reduce((s, r) => s + r.rating, 0) / ratingsCount).toFixed(1))
-        : 0;
-
-    localBooksState[idx] = {
-      ...localBooksState[idx],
-      ratings: existing,
-      averageRating,
-      ratingsCount
-    };
-    notifyBooksChanged();
-    return localBooksState[idx];
-  }
-
   async deleteBook(id: string): Promise<void> {
     localBooksState = localBooksState.filter((b) => b.id !== id);
     notifyBooksChanged();

@@ -1,5 +1,5 @@
 import { RulesTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
-import { deleteDoc, doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
+import { collectionGroup, deleteDoc, doc, getDoc, getDocs, query, setDoc, updateDoc, where } from 'firebase/firestore';
 import fs from 'fs';
 import path from 'path';
 import { UID, Who, db, makeEnv, seed } from './helpers';
@@ -375,6 +375,23 @@ describe('titles/{t}/reviews', () => {
     await assertSucceeds(set('bob', `${P}/reports/${UID.bob}`, { reason: 'spam' }));
     await assertFails(get('bob', `${P}/reports/${UID.bob}`));
     await assertSucceeds(get('admin', `${P}/reports/${UID.bob}`));
+  });
+});
+
+describe('own reviews across titles (collection group)', () => {
+  const rv = (uid: string, over: object = {}) => ({ uid, rating: 4, comment: 'ok', status: 'visible', helpfulCount: 0, reportCount: 0, ...over });
+  beforeEach(async () => {
+    await put(`titles/T1/reviews/${UID.alice}`, rv(UID.alice));
+    await put(`titles/T2/reviews/${UID.alice}`, rv(UID.alice, { status: 'hidden' }));
+    await put(`titles/T1/reviews/${UID.bob}`, rv(UID.bob));
+  });
+  it('a student may list their own reviews (including hidden ones) with uid == me', async () => {
+    const snap = await assertSucceeds(getDocs(query(collectionGroup(db(env, 'alice'), 'reviews'), where('uid', '==', UID.alice))));
+    expect(snap.size).toBe(2);
+  });
+  it('listing someone else’s reviews or all reviews is denied', async () => {
+    await assertFails(getDocs(query(collectionGroup(db(env, 'bob'), 'reviews'), where('uid', '==', UID.alice))));
+    await assertFails(getDocs(collectionGroup(db(env, 'alice'), 'reviews')));
   });
 });
 

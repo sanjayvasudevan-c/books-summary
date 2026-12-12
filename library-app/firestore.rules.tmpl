@@ -107,6 +107,10 @@ service cloud.firestore {
         }
       }
     }
+    // Collection-group read of one's own reviews (profile screen); must be filtered by uid == me.
+    match /{path=**}/reviews/{r} {
+      allow read: if authed() && resource.data.uid == me();
+    }
     match /titleContent/{x} { allow read, write: if isAdmin(); }
     match /topics/{x}       { allow read, write: if isAdmin(); }
     match /clubs/{x}        { allow read, write: if isAdmin(); }

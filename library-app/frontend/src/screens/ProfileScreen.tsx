@@ -5,6 +5,8 @@ import Svg, { Path, Circle, Defs, ClipPath, Rect } from 'react-native-svg';
 import { AuthService } from '../services/authService';
 import { LendingService } from '../services/lendingService';
 import { LibraryApiService } from '../services/api';
+import { ReviewService } from '../services/reviewService';
+import { loadCatalog } from '../services/catalogRepository';
 import { ReadLaterService } from '../services/readLaterService';
 import { Book, BookReview, UserProfile } from '../types';
 import { BookDetailModal } from '../components/BookDetailModal';
@@ -227,20 +229,42 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onBack }) => {
     return readLaterIds.map((id) => byId.get(id)).filter((b): b is Book => !!b);
   }, [allBooks, readLaterIds]);
 
-  const userReviews = useMemo(() => {
-    const sid = user?.studentId || 'STU-9921';
-    const list: { book: Book; review: BookReview }[] = [];
-    for (const book of allBooks) {
-      for (const rev of book.ratings || []) {
-        if (rev.studentId === sid) {
-          list.push({ book, review: rev });
-        }
+  // The student's own reviews (titles/{t}/reviews/{uid}), each paired with a Book-shaped row for display.
+  const [userReviews, setUserReviews] = useState<{ book: Book; review: BookReview }[]>([]);
+  useEffect(() => {
+    let live = true;
+    (async () => {
+      const mine = await ReviewService.getMyReviews();
+      if (mine.length === 0) return live && setUserReviews([]);
+      const catalog = await loadCatalog().catch(() => null);
+      const books = new Map<string, Book>();
+      const legacy: string[] = [];
+      for (const { titleKey } of mine) {
+        const t = catalog?.getTitle(titleKey);
+        if (t) {
+          books.set(titleKey, {
+            id: titleKey,
+            titleId: t.id,
+            title: t.title,
+            author: t.authors.join('; '),
+            category: t.departments[0] ?? '',
+            shelfId: t.section,
+            row: 1,
+            status: t.issuable > 0 ? 'on_shelf' : 'borrowed'
+          } as Book);
+        } else legacy.push(titleKey);
       }
-    }
-    return list.sort(
-      (a, b) => new Date(b.review.createdAt).getTime() - new Date(a.review.createdAt).getTime()
-    );
-  }, [allBooks, user?.studentId]);
+      if (legacy.length) for (const b of await LibraryApiService.getBooksByIds(legacy)) books.set(b.id, b);
+      const list = mine.flatMap(({ titleKey, review }) => {
+        const book = books.get(titleKey);
+        return book ? [{ book, review }] : [];
+      });
+      if (live) setUserReviews(list);
+    })().catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [user?.studentId]);
 
   return (
     <View className="flex-1 bg-appBg">

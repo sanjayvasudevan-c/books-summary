@@ -230,15 +230,6 @@ export interface IBookRepository {
     currentOwner?: Book['currentOwner'],
     historyEntry?: BookHistoryEntry
   ): Promise<Book>;
-  addOrUpdateBookReview(
-    bookId: string,
-    review: {
-      studentId: string;
-      studentName: string;
-      rating: number;
-      comment: string;
-    }
-  ): Promise<Book>;
   deleteBook(id: string): Promise<void>;
 }
 

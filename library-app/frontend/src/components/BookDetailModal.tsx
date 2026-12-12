@@ -5,6 +5,8 @@ import { Book } from '../types';
 import { PastelBookCoverIcon, getPastelBookTheme } from './CollectionBookCardModal';
 import { QRCodeModal } from './QRCodeModal';
 import { ReadLaterService } from '../services/readLaterService';
+import { ReviewService, reviewKey } from '../services/reviewService';
+import type { ReviewSummary } from '../services/reviewRepository';
 
 interface BookDetailModalProps {
   visible: boolean;
@@ -80,14 +82,29 @@ export const BookDetailModal: React.FC<BookDetailModalProps> = ({
     if (!visible) setQrVisible(false);
   }, [visible]);
 
+  const [remote, setRemote] = useState<ReviewSummary | null>(null);
+  useEffect(() => {
+    setRemote(null);
+    if (!visible || !book) return;
+    let live = true;
+    ReviewService.getReviews(reviewKey(book))
+      .then((r) => live && setRemote(r))
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [visible, book?.id]);
+
   if (!book) return null;
 
   const isSaved = savedIds.includes(book.id);
   const themeIndex = book.title.length % 3;
   const theme = getPastelBookTheme(themeIndex);
-  const reviews = Array.isArray(book.ratings) ? book.ratings : [];
+  const reviews = remote ? remote.reviews : Array.isArray(book.ratings) ? book.ratings : [];
   const avgRating =
-    typeof book.averageRating === 'number' && reviews.length > 0
+    remote && reviews.length > 0
+      ? remote.averageRating
+      : typeof book.averageRating === 'number' && reviews.length > 0
       ? book.averageRating
       : reviews.length > 0
       ? Number(

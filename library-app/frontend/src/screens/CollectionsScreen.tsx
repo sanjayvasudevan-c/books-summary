@@ -5,7 +5,8 @@ import Svg, { Path } from 'react-native-svg';
 import { LendingService } from '../services/lendingService';
 import { LibraryApiService } from '../services/api';
 import { AuthService } from '../services/authService';
-import { Book, StudentLoan, ActiveRequest, UserProfile } from '../types';
+import { ReviewService, reviewKey } from '../services/reviewService';
+import { Book, BookReview, StudentLoan, ActiveRequest, UserProfile } from '../types';
 import {
   CollectionBookCardModal,
   PastelBookCoverIcon,
@@ -83,6 +84,9 @@ export const CollectionsScreen: React.FC<CollectionsScreenProps> = ({ onBack }) 
   const [pendingBorrows, setPendingBorrows] = useState<ActiveRequest[]>([]);
   const [history, setHistory] = useState<StudentLoan[]>([]);
   const [booksById, setBooksById] = useState<Record<string, Book>>({});
+  // The signed-in student's own reviews, by title key (titles/{t}/reviews/{uid}).
+  const [myReviews, setMyReviews] = useState<Record<string, BookReview>>({});
+  const keyOf = (bookId: string) => reviewKey(booksById[bookId] ?? { id: bookId });
   const [busyLoanId, setBusyLoanId] = useState<string | null>(null);
 
   // Selected book card modal state
@@ -122,6 +126,9 @@ export const CollectionsScreen: React.FC<CollectionsScreenProps> = ({ onBack }) 
     setPendingBorrows(pendBor);
     setHistory(hist);
     setBooksById(map);
+    ReviewService.getMyReviews()
+      .then((list) => setMyReviews(Object.fromEntries(list.map((r) => [r.titleKey, r.review]))))
+      .catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -178,10 +185,7 @@ export const CollectionsScreen: React.FC<CollectionsScreenProps> = ({ onBack }) 
   }, [activeLoans, pendingReturns, history]);
 
   const handleOpenStarReview = (loan: StudentLoan, chosenStar: number) => {
-    const currentSid = user?.studentId || 'STU-9921';
-    const existingRev = booksById[loan.bookId]?.ratings?.find(
-      (r) => r.studentId === currentSid
-    );
+    const existingRev = myReviews[keyOf(loan.bookId)];
     setReviewTarget({
       bookId: loan.bookId,
       bookTitle: loan.bookTitle,
@@ -196,13 +200,14 @@ export const CollectionsScreen: React.FC<CollectionsScreenProps> = ({ onBack }) 
     try {
       const currentSid = user?.studentId || 'STU-9921';
       const currentName = user?.name || 'Student';
-      const updated = await LibraryApiService.addOrUpdateBookReview(reviewTarget.bookId, {
+      const key = keyOf(reviewTarget.bookId);
+      const saved = await ReviewService.upsertMyReview(key, {
         studentId: currentSid,
         studentName: currentName,
         rating,
         comment
       });
-      setBooksById((prev) => ({ ...prev, [updated.id]: updated }));
+      setMyReviews((prev) => ({ ...prev, [key]: saved }));
       setReviewTarget(null);
     } finally {
       setIsSubmittingReview(false);
@@ -345,10 +350,7 @@ export const CollectionsScreen: React.FC<CollectionsScreenProps> = ({ onBack }) 
             <View className="px-1">
               {timelineCheckpoints.map((cp, idx) => {
                 const isLast = idx === timelineCheckpoints.length - 1;
-                const currentSid = user?.studentId || 'STU-9921';
-                const userReview = booksById[cp.loan.bookId]?.ratings?.find(
-                  (r) => r.studentId === currentSid
-                );
+                const userReview = myReviews[keyOf(cp.loan.bookId)];
                 const userRating = userReview?.rating || 0;
                 const endDateStr = cp.isReturned
                   ? cp.loan.returnedDate || cp.loan.dueDate
