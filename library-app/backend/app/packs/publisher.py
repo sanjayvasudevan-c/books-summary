@@ -141,3 +141,11 @@ class Publisher:
             if names:
                 self.store.set("meta", "cmsDirty", {"names": []})
             return out
+
+
+def bump_config_version(pub: "Publisher") -> int:
+    with _LOCK:
+        m = pub.manifest()
+        v = int(m.get("configV", 0)) + 1
+        pub.store.set("meta", "manifest", {**m, "configV": v})
+        return v
