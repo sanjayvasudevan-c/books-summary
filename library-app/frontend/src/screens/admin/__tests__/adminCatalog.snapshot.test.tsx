@@ -60,6 +60,16 @@ jest.mock('../../../hooks/useCatalog', () => {
   const state = { catalog: { copyTotal: 3, total: 3, titles: [], search: () => [] }, loading: false, error: null };
   return { useCatalog: () => state };
 }, );
+jest.mock('../../../services/shelf/shelfRepository', () => ({
+  confirmPlacement: jest.fn(),
+  SlotFullError: class SlotFullError extends Error {}
+}));
+jest.mock('../../../services/shelf/shelfService', () => ({
+  listPendingTasks: jest.fn(async () => []),
+  createReshelveTask: jest.fn(),
+  suggestForNewBook: jest.fn(),
+  refreshTaskSuggestion: jest.fn()
+}));
 jest.mock('../../../services/lendingService', () => ({
   LendingService: {
     subscribe: jest.fn(() => () => {}),

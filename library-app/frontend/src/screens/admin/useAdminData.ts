@@ -2,8 +2,19 @@ import { useEffect, useRef, useState } from 'react';
 import { loadCatalog } from '../../services/catalogRepository';
 import { LibraryApiService } from '../../services/api';
 import { LendingService } from '../../services/lendingService';
-import { Book, BookInput, Category, LayoutConfig, ActiveRequest } from '../../types';
-import { ReshelveItem, getTodayIso, loadReshelveQueue, saveReshelveQueue } from './reshelveStorage';
+import { Book, BookInput, Category, LayoutConfig, ActiveRequest, Slot } from '../../types';
+import { APP_CONFIG } from '../../config/env';
+import { confirmPlacement, SlotFullError } from '../../services/shelf/shelfRepository';
+import { confirmTask, createReshelveTask, listPendingTasks, refreshTaskSuggestion } from '../../services/shelf/shelfService';
+import { ReshelveTask } from '../../services/shelf/types';
+import { ReshelveItem, getTodayIso, itemFromTask, loadReshelveQueue, mergeTasksIntoQueue, saveReshelveQueue } from './reshelveStorage';
+
+const SHELF_MEMORY = APP_CONFIG.DATA_PROVIDER === 'firestore';
+const FULL_MESSAGE = 'That spot just filled up. Showing the next best spot.';
+
+function taskFromItem(item: ReshelveItem): ReshelveTask {
+  return { id: item.taskId!, copyId: item.bookId, title: item.bookTitle, status: 'pending', suggestion: item.suggestion!, createdAt: '' };
+}
 
 /**
  * Catalog, lending queues and reshelve queue for the admin screens, plus the actions that mutate
@@ -24,10 +35,24 @@ export function useAdminData() {
   const queueRef = useRef<ReshelveItem[]>([]);
   queueRef.current = reshelveQueue;
 
+  const confirmingRef = useRef<Set<string>>(new Set());
+
   useEffect(() => {
-    loadReshelveQueue().then((queue) => {
-      if (queue.length > 0) setReshelveQueue(queue);
-    });
+    (async () => {
+      const local = await loadReshelveQueue();
+      let queue = local;
+      if (SHELF_MEMORY) {
+        try {
+          queue = mergeTasksIntoQueue(local, await listPendingTasks());
+        } catch {
+          // offline or not seeded: the local cache is still usable
+        }
+      }
+      if (queue.length > 0) {
+        setReshelveQueue(queue);
+        if (queue !== local) saveReshelveQueue(queue);
+      }
+    })();
   }, []);
 
   const persistReshelveQueue = (next: ReshelveItem[]) => {
@@ -97,7 +122,7 @@ export function useAdminData() {
       const ok = await LendingService.confirmReturnRequest(req.id);
       if (ok) {
         const matchedBook = books.find((b) => b.id === req.bookId);
-        const item: ReshelveItem = {
+        let item: ReshelveItem = {
           id: `RESHELVE-${req.id}-${Date.now()}`,
           bookId: req.bookId,
           bookTitle: req.bookTitle,
@@ -106,6 +131,14 @@ export function useAdminData() {
           returnedDate: getTodayIso(),
           reshelved: false
         };
+        if (SHELF_MEMORY && matchedBook) {
+          try {
+            const task = await createReshelveTask(matchedBook, req.id);
+            item = itemFromTask(task, { returnedDate: item.returnedDate });
+          } catch (err: any) {
+            item = { ...item, suggestionError: err?.message || 'No suggestion available' };
+          }
+        }
         persistReshelveQueue([item, ...reshelveQueue]);
       }
       await loadCatalogData();
@@ -127,12 +160,47 @@ export function useAdminData() {
     }
   };
 
-  const markReshelved = (reshelveId: string) => {
-    const next = reshelveQueue.map((item) =>
-      item.id === reshelveId ? { ...item, reshelved: true } : item
-    );
-    persistReshelveQueue(next);
+  const markDoneLocally = (reshelveId: string) => {
+    persistReshelveQueue(queueRef.current.map((item) => (item.id === reshelveId ? { ...item, reshelved: true } : item)));
   };
+
+  /** Confirms a placement (suggested slot, or `slot` as an override). Resolves false when the card must stay. */
+  const placeItem = async (reshelveId: string, slot?: Slot, note?: string): Promise<boolean> => {
+    const item = queueRef.current.find((i) => i.id === reshelveId);
+    if (!item) return false;
+    if (!item.taskId || !item.suggestion || !SHELF_MEMORY) {
+      markDoneLocally(reshelveId);
+      return true;
+    }
+    if (confirmingRef.current.has(reshelveId)) return false;
+    confirmingRef.current.add(reshelveId);
+    setActionError(null);
+    try {
+      await confirmTask(taskFromItem(item), slot, note);
+      markDoneLocally(reshelveId);
+      return true;
+    } catch (err: any) {
+      if (err instanceof SlotFullError) {
+        try {
+          const fresh = await refreshTaskSuggestion(taskFromItem(item));
+          persistReshelveQueue(
+            queueRef.current.map((i) => (i.id === reshelveId ? itemFromTask(fresh, { id: i.id, returnedDate: i.returnedDate }) : i))
+          );
+        } catch {
+          // keep the old card; the librarian can choose another spot
+        }
+        setActionError(FULL_MESSAGE);
+      } else {
+        setActionError(err?.message || 'Could not save the placement.');
+      }
+      return false;
+    } finally {
+      confirmingRef.current.delete(reshelveId);
+    }
+  };
+
+  const markReshelved = (reshelveId: string) => placeItem(reshelveId);
+  const markReshelvedAt = (reshelveId: string, slot: Slot, note?: string) => placeItem(reshelveId, slot, note);
 
   /** Creates the book only; callers decide when to reload (matches the original save flow). */
   const addBook = (input: BookInput): Promise<Book> => LibraryApiService.addBook(input);
@@ -144,6 +212,21 @@ export function useAdminData() {
 
   const moveBookRow = async (book: Book, newRow: number) => {
     if (book.row === newRow) return;
+    if (SHELF_MEMORY && book.loc && book.loc.shelfId) {
+      setActionError(null);
+      try {
+        await confirmPlacement({
+          copyId: book.id,
+          slot: { shelfId: book.loc.shelfId, bay: book.loc.bay, row: newRow },
+          reason: 'move'
+        });
+      } catch (err: any) {
+        setActionError(err instanceof SlotFullError ? 'That row is full. Choose another row.' : err?.message || 'Could not move the book.');
+        return;
+      }
+      await loadCatalogData();
+      return;
+    }
     await LibraryApiService.updateBook(book.id, {
       title: book.title,
       author: book.author,
@@ -173,6 +256,7 @@ export function useAdminData() {
     confirmReturn,
     declineReturn,
     markReshelved,
+    markReshelvedAt,
     addBook,
     deleteBook,
     moveBookRow

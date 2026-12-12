@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { parseLibraryDate } from '../../utils/dateUtils';
+import { ReshelveTask, Suggestion } from '../../services/shelf/types';
 
 export const RESHELVE_STORAGE_KEY = 'admin_reshelve_queue_v2';
 
@@ -11,6 +12,13 @@ export interface ReshelveItem {
   row: number;
   returnedDate: string; // YYYY-MM-DD
   reshelved: boolean;
+  /** Stored reshelve task this item mirrors (Firestore `reshelveTasks/{taskId}`). */
+  taskId?: string;
+  bay?: number;
+  /** The allocator's suggestion (reason + alternatives) shown on the guided card. */
+  suggestion?: Suggestion;
+  /** Set when no suggestion could be made (offline, rules not seeded, no space). */
+  suggestionError?: string;
 }
 
 export function getTodayIso(): string {
@@ -48,4 +56,33 @@ export async function saveReshelveQueue(items: ReshelveItem[]): Promise<void> {
   } catch {
     // ignore
   }
+}
+
+export function itemFromTask(task: ReshelveTask, base: Partial<ReshelveItem> = {}): ReshelveItem {
+  const slot = task.suggestion.best.slot;
+  return {
+    id: task.id,
+    taskId: task.id,
+    bookId: task.copyId,
+    bookTitle: task.title,
+    shelfId: slot.shelfId,
+    row: slot.row,
+    bay: slot.bay,
+    returnedDate: (task.createdAt || '').slice(0, 10) || getTodayIso(),
+    reshelved: task.status !== 'pending',
+    suggestion: task.suggestion,
+    ...base
+  };
+}
+
+/** Local (AsyncStorage) queue merged with the pending tasks stored in Firestore. */
+export function mergeTasksIntoQueue(local: ReshelveItem[], tasks: ReshelveTask[]): ReshelveItem[] {
+  const pending = new Set(tasks.map((t) => t.id));
+  const known = new Set(local.map((i) => i.taskId).filter(Boolean));
+  const next = local.map((i) => (i.taskId && !i.reshelved && !pending.has(i.taskId) ? { ...i, reshelved: true } : i));
+  const added = tasks
+    .filter((t) => !known.has(t.id))
+    .sort((a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0))
+    .map((t) => itemFromTask(t));
+  return [...added, ...next];
 }

@@ -1,5 +1,5 @@
 import defaultLayout from '../../assets/data/layout.json';
-import { LayoutConfig, ShelfItem } from '../types';
+import { LayoutConfig, ShelfItem, Slot } from '../types';
 
 /**
  * Resolves an internal shelfId (e.g. "SH-CS-1") to its human-readable name
@@ -32,4 +32,9 @@ export function formatShelfAndRow(
     return `${shelfName} - Row ${row}`;
   }
   return shelfName;
+}
+
+/** "North Shelf 1 · Bay 4 · Row 2" */
+export function formatSlot(slot: Slot, layout?: LayoutConfig | null): string {
+  return `${getReadableShelfName(slot.shelfId, layout)} · Bay ${slot.bay} · Row ${slot.row}`;
 }

@@ -44,6 +44,7 @@ export const AdminShell: React.FC<AdminShellProps> = ({ onSignOut }) => {
     confirmReturn: handleConfirmReturn,
     declineReturn: handleDeclineReturn,
     markReshelved: handleMarkReshelved,
+    markReshelvedAt: handleMarkReshelvedAt,
     addBook,
     deleteBook: handleDeleteBook,
     moveBookRow: handleMoveBookRow
@@ -250,6 +251,8 @@ export const AdminShell: React.FC<AdminShellProps> = ({ onSignOut }) => {
           setHasDismissedGuideOnce(true);
         }}
         onMarkReshelved={handleMarkReshelved}
+        onMarkReshelvedAt={handleMarkReshelvedAt}
+        statusMessage={actionError}
         onGuideComplete={() => {
           setGuidedReshelveOpen(false);
           setHasDismissedGuideOnce(false);

@@ -1,37 +1,34 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { RESHELVE_STORAGE_KEY, loadReshelveQueue, saveReshelveQueue, ReshelveItem } from '../reshelveStorage';
+import { itemFromTask, mergeTasksIntoQueue, ReshelveItem } from '../reshelveStorage';
+import { ReshelveTask } from '../../../services/shelf/types';
 
-const item: ReshelveItem = {
-  id: 'R1', bookId: 'LIB1:CS01-1', bookTitle: 'T', shelfId: 'SH-CS-1', row: 2, returnedDate: '2026-12-12', reshelved: false
-};
+const task = (id: string, over: Partial<ReshelveTask> = {}): ReshelveTask => ({
+  id, copyId: `LIB1:ACC-${id}`, title: `Book ${id}`, status: 'pending', createdAt: '2026-12-12T08:00:00.000Z',
+  suggestion: { best: { slot: { shelfId: 'SH-CS-1', bay: 4, row: 2 }, rule: 'R3', score: 80, reason: 'because', free: 3 }, alternatives: [], reasons: ['because'] },
+  ...over
+});
+const item = (over: Partial<ReshelveItem>): ReshelveItem => ({ id: 'x', bookId: 'b', bookTitle: 't', shelfId: 'SH-CS-1', row: 1, returnedDate: '2026-12-12', reshelved: false, ...over });
 
-beforeEach(async () => {
-  await AsyncStorage.clear();
+describe('itemFromTask', () => {
+  it('carries slot, bay, suggestion and task id', () => {
+    expect(itemFromTask(task('RT-1'))).toMatchObject({ id: 'RT-1', taskId: 'RT-1', bookId: 'LIB1:ACC-RT-1', bookTitle: 'Book RT-1', shelfId: 'SH-CS-1', bay: 4, row: 2, reshelved: false });
+  });
 });
 
-describe('reshelveStorage', () => {
-  it('uses the existing key so queues of current users survive', () => {
-    expect(RESHELVE_STORAGE_KEY).toBe('admin_reshelve_queue_v2');
+describe('mergeTasksIntoQueue', () => {
+  it('adds pending tasks missing locally, newest first', () => {
+    const out = mergeTasksIntoQueue([], [task('RT-1'), task('RT-2', { createdAt: '2026-12-12T09:00:00.000Z' })]);
+    expect(out.map((i) => i.id)).toEqual(['RT-2', 'RT-1']);
   });
-  it('round-trips save/load', async () => {
-    await saveReshelveQueue([item]);
-    expect(await AsyncStorage.getItem('admin_reshelve_queue_v2')).toBe(JSON.stringify([item]));
-    expect(await loadReshelveQueue()).toEqual([item]);
+  it('does not duplicate a task already in the local queue', () => {
+    const local = [item({ id: 'RT-1', taskId: 'RT-1' })];
+    expect(mergeTasksIntoQueue(local, [task('RT-1')])).toHaveLength(1);
   });
-  it('returns [] when nothing is stored', async () => {
-    expect(await loadReshelveQueue()).toEqual([]);
+  it('closes a local item whose task is no longer pending (done on another device)', () => {
+    const out = mergeTasksIntoQueue([item({ id: 'RT-1', taskId: 'RT-1' })], []);
+    expect(out[0].reshelved).toBe(true);
   });
-  it('returns [] for invalid JSON', async () => {
-    await AsyncStorage.setItem('admin_reshelve_queue_v2', '{not json');
-    expect(await loadReshelveQueue()).toEqual([]);
-  });
-  it('returns [] for non-array JSON', async () => {
-    await AsyncStorage.setItem('admin_reshelve_queue_v2', '{"a":1}');
-    expect(await loadReshelveQueue()).toEqual([]);
-  });
-  it('save swallows storage errors', async () => {
-    const spy = jest.spyOn(AsyncStorage, 'setItem').mockRejectedValueOnce(new Error('full'));
-    await expect(saveReshelveQueue([item])).resolves.toBeUndefined();
-    spy.mockRestore();
+  it('leaves items without a task untouched', () => {
+    const local = [item({ id: 'old' })];
+    expect(mergeTasksIntoQueue(local, [])).toEqual(local);
   });
 });
