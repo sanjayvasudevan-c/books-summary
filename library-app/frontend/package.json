@@ -17,7 +17,8 @@
     "pretest:emulator": "COLLEGE_DOMAIN=${COLLEGE_DOMAIN:-college.edu} npm run rules:build",
     "test:rules:storage": "firebase emulators:exec --only storage --project demo-library \"jest -c jest.rules.config.js storage --forceExit\"",
     "pretest:rules:storage": "COLLEGE_DOMAIN=${COLLEGE_DOMAIN:-college.edu} npm run rules:build",
-    "seed:emulator": "GCLOUD_PROJECT=demo-library FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 python ../backend/scripts/seed_emulator.py"
+    "seed:emulator": "GCLOUD_PROJECT=demo-library FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 python ../backend/scripts/seed_emulator.py",
+    "test:import:emulator": "firebase emulators:exec --only firestore --project demo-library \"${PYTHON:-python} -m pytest -m emulator ../backend/tests -q -p no:cacheprovider\""
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
