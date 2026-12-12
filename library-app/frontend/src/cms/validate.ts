@@ -157,7 +157,7 @@ const SHAPE_KEYS = ['key', 'kind', 'required', 'max', 'min', 'options', 'minItem
 
 function shapeOf(f: FieldSpec): Record<string, unknown> {
   const o: Record<string, unknown> = {};
-  for (const k of SHAPE_KEYS) if (f[k] !== undefined) o[k] = f[k];
+  for (const k of SHAPE_KEYS) if (f[k] !== undefined && !(k === 'required' && f[k] === false)) o[k] = f[k];
   if (f.of) o.of = f.of.map(shapeOf);
   return o;
 }

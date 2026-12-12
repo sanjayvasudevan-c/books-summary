@@ -242,7 +242,6 @@
    {
     "key": "excerpt",
     "kind": "longtext",
-    "required": false,
     "max": 280
    },
    {
@@ -438,7 +437,6 @@
    {
     "key": "palette",
     "kind": "text",
-    "required": false,
     "max": 20
    },
    {
@@ -484,13 +482,11 @@
    {
     "key": "ctaId",
     "kind": "text",
-    "required": false,
     "max": 200
    },
    {
     "key": "sourceNote",
     "kind": "text",
-    "required": false,
     "max": 200
    },
    {
@@ -570,7 +566,6 @@
     {
      "key": "statUnit",
      "kind": "text",
-     "required": false,
      "max": 20
     },
     {
