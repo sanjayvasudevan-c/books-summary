@@ -16,8 +16,11 @@ function validateDomain(domain) {
   return d;
 }
 
+// __COLLEGE_DOMAIN_RE__ is the domain escaped for a rules string literal holding a regex
+// (Firestore rules strings have no endsWith, so the check is `email.matches('[^@]+@college\\.edu')`).
 function renderRules(template, domain) {
-  return template.split(PLACEHOLDER).join(domain);
+  const re = domain.replace(/\./g, '\\\\.');
+  return template.split('__COLLEGE_DOMAIN_RE__').join(re).split(PLACEHOLDER).join(domain);
 }
 
 function main(argv, env) {

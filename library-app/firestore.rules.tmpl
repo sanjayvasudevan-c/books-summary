@@ -5,11 +5,150 @@ service cloud.firestore {
     function authed() {
       return request.auth != null
         && request.auth.token.email_verified == true
-        && request.auth.token.email.lower().endsWith('@__COLLEGE_DOMAIN__');
+        && request.auth.token.email.lower().matches('[^@]+@__COLLEGE_DOMAIN_RE__');
     }
     function isAdmin() { return authed() && request.auth.token.get('role', '') == 'admin'; }
     function me() { return request.auth.uid; }
     function onlyKeys(k) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(k); }
+
+    function db() { return /databases/$(database)/documents; }
+    function validRating(d) {
+      return d.rating is int && d.rating >= 1 && d.rating <= 5
+        && d.comment is string && d.comment.size() <= 1000;
+    }
+
+    // ---- identity ----
+    match /users/{u} {
+      allow read: if isAdmin() || (authed() && u == me());
+      // The role is a custom claim; the profile doc can only ever say 'student'.
+      allow create: if authed() && u == me()
+        && request.resource.data.role == 'student'
+        && request.resource.data.email.lower() == request.auth.token.email.lower();
+      allow update: if isAdmin() || (authed() && u == me() && onlyKeys(['name', 'department']));
+      allow delete: if false;
+      match /private/{d} { allow read, write: if authed() && u == me(); }
+    }
+
+    // ---- lending ----
+    match /books/{c} {
+      allow read: if authed();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin()
+        // student return request: borrowed -> return_pending, only on a copy they hold
+        || (authed() && onlyKeys(['status'])
+            && resource.data.status == 'borrowed'
+            && request.resource.data.status == 'return_pending'
+            && exists(/databases/$(database)/documents/bookCustody/$(c))
+            && get(/databases/$(database)/documents/bookCustody/$(c)).data.uid == me())
+        // interim: reviews still live on the copy until they move to titles/{t}/reviews
+        || (authed() && onlyKeys(['ratings', 'averageRating', 'ratingsCount'])
+            && request.resource.data.ratings is list
+            && request.resource.data.ratingsCount == request.resource.data.ratings.size()
+            && request.resource.data.ratings.size() <= resource.data.get('ratings', []).size() + 1
+            && (request.resource.data.averageRating is int || request.resource.data.averageRating is float)
+            && request.resource.data.averageRating >= 0 && request.resource.data.averageRating <= 5);
+    }
+    match /bookCustody/{c} {
+      allow read: if isAdmin() || (authed() && resource.data.uid == me());
+      allow write: if isAdmin();
+    }
+    match /borrowLocks/{b} {
+      allow read: if authed();
+      allow create: if authed() && request.resource.data.studentUid == me();
+      allow update, delete: if isAdmin();
+    }
+    match /activeRequests/{r} {
+      // A missing doc may be read so the client can check a fresh random id is unused inside its transaction.
+      allow get: if isAdmin() || (authed() && (resource == null || resource.data.studentUid == me()));
+      allow list: if isAdmin() || (authed() && resource.data.studentUid == me());
+      allow create: if isAdmin() || (authed() && request.resource.data.studentUid == me()
+        && request.resource.data.status == 'pending'
+        && request.resource.data.type in ['borrow', 'return']);
+      allow update, delete: if isAdmin();
+    }
+    match /loans/{l} {
+      allow read: if isAdmin() || (authed() && resource.data.studentUid == me());
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin()
+        || (authed() && resource.data.studentUid == me() && onlyKeys(['status'])
+            && resource.data.status == 'active'
+            && request.resource.data.status == 'return_pending');
+    }
+    match /readLater/{u} { allow read, write: if authed() && u == me(); }
+
+    // ---- readable config (admin-written) ----
+    match /meta/{d}         { allow read: if authed(); allow write: if isAdmin(); }
+    match /config/{d}       { allow read: if authed(); allow write: if isAdmin(); }
+    match /availability/{d} { allow read: if authed(); allow write: if isAdmin(); }
+    match /shelves/{s}      { allow read: if authed(); allow write: if isAdmin(); }
+
+    // ---- CMS drafts: students only ever read published packs ----
+    match /titles/{t} {
+      allow read, write: if isAdmin();
+      match /reviews/{u} {
+        allow read: if authed() && (resource.data.status == 'visible' || u == me() || isAdmin());
+        allow create: if authed() && u == me() && validRating(request.resource.data)
+          && request.resource.data.status == 'visible'
+          && request.resource.data.helpfulCount == 0
+          && request.resource.data.reportCount == 0;
+        allow update: if (authed() && u == me() && validRating(request.resource.data)
+            && request.resource.data.status == resource.data.status
+            && request.resource.data.helpfulCount == resource.data.helpfulCount
+            && request.resource.data.reportCount == resource.data.reportCount)
+          || (isAdmin() && onlyKeys(['status']));
+        allow delete: if authed() && u == me();
+        match /votes/{v} {
+          allow read: if authed();
+          allow create, delete: if authed() && v == me() && u != me();
+        }
+        match /reports/{r} {
+          allow create: if authed() && r == me();
+          allow read: if isAdmin();
+        }
+      }
+    }
+    match /titleContent/{x} { allow read, write: if isAdmin(); }
+    match /topics/{x}       { allow read, write: if isAdmin(); }
+    match /clubs/{x}        { allow read, write: if isAdmin(); }
+    match /posts/{x}        { allow read, write: if isAdmin(); }
+    match /reels/{x}        { allow read, write: if isAdmin(); }
+    match /roadmaps/{x}     { allow read, write: if isAdmin(); }
+    match /weeklyIssues/{x} { allow read, write: if isAdmin(); }
+
+    // ---- shelf operations (admin) ----
+    match /reshelveTasks/{x} { allow read, create, update: if isAdmin(); allow delete: if false; }
+    match /placementRuns/{x} { allow read, create, update: if isAdmin(); allow delete: if false; }
+    match /shelfModel/{x}    { allow read, create, update: if isAdmin(); allow delete: if false; }
+    match /locationEvents/{x} { allow read, create: if isAdmin(); allow update, delete: if false; }
+
+    // ---- student-originated ----
+    match /feedback/{x} {
+      allow create: if authed() && request.resource.data.uid == me()
+        && request.resource.data.reason is string && request.resource.data.reason.size() <= 500;
+      allow read: if isAdmin();
+    }
+    match /bookRequests/{b} {
+      allow read: if authed();
+      allow create: if authed() && request.resource.data.requestedBy == me()
+        && request.resource.data.voteCount == 0 && request.resource.data.status == 'open';
+      allow update: if isAdmin() && onlyKeys(['status', 'adminNote']);
+      match /votes/{u} {
+        allow read: if authed() && u == me();
+        allow create, delete: if authed() && u == me();
+      }
+    }
+    match /userRoadmaps/{u}/items/{r} {
+      allow read, delete: if authed() && u == me();
+      allow create, update: if authed() && u == me() && request.resource.data.customStages.size() <= 5;
+    }
+
+    // ---- server-written (Admin SDK bypasses rules) ----
+    match /userStats/{u}     { allow read: if authed() && (u == me() || isAdmin()); allow write: if false; }
+    match /leaderboards/{p}  { allow read: if authed(); allow write: if false; }
+    match /usage/{x}         { allow read: if isAdmin(); allow write: if false; }
+    match /rateLimits/{x}    { allow read: if isAdmin(); allow write: if false; }
+    match /insights/{x}      { allow read: if isAdmin(); allow write: if false; }
+    match /auditLog/{x}      { allow read: if isAdmin(); allow write: if false; }
 
     // Default deny: anything not matched below is closed.
     match /{document=**} { allow read, write: if false; }

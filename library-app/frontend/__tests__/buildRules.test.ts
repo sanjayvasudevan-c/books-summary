@@ -23,13 +23,19 @@ describe('renderRules', () => {
   });
 });
 
+describe('renderRules regex placeholder', () => {
+  it('escapes dots for a rules string literal', () => {
+    expect(renderRules("matches('[^@]+@__COLLEGE_DOMAIN_RE__')", 'cit.ac.in')).toBe("matches('[^@]+@cit\\\\.ac\\\\.in')");
+  });
+});
+
 describe('CLI', () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rules-'));
   it('writes both rule files from env', () => {
     execFileSync('node', [SCRIPT, '--out', tmp], { env: { ...process.env, COLLEGE_DOMAIN: 'college.edu' } });
     for (const f of ['firestore.rules', 'storage.rules']) {
       const t = fs.readFileSync(path.join(tmp, f), 'utf8');
-      expect(t).toContain('@college.edu');
+      expect(t).toContain('@college\\\\.edu');
       expect(t).not.toContain('__COLLEGE_DOMAIN__');
     }
   });

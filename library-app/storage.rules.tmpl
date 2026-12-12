@@ -5,7 +5,7 @@ service firebase.storage {
     function authed() {
       return request.auth != null
         && request.auth.token.email_verified == true
-        && request.auth.token.email.lower().endsWith('@__COLLEGE_DOMAIN__');
+        && request.auth.token.email.lower().matches('[^@]+@__COLLEGE_DOMAIN_RE__');
     }
     function isAdmin() { return authed() && request.auth.token.get('role', '') == 'admin'; }
 
