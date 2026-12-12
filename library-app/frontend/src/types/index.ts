@@ -28,8 +28,24 @@ export interface BookReview {
   moderationStatus?: 'pending' | 'approved' | 'flagged';
 }
 
+/** Physical location of a copy (V3 fills this; V2 copies carry only the section default in shelfId/row). */
+export interface Slot {
+  shelfId: string;
+  bay: number;
+  row: number;
+}
+
 export interface Book {
-  id: string; // Primary Key barcode, e.g. LIB1:CS01-1
+  id: string; // Primary Key barcode, e.g. LIB1:ACC-19903 (legacy demo ids: LIB1:CS01-1)
+  accNo?: number;
+  titleId?: string;
+  resourceType?: 'issuable' | 'reference';
+  /** availability/{availDept} document key (slug of the title's primary department). */
+  availDept?: string;
+  department?: string;
+  callNo?: string;
+  loc?: Slot | null;
+  dataFlags?: string[];
   title: string;
   author: string;
   category: string;
