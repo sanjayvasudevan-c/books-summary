@@ -108,3 +108,7 @@ What it does: on add-book, return and reshelve the app suggests the exact shelf,
 - Tunables live in the Firestore doc `config/rules` (`loanDays`, `renewalDays`, `maxRenewals`, `reminderLeadDays`, `overdueRepeatDays`, `overdueMaxNotices`); defaults apply when it is missing.
 - Email is off until `BREVO_API_KEY` and `MAIL_SENDER` (a verified sender) are set on Cloud Run; keep the key in Secret Manager.
 - Loans approved before V11 have no `dueAt`; the server falls back to the `dueDate` display string, so they still renew and remind.
+
+## Nightly stats (V10)
+
+Scheduler job `nightly` at 02:00 IST (`0 2 * * *`, `Asia/Kolkata`, same OIDC service account) calls `POST /internal/jobs/nightly`: writes `userStats/{uid}` for every student with loans and `leaderboards/month-YYYY-MM` (opted-in students only; name, department, count and XP).

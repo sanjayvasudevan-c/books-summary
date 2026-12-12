@@ -25,3 +25,10 @@ def publish_due(_: dict = Depends(require_google_oidc), svc=Depends(get_cms_serv
 def morning(_: dict = Depends(require_google_oidc), store=Depends(get_store), notifier=Depends(get_notifier),
             now: datetime = Depends(get_now)):
     return run_morning(store, notifier, now)
+
+
+@router.post("/jobs/nightly")
+def nightly(_: dict = Depends(require_google_oidc), store=Depends(get_store), now: datetime = Depends(get_now)):
+    from app.ops.service import run_nightly_stats
+
+    return run_nightly_stats(store, now)

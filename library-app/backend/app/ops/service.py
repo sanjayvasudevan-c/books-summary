@@ -65,3 +65,28 @@ def run_morning(store, notifier: Notifier, now: datetime) -> dict:
                                             "overdueNotifyCount": int(loan.get("overdueNotifyCount", 0)) + 1}, merge=True)
         sent_over += 1
     return {"dueSoon": sent_due, "overdue": sent_over}
+
+
+def run_nightly_stats(store, now: datetime) -> dict:
+    """Writes userStats/{uid} for every student with loans, and the monthly leaderboard of opted-in students."""
+    from collections import defaultdict
+
+    from app.ops.stats import compute_stats, leaderboard
+
+    today = ist_today(now)
+    by_uid: dict[str, list[dict]] = defaultdict(list)
+    for loan in store.list("loans"):
+        if loan.get("studentUid"):
+            by_uid[loan["studentUid"]].append(loan)
+    board = []
+    for uid, loans in by_uid.items():
+        stats = compute_stats(loans, today)
+        store.set("userStats", uid, {**stats, "updatedAt": now.isoformat()})
+        prefs = store.get(f"users/{uid}/private", "prefs") or {}
+        if prefs.get("leaderboardOptIn") is True and stats["monthReturned"] > 0:
+            user = store.get("users", uid) or {}
+            board.append({"uid": uid, "name": user.get("name") or "Reader", "dept": user.get("department") or "",
+                          "count": stats["monthReturned"], "xp": stats["xp"]})
+    period = f"month-{today.strftime('%Y-%m')}"
+    store.set("leaderboards", period, {"entries": leaderboard(board), "updatedAt": now.isoformat()})
+    return {"students": len(by_uid), "leaderboardEntries": len(board)}

@@ -10,6 +10,10 @@ export const ExploreHome: React.FC = () => {
         <Text className="text-base font-bold text-slate-900">Search</Text>
         <Text className="text-xs text-slate-500 mt-1">Books by title, author, topic or call number.</Text>
       </Pressable>
+      <Pressable testID="open-dashboard" onPress={() => stack.push('dashboard')} className="p-4 rounded-2xl border border-slate-200 mb-3">
+        <Text className="text-base font-bold text-slate-900">My dashboard</Text>
+        <Text className="text-xs text-slate-500 mt-1">Level, streak, badges and top readers.</Text>
+      </Pressable>
       <Text className="text-xs text-slate-400 mt-2">Reels, roadmaps, clubs and Tech Weekly will appear here.</Text>
     </View>
   );
