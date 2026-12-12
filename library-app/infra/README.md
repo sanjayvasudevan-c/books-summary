@@ -73,3 +73,16 @@ Existing data after the rollout (no demo-data migration):
 - Students sign in with the email address they registered with; it must be verified and on the college domain.
 - The `beforeUserCreated` blocking function (`functions/`) is optional defence in depth and needs the
   Identity Platform upgrade. Rules and the API already block unverified and off-domain users on their own.
+
+## Real catalog import, packs and labels (V2)
+
+Source of truth: `data/CIT_Library_Organized.xlsx` (4,223 titles, 22,840 copies). Copy ids are `LIB1:ACC-<accNo>`; the old demo ids keep scanning until they are purged.
+
+1. Dry run (reads nothing, writes nothing): `python backend/scripts/import_catalog.py --dry-run` prints the counts it would create.
+2. Emulator: start `firebase emulators:start --only firestore,auth,storage --project demo-library`, then `FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 python backend/scripts/import_catalog.py --target emulator`. A second run writes nothing (idempotent; counters and lending state are never overwritten).
+3. Build the packs: `python backend/scripts/build_packs.py --out packs-out` writes a gzipped columnar catalog pack plus `manifest.json` (about 124 KB gz, 421 KB raw). `packs-out/` is gitignored. Add `--upload emulator --write-manifest` (with `FIREBASE_STORAGE_EMULATOR_HOST`, default 127.0.0.1:9199) to publish to the emulators; the manifest version only changes when the content does.
+4. A real project needs all of: `--target project --project <id> --confirm-project <id>` (import) or `--upload project --project <id> --confirm-project <id> --bucket <b>` (packs), plus application default credentials. Without these flags nothing can reach a real project, and production is never the default.
+5. Demo copies are kept so printed demo QR labels still work. `--purge-demo` deletes them explicitly once the new labels are in the library.
+6. Labels: Admin app, Profile tab, "Print QR labels". Pick an accession range or a department (at most 480 labels per sheet, 24 per A4 page). On web it opens the print dialog; on native it saves an HTML file to print from a desktop browser. Reprint a damaged label by entering its accession number as both ends of the range.
+7. Real Firestore needs the composite indexes in `firestore.indexes.json` (`firebase deploy --only firestore:indexes`). The emulator does not.
+8. Checks: `npm run test:import:emulator`, `npm run test:emulator` (includes the open-path read budget: cold open reads at most 10 documents), `npm run test:rules`, `npm run test:rules:storage`, `python -m pytest -q` in `backend`.
