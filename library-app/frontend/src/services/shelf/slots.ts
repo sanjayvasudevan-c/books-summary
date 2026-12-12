@@ -38,3 +38,8 @@ export function allSlotsInOrder(shelves: Record<string, ShelfGeom>): Slot[] {
   }
   return out;
 }
+
+export function inGeometry(shelves: Record<string, ShelfGeom>, s: Slot): boolean {
+  const g = shelves[s.shelfId];
+  return !!g && s.bay >= 1 && s.bay <= g.bays && s.row >= 1 && s.row <= g.rows;
+}
