@@ -11,7 +11,9 @@ import {
   where,
   runTransaction,
   writeBatch,
-  deleteField
+  deleteField,
+  Transaction,
+  DocumentSnapshot
 } from 'firebase/firestore';
 import { auth, db } from '../config/firebase';
 import { newId } from '../utils/ids';
@@ -30,6 +32,7 @@ import {
 } from '../types';
 import { generateNextBookId } from '../utils/bookId';
 import { AuthService } from './authService';
+import { invalidateAvailability } from './availabilityRepository';
 
 import mockLayout from '../../assets/data/layout.json';
 import mockCategories from '../../assets/data/categories.json';
@@ -46,6 +49,41 @@ function requireUid(): string {
 }
 
 const CUSTODY_COL = 'bookCustody';
+const AVAIL_COL = 'availability';
+const REFERENCE_ERROR = 'Reference copies cannot be borrowed.';
+
+/** Availability tracking applies to issuable copies that know their title and department doc. */
+function availKey(book: Pick<Book, 'titleId' | 'availDept' | 'resourceType'>): { dept: string; titleId: string } | null {
+  return book.titleId && book.availDept && book.resourceType !== 'reference'
+    ? { dept: book.availDept, titleId: book.titleId }
+    : null;
+}
+
+/**
+ * Writes the new on-shelf count for a title (and its back-on date when none is left) inside a transaction.
+ * The availability snapshot must have been read before any write of the transaction.
+ */
+function writeAvailability(
+  tx: Transaction,
+  key: { dept: string; titleId: string },
+  snap: DocumentSnapshot,
+  delta: 1 | -1,
+  dueIso?: string
+): void {
+  const ref = doc(db, AVAIL_COL, key.dept);
+  const data = snap.exists() ? (snap.data() as { counts?: Record<string, number>; backOn?: Record<string, string> }) : {};
+  const next = Math.max(0, (data.counts?.[key.titleId] ?? 0) + delta);
+  const earlier = data.backOn?.[key.titleId];
+  const back = next === 0 && dueIso ? (earlier && earlier < dueIso ? earlier : dueIso) : null;
+  if (snap.exists()) {
+    tx.update(ref, {
+      [`counts.${key.titleId}`]: next,
+      [`backOn.${key.titleId}`]: back ?? deleteField()
+    });
+  } else {
+    tx.set(ref, { counts: { [key.titleId]: next }, backOn: back ? { [key.titleId]: back } : {} });
+  }
+}
 
 /** bookCustody/{copyId}: who holds the copy and its loan history. Admin-read (plus the borrower). */
 interface CustodyDoc {
@@ -369,6 +407,7 @@ export class FirestoreLendingRepository implements ILendingRepository {
         throw new Error('Book copy no longer exists in catalog.');
       }
       const liveBook = bookSnap.data() as Book;
+      if (liveBook.resourceType === 'reference') throw new Error(REFERENCE_ERROR);
       if (liveBook.status !== 'on_shelf') {
         throw new Error('This copy is currently checked out or awaiting return verification.');
       }
@@ -415,6 +454,7 @@ export class FirestoreLendingRepository implements ILendingRepository {
 
   async approveBorrowRequest(requestId: string): Promise<StudentLoan | null> {
     const reqRef = doc(db, REQUESTS_COL, requestId);
+    let touchedDept: string | null = null;
 
     const loan = await runTransaction(db, async (tx) => {
       const reqSnap = await tx.get(reqRef);
@@ -430,9 +470,12 @@ export class FirestoreLendingRepository implements ILendingRepository {
       }
 
       const bookData = bookSnap.data() as Book;
+      if (bookData.resourceType === 'reference') throw new Error(REFERENCE_ERROR);
       if (bookData.status !== 'on_shelf') {
         throw new Error('Cannot approve: copy is no longer available on the shelf.');
       }
+      const avail = availKey(bookData);
+      const availSnap = avail ? await tx.get(doc(db, AVAIL_COL, avail.dept)) : null;
 
       const issueDate = new Date();
       const dueDate = new Date();
@@ -507,9 +550,14 @@ export class FirestoreLendingRepository implements ILendingRepository {
 
       tx.set(doc(db, LOANS_COL, loanId), newLoan);
       tx.delete(doc(db, LOCKS_COL, req.bookId));
+      if (avail && availSnap) {
+        writeAvailability(tx, avail, availSnap, -1, dueDate.toISOString().split('T')[0]);
+        touchedDept = avail.dept;
+      }
       return newLoan;
     });
 
+    if (touchedDept) invalidateAvailability(touchedDept);
     return loan;
   }
 
@@ -578,6 +626,7 @@ export class FirestoreLendingRepository implements ILendingRepository {
     const reqRef = doc(db, REQUESTS_COL, requestId);
     const approver = adminName || AuthService.getCurrentUser()?.name || 'Circulation Desk';
     const today = new Date().toISOString().split('T')[0];
+    let touchedDept: string | null = null;
 
     const result = await runTransaction(db, async (tx) => {
       const reqSnap = await tx.get(reqRef);
@@ -588,6 +637,8 @@ export class FirestoreLendingRepository implements ILendingRepository {
 
       const bookRef = doc(db, BOOKS_COL, req.bookId);
       const bookSnap = await tx.get(bookRef);
+      const avail = bookSnap.exists() ? availKey(bookSnap.data() as Book) : null;
+      const availSnap = avail ? await tx.get(doc(db, AVAIL_COL, avail.dept)) : null;
 
       const loanRef = req.loanId ? doc(db, LOANS_COL, req.loanId) : null;
       const loanSnap = loanRef ? await tx.get(loanRef) : null;
@@ -635,9 +686,14 @@ export class FirestoreLendingRepository implements ILendingRepository {
       }
 
       tx.update(reqRef, { status: 'approved' });
+      if (avail && availSnap) {
+        writeAvailability(tx, avail, availSnap, 1);
+        touchedDept = avail.dept;
+      }
       return true;
     });
 
+    if (touchedDept) invalidateAvailability(touchedDept);
     return result;
   }
 

@@ -153,3 +153,18 @@ export async function adminCount(col: string): Promise<number> {
   } while (token);
   return n;
 }
+
+/** Wipes every Firestore document in the emulator (project demo-library). */
+export function clearFirestore(): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const req = http.request(
+      { host: '127.0.0.1', port: 8080, method: 'DELETE', path: '/emulator/v1/projects/demo-library/databases/(default)/documents' },
+      (res) => {
+        res.resume();
+        res.on('end', () => (res.statusCode && res.statusCode < 300 ? resolve() : reject(new Error(`clear failed ${res.statusCode}`))));
+      }
+    );
+    req.on('error', reject);
+    req.end();
+  });
+}

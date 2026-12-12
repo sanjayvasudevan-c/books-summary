@@ -108,6 +108,9 @@ class LocalLendingRepository implements ILendingRepository {
     if (!liveBook) {
       throw new Error('Book copy no longer exists in catalog.');
     }
+    if (liveBook.resourceType === 'reference') {
+      throw new Error('Reference copies cannot be borrowed.');
+    }
     if (liveBook.status !== 'on_shelf') {
       throw new Error('This copy is currently checked out or awaiting return verification.');
     }
