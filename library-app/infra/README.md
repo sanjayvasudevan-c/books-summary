@@ -108,3 +108,10 @@ What it does: on add-book, return and reshelve the app suggests the exact shelf,
 - Tunables live in the Firestore doc `config/rules` (`loanDays`, `renewalDays`, `maxRenewals`, `reminderLeadDays`, `overdueRepeatDays`, `overdueMaxNotices`); defaults apply when it is missing.
 - Email is off until `BREVO_API_KEY` and `MAIL_SENDER` (a verified sender) are set on Cloud Run; keep the key in Secret Manager.
 - Loans approved before V11 have no `dueAt`; the server falls back to the `dueDate` display string, so they still renew and remind.
+
+## Push notifications (V11, client)
+
+Remote push does not work in Expo Go. Steps for the owner:
+1. `eas login`, then `eas init` in `frontend/` (creates the EAS project and adds `extra.eas.projectId` to the app config; until then the app skips registration with status `no_project_id`).
+2. Android: add Firebase `google-services.json` for FCM and upload the FCM key to EAS credentials. iOS needs an Apple Developer account.
+3. `eas build --profile development --platform android`, install it on a phone, sign in as a student and allow notifications. The token is saved on `users/{uid}.pushTokens` (max 5).

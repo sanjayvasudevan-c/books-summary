@@ -44,5 +44,5 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       backgroundColor: '#0f172a'
     }
   },
-  plugins: ['expo-asset']
+  plugins: ['expo-asset', 'expo-notifications']
 } as ExpoConfig); // cast: legacy top-level `splash` is kept verbatim from app.json

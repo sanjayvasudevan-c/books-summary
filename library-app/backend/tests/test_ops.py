@@ -182,3 +182,15 @@ def test_morning_endpoint_needs_scheduler(api, monkeypatch):
     assert c.post("/internal/jobs/morning", headers=H).status_code == 200
     monkeypatch.setattr(auth_mod, "verify_google_oidc", lambda t, a: {"email": "evil@x", "email_verified": True})
     assert c.post("/internal/jobs/morning", headers=H).status_code == 403
+
+
+def test_dead_push_tokens_are_pruned():
+    s = MemoryStore()
+    s.set("users", "u1", {"pushTokens": ["good", "dead"]})
+
+    def handler(req: httpx.Request):
+        return httpx.Response(200, json={"data": [{"status": "ok"}, {"status": "error", "details": {"error": "DeviceNotRegistered"}}]})
+
+    n = StoreNotifier(s, lambda: "2026-12-12T04:00:00+00:00", "", "", httpx.Client(transport=httpx.MockTransport(handler)))
+    n.send("u1", "due_soon", "t", "b", "L1", False)
+    assert s.get("users", "u1")["pushTokens"] == ["good"]

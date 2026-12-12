@@ -31,14 +31,21 @@ class StoreNotifier:
         prefs = user.get("notificationPrefs") or {}
         tokens = [t for t in user.get("pushTokens", []) if isinstance(t, str)]
         if tokens and prefs.get("push", True):
-            self._push(tokens, title, body)
+            self._push(uid, user, tokens, title, body)
         if email and user.get("email") and prefs.get("email", True) and self.brevo_key:
             self._email(nid, user["email"], title, body, loan_id, at)
 
-    def _push(self, tokens, title, body):
+    def _push(self, uid, user, tokens, title, body):
+        sent = tokens[:100]
         try:
-            r = self.http.post(EXPO_URL, json=[{"to": t, "title": title, "body": body} for t in tokens[:100]])
+            r = self.http.post(EXPO_URL, json=[{"to": t, "title": title, "body": body} for t in sent])
             r.raise_for_status()
+            dead = {
+                t for t, res in zip(sent, (r.json() or {}).get("data", []))
+                if isinstance(res, dict) and (res.get("details") or {}).get("error") == "DeviceNotRegistered"
+            }
+            if dead:
+                self.store.set("users", uid, {"pushTokens": [t for t in user.get("pushTokens", []) if t not in dead]}, merge=True)
         except Exception as exc:  # delivery is best effort; the in-app notice already exists
             log.warning("push failed: %s", type(exc).__name__)
 

@@ -91,6 +91,13 @@ describe('users', () => {
     await assertFails(set('alice', `users/${UID.bob}`, profile(UID.bob)));
     await assertFails(set('alice', `users/${UID.alice}`, profile(UID.alice, { email: 'bob@college.edu' })));
   });
+  it('student can save push tokens and notification prefs, at most 5 tokens, nothing else', async () => {
+    await put(`users/${UID.alice}`, profile(UID.alice));
+    await assertSucceeds(upd('alice', `users/${UID.alice}`, { pushTokens: ['ExponentPushToken[a]'], notificationPrefs: { push: false, email: true } }));
+    await assertFails(upd('alice', `users/${UID.alice}`, { pushTokens: ['1', '2', '3', '4', '5', '6'] }));
+    await assertFails(upd('alice', `users/${UID.alice}`, { pushTokens: ['x'], role: 'admin' }));
+    await assertFails(upd('bob', `users/${UID.alice}`, { pushTokens: ['x'] }));
+  });
   it('student can update own name and department', async () => {
     await put(`users/${UID.alice}`, profile(UID.alice));
     await assertSucceeds(upd('alice', `users/${UID.alice}`, { name: 'New', department: 'ECE' }));

@@ -11,6 +11,7 @@ import { ProfileScreen } from './ProfileScreen';
 import { BookDetailModal } from '../components/BookDetailModal';
 import { NotificationsScreen } from '../features/notifications/NotificationsScreen';
 import { useNotifications } from '../hooks/useNotifications';
+import { registerPushForCurrentUser } from '../services/pushRuntime';
 import { ExploreStack } from '../features/explore/ExploreStack';
 import { LibraryApiService } from '../services/api';
 import { catalogToBooks } from '../services/catalogRepository';
@@ -48,6 +49,11 @@ export const StudentMapScreen: React.FC<StudentMapScreenProps> = ({ onSwitchToAd
 
   useEffect(() => {
     LibraryApiService.getLayout().then(setLayout);
+  }, []);
+
+  // Reminders by push need an EAS development build; in Expo Go, on web or on a simulator this is a no-op.
+  useEffect(() => {
+    registerPushForCurrentUser().catch(() => undefined);
   }, []);
 
   // One row per title from the catalog pack (librarian search), with real copy totals per bay.
