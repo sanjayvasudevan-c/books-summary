@@ -4,9 +4,11 @@ import { Auth, getAuth, initializeAuth, connectAuthEmulator, Persistence } from 
 import { Firestore, getFirestore, initializeFirestore, connectFirestoreEmulator } from 'firebase/firestore';
 import { Analytics, getAnalytics, isSupported } from 'firebase/analytics';
 import { APP_CONFIG } from './env';
+import { FirebaseEnvValues, FirebaseWebConfig, hasMixedProject, resolveFirebaseConfig } from './firebaseEnv';
 
-// Exact Firebase configuration imported from root fbconfig.txt
-export const firebaseConfig = {
+// Firebase web config: EXPO_PUBLIC_FIREBASE_* values from .env win; anything unset falls back to
+// the project the app shipped with (library-5f8b2). See frontend/.env.example and docs/handoff/FIREBASE.md.
+const SHIPPED_FIREBASE_CONFIG: FirebaseWebConfig = {
   apiKey: "AIzaSyBadvR3ChdJ0M1xd6HB7VaIwAXvaBVKAO8",
   authDomain: "library-5f8b2.firebaseapp.com",
   projectId: "library-5f8b2",
@@ -15,6 +17,25 @@ export const firebaseConfig = {
   appId: "1:82765761555:web:c613465c46d21c5822c3e6",
   measurementId: "G-V44ZK1WGRQ"
 };
+
+// Literal reads only: Expo inlines EXPO_PUBLIC_* at build time.
+const FIREBASE_ENV: FirebaseEnvValues = {
+  apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID,
+  measurementId: process.env.EXPO_PUBLIC_FIREBASE_MEASUREMENT_ID
+};
+
+if (hasMixedProject(FIREBASE_ENV, SHIPPED_FIREBASE_CONFIG)) {
+  console.error(
+    'EXPO_PUBLIC_FIREBASE_PROJECT_ID points at another project but its API key, app id or sender id is missing; set all of them from the Firebase console.'
+  );
+}
+
+export const firebaseConfig: FirebaseWebConfig = resolveFirebaseConfig(FIREBASE_ENV, SHIPPED_FIREBASE_CONFIG);
 
 const app: FirebaseApp =
   getApps().length > 0
