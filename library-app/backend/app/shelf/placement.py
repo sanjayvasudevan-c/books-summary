@@ -9,6 +9,9 @@ from app.shelf.callno import call_key, call_number
 from app.shelf.config import ShelfCfg, ShelfConfig
 
 
+GAP_LOOKAHEAD = 30
+
+
 @dataclass
 class PlacedCopy:
     acc_no: int
@@ -121,6 +124,19 @@ def _section(copy, title, cfg: ShelfConfig, medians: dict, bulk: bool):
     return shelves[0], flags
 
 
+def call_ranges_for(items, shelf_order: dict) -> list:
+    """Per (shelf, bay) first and last valid call number (number part only), ordered by shelf order then bay."""
+    ranges: dict = {}
+    for shelf_id, bay, call_no in items:
+        k = call_key(call_no)
+        if k is None:
+            continue
+        lo, hi = ranges.get((shelf_id, bay), (None, None))
+        ranges[(shelf_id, bay)] = (min(lo, (k, call_no)) if lo else (k, call_no), max(hi, (k, call_no)) if hi else (k, call_no))
+    return [{"shelfId": s, "bay": b, "from": lo[1].split(" ")[0], "to": hi[1].split(" ")[0]}
+            for (s, b), (lo, hi) in sorted(ranges.items(), key=lambda kv: (shelf_order[kv[0][0]], kv[0][1]))]
+
+
 def plan_placement(copies: list, titles: dict, cfg: ShelfConfig) -> PlacementPlan:
     copies = sorted(copies, key=lambda c: int(c["accNo"]))
     medians = _medians(copies, titles, cfg)
@@ -163,8 +179,19 @@ def plan_placement(copies: list, titles: dict, cfg: ShelfConfig) -> PlacementPla
 
     for shelf in cfg.shelves:
         failed = False
-        for u in sorted((x for x in units if x.section == shelf.shelf_id), key=lambda x: x.sort_key):
-            if failed or not place(u, shelf.shelf_id, target[shelf.shelf_id], set()):
+        t = target[shelf.shelf_id]
+        f = fillers[shelf.shelf_id]
+        pending = sorted((x for x in units if x.section == shelf.shelf_id), key=lambda x: x.sort_key)
+        while pending:
+            u = pending.pop(0)
+            if not failed:
+                room = t - f.placed[f.cur] if f.cur < f.n else 0
+                if len(u.copies) > room and room > 0:
+                    # close the gap in the current slot with the nearest following units that fit (local reorder only)
+                    for v in [x for x in pending[:GAP_LOOKAHEAD]]:
+                        if len(v.copies) <= t - f.placed[f.cur] and place(v, shelf.shelf_id, t, set()):
+                            pending.remove(v)
+            if failed or not place(u, shelf.shelf_id, t, set()):
                 failed = True
                 spill.append(u)
 
@@ -213,15 +240,7 @@ def plan_placement(copies: list, titles: dict, cfg: ShelfConfig) -> PlacementPla
                                    c.get("callNo"), shelf_id, idx // shelf.rows + 1, idx % shelf.rows + 1, "seed", sorted(f)))
     rows.sort(key=lambda r: r.acc_no)
 
-    ranges: dict = {}
-    for r in rows:
-        k = call_key(r.call_no)
-        if k is None:
-            continue
-        lo, hi = ranges.get((r.shelf_id, r.bay), (None, None))
-        ranges[(r.shelf_id, r.bay)] = (min(lo, (k, r.call_no)) if lo else (k, r.call_no), max(hi, (k, r.call_no)) if hi else (k, r.call_no))
-    call_ranges = [{"shelfId": s, "bay": b, "from": lo[1].split(" ")[0], "to": hi[1].split(" ")[0]}
-                   for (s, b), (lo, hi) in sorted(ranges.items(), key=lambda kv: (shelf_order[kv[0][0]], kv[0][1]))]
+    call_ranges = call_ranges_for(((r.shelf_id, r.bay, r.call_no) for r in rows), shelf_order)
 
     summary = {}
     for s in cfg.shelves:

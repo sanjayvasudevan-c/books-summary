@@ -151,3 +151,10 @@ def test_every_copy_lands_exactly_once():
     copies, titles = build([(f"T{i}", f"{100 + i}", "AAA" if i % 2 else "BBB", 1 + i % 5, "issuable") for i in range(25)])
     plan = plan_placement(copies, titles, mk_cfg())
     assert sorted(r.copy_id for r in plan.rows) == sorted(c["id"] for c in copies)
+
+
+def test_gap_in_a_slot_is_filled_by_a_following_small_unit_without_splitting_titles():
+    copies, titles = build([("A", "100", "AAA", 3, "issuable"), ("B", "200", "AAA", 3, "issuable"), ("C", "300", "AAA", 1, "issuable")])
+    plan = plan_placement(copies, titles, mk_cfg())
+    slots = {t: {(r.bay, r.row) for r in rows} for t, rows in by_title(plan).items()}
+    assert slots == {"A": {(1, 1)}, "C": {(1, 1)}, "B": {(1, 2)}}
