@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "geometry": {
+    "defaults": {
+      "bays": 17,
+      "rows": 7,
+      "slotCapacity": 35
+    },
+    "shelves": [
+      {
+        "shelfId": "SH-CS-1",
+        "label": "North Shelf 1",
+        "order": 1,
+        "mapItemId": "SH-CS-1",
+        "zoneDepts": [
+          "CSE"
+        ]
+      },
+      {
+        "shelfId": "SH-CS-2",
+        "label": "North Shelf 2",
+        "order": 2,
+        "mapItemId": "SH-CS-2",
+        "zoneDepts": [
+          "CSE",
+          "AI-DS",
+          "CSBS"
+        ]
+      },
+      {
+        "shelfId": "SH-EC-1",
+        "label": "North Shelf 3",
+        "order": 3,
+        "mapItemId": "SH-EC-1",
+        "zoneDepts": [
+          "ECE",
+          "BME"
+        ]
+      },
+      {
+        "shelfId": "SH-ME-1",
+        "label": "North Shelf 4",
+        "order": 4,
+        "mapItemId": "SH-ME-1",
+        "zoneDepts": [
+          "MECH",
+          "MCTR",
+          "MAINTENANCE"
+        ]
+      },
+      {
+        "shelfId": "SH-PH-1",
+        "label": "North Shelf 5",
+        "order": 5,
+        "mapItemId": "SH-PH-1",
+        "zoneDepts": [
+          "EEE"
+        ]
+      },
+      {
+        "shelfId": "SH-CE-1",
+        "label": "North Shelf 6",
+        "order": 6,
+        "mapItemId": "SH-CE-1",
+        "zoneDepts": [
+          "CIVIL",
+          "GARDEN",
+          "MATHS",
+          "PHYSICS",
+          "CHEMISTRY",
+          "S&H"
+        ]
+      },
+      {
+        "shelfId": "SH-REF-1",
+        "label": "North Shelf 7",
+        "order": 7,
+        "mapItemId": "SH-REF-1",
+        "zoneDepts": [
+          "GENERAL",
+          "MANAGEMENT",
+          "ENGLISH"
+        ]
+      }
+    ]
+  },
+  "rules": {
+    "deptDefault": {
+      "CSE": [
+        "SH-CS-1",
+        "SH-CS-2"
+      ],
+      "AI-DS": [
+        "SH-CS-2"
+      ],
+      "CSBS": [
+        "SH-CS-2"
+      ],
+      "ECE": [
+        "SH-EC-1"
+      ],
+      "BME": [
+        "SH-EC-1"
+      ],
+      "MECH": [
+        "SH-ME-1"
+      ],
+      "MCTR": [
+        "SH-ME-1"
+      ],
+      "MAINTENANCE": [
+        "SH-ME-1"
+      ],
+      "EEE": [
+        "SH-PH-1"
+      ],
+      "CIVIL": [
+        "SH-CE-1"
+      ],
+      "GARDEN": [
+        "SH-CE-1"
+      ],
+      "MATHS": [
+        "SH-CE-1"
+      ],
+      "PHYSICS": [
+        "SH-CE-1"
+      ],
+      "CHEMISTRY": [
+        "SH-CE-1"
+      ],
+      "S&H": [
+        "SH-CE-1"
+      ],
+      "GENERAL": [
+        "SH-REF-1"
+      ],
+      "MANAGEMENT": [
+        "SH-REF-1"
+      ],
+      "ENGLISH": [
+        "SH-REF-1"
+      ]
+    },
+    "referencePolicy": "ref_shelf",
+    "referenceShelf": "SH-REF-1",
+    "referenceRow": 1,
+    "fillTarget": 0.8,
+    "nearFull": 0.9,
+    "bulkCopyThreshold": 40,
+    "textbookBank": {
+      "enabled": false,
+      "shelfId": null
+    }
+  },
+  "_note": "DEFAULT geometry (17 bays x 7 rows x 35 copies) and department table are design assumptions awaiting owner confirmation. Edit and re-run backend/scripts/seed_placement.py."
+}
