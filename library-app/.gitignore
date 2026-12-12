@@ -137,3 +137,4 @@ Screenshot*.png
 
 # V2 generated catalog packs (never commit)
 /packs-out/
+/placement-out/
