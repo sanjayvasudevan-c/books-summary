@@ -27,3 +27,7 @@ def upload_pack(bucket_obj, bucket_name: str, name: str, v: int, blob, emulator_
     obj.metadata = {"firebaseStorageDownloadTokens": download_token(blob.sha256)}
     obj.upload_from_string(blob.gz, content_type="application/json")
     return public_url(bucket_name, name, v, blob.sha256, emulator_host)
+
+
+def download_pack(bucket_obj, name: str, v: int) -> bytes:
+    return bucket_obj.blob(object_name(name, v)).download_as_bytes()

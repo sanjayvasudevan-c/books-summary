@@ -30,3 +30,8 @@ def next_manifest(prev: dict | None, name: str, blob: PackBlob, url: str, now: s
     packs[name] = {"v": (cur["v"] if cur else 0) + 1, "url": url, "sha256": blob.sha256,
                    "bytes": blob.bytes, "rows": blob.rows, "publishedAt": now}
     return {**(prev or {}), "packs": packs}
+
+
+def history_entry(v: int, url: str, blob: PackBlob, now: str) -> dict:
+    return {"v": v, "url": url, "sha256": blob.sha256, "bytes": blob.bytes, "rows": blob.rows,
+            "gz": len(blob.gz), "publishedAt": now}

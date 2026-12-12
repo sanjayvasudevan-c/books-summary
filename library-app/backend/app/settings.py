@@ -13,6 +13,8 @@ class Settings(BaseSettings):
     gcp_project: str = ""
     scheduler_sa_email: str = ""
     internal_audience: str = ""
+    # Cloud Storage bucket for packs (empty = not configured; the emulator host selects the Storage emulator).
+    packs_bucket: str = ""
 
 
 @lru_cache
