@@ -1,8 +1,9 @@
 import { Platform } from 'react-native';
 import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
-import { Auth, getAuth, initializeAuth, Persistence } from 'firebase/auth';
-import { Firestore, getFirestore, initializeFirestore } from 'firebase/firestore';
+import { Auth, getAuth, initializeAuth, connectAuthEmulator, Persistence } from 'firebase/auth';
+import { Firestore, getFirestore, initializeFirestore, connectFirestoreEmulator } from 'firebase/firestore';
 import { Analytics, getAnalytics, isSupported } from 'firebase/analytics';
+import { APP_CONFIG } from './env';
 
 // Exact Firebase configuration imported from root fbconfig.txt
 export const firebaseConfig = {
@@ -15,7 +16,10 @@ export const firebaseConfig = {
   measurementId: "G-V44ZK1WGRQ"
 };
 
-const app: FirebaseApp = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
+const app: FirebaseApp =
+  getApps().length > 0
+    ? getApp()
+    : initializeApp(APP_CONFIG.USE_EMULATORS ? { ...firebaseConfig, projectId: 'demo-library' } : firebaseConfig);
 
 // Cross-platform Auth initialization (AsyncStorage on Expo Go / Native, local persistence on Web)
 let authInstance: Auth;
@@ -49,9 +53,19 @@ try {
   dbInstance = getFirestore(app);
 }
 
-// Web-only Analytics initialization (safe no-op on Android/iOS native)
+// Local Firebase emulators (dev/test only; no change when EXPO_PUBLIC_USE_EMULATORS is not 'true')
+if (APP_CONFIG.USE_EMULATORS) {
+  try {
+    connectFirestoreEmulator(dbInstance, '127.0.0.1', 8080);
+    connectAuthEmulator(authInstance, 'http://127.0.0.1:9099', { disableWarnings: true });
+  } catch (err) {
+    console.warn('Firebase emulator already connected or unavailable:', err);
+  }
+}
+
+// Web-only Analytics initialization (safe no-op on Android/iOS native); skipped with emulators
 export const analyticsPromise: Promise<Analytics | null> =
-  Platform.OS === 'web'
+  Platform.OS === 'web' && !APP_CONFIG.USE_EMULATORS
     ? isSupported()
         .then((supported) => (supported ? getAnalytics(app) : null))
         .catch(() => null)
