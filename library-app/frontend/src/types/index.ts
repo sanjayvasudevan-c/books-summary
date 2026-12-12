@@ -44,7 +44,8 @@ export interface Book {
   availDept?: string;
   department?: string;
   callNo?: string;
-  loc?: Slot | null;
+  loc?: (Slot & { confirmedAt?: string; confirmedBy?: string; source?: 'seed' | 'suggest' | 'override' | 'audit' | 'manual' }) | null;
+  lastSeenAt?: string;
   dataFlags?: string[];
   title: string;
   author: string;
