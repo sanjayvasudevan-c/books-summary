@@ -1,7 +1,8 @@
 import { Slot } from '../../types';
+import { callKey, callNumber, compareCall, normalizeCallNo } from './callNo';
 import { reasonFor, FULL_SUFFIX, ReasonData } from './reasons';
 import { allSlotsInOrder, compareSlots, inGeometry, parseSlotKey, sameSlot, slotFree, slotKey } from './slots';
-import { AllocCtx, AllocInput, Candidate, RuleId, ShelfGeom, Suggestion } from './types';
+import { AllocCtx, AllocInput, Candidate, RuleId, ShelfGeom, ShelfRules, Suggestion } from './types';
 
 export class NoFreeSpaceError extends Error {
   constructor(message = 'No free shelf space; add bays in Shelf Setup') {
@@ -79,9 +80,105 @@ function generate(input: AllocInput, ctx: AllocCtx): Raw[] {
   return out;
 }
 
+/** (integer, fraction) comparison that ignores the cutter tail, so range edges are inclusive. */
+function cmpNum(a: string, b: string): number {
+  const ka = callKey(a);
+  const kb = callKey(b);
+  if (!ka || !kb) return 0;
+  return ka[0] - kb[0] || (ka[1] < kb[1] ? -1 : ka[1] > kb[1] ? 1 : 0);
+}
+
+function firstFreeIn(shelves: Record<string, ShelfGeom>, shelfId: string, bay?: number): Slot | null {
+  const g = shelves[shelfId];
+  if (!g) return null;
+  for (let b = bay ?? 1; b <= (bay ?? g.bays); b++) {
+    for (let row = 1; row <= g.rows; row++) if (slotFree(shelves, { shelfId, bay: b, row }) > 0) return { shelfId, bay: b, row };
+  }
+  return null;
+}
+
+function rangeCandidate(input: AllocInput, ctx: AllocCtx): Raw | null {
+  const { clean } = normalizeCallNo(input.callNoClean);
+  const n = callNumber(callKey(clean) ? clean : null);
+  if (!clean || n === null) return null;
+  const cmp = compareSlots(ctx.shelves);
+  let best: { r: ShelfRules['callRanges'][number]; width: number } | null = null;
+  for (const r of ctx.rules.callRanges) {
+    const lo = callNumber(r.from);
+    const hi = callNumber(r.to);
+    if (lo === null || hi === null || !inGeometry(ctx.shelves, { shelfId: r.shelfId, bay: r.bay, row: 1 })) continue;
+    if (cmpNum(r.from, clean) > 0 || cmpNum(clean, r.to) > 0) continue;
+    const width = hi - lo;
+    if (!best || width < best.width || (width === best.width && cmp({ shelfId: r.shelfId, bay: r.bay, row: 1 }, { shelfId: best.r.shelfId, bay: best.r.bay, row: 1 }) < 0)) best = { r, width };
+  }
+  if (!best) return null;
+  const { r, width } = best;
+  const rows = ctx.shelves[r.shelfId].rows;
+  const frac = width > 0 ? Math.min(1, Math.max(0, (n - callNumber(r.from)!) / width)) : 0;
+  const row = Math.min(rows, 1 + Math.floor(frac * rows));
+  return { slot: { shelfId: r.shelfId, bay: r.bay, row }, rule: 'R4', base: BASE.R4, data: { callNo: clean, rangeFrom: r.from, rangeTo: r.to, bay: r.bay } };
+}
+
+function neighbourCandidate(input: AllocInput, ctx: AllocCtx): Raw | null {
+  const { clean } = normalizeCallNo(input.callNoClean);
+  const n = callNumber(clean);
+  if (!clean || n === null) return null;
+  const usable = ctx.neighbours
+    .filter((x) => callNumber(x.callNoClean) !== null && inGeometry(ctx.shelves, x.slot))
+    .map((x) => ({ x, d: Math.abs(callNumber(x.callNoClean)! - n) }))
+    .sort((a, b) => a.d - b.d || compareCall(a.x.callNoClean, b.x.callNoClean))
+    .slice(0, 5);
+  if (usable.length === 0) return null;
+  const near = usable.slice(0, 2).map((u) => u.x);
+  const counts = new Map<string, number>();
+  near.forEach((x) => counts.set(slotKey(x.slot), (counts.get(slotKey(x.slot)) ?? 0) + 1));
+  let pick = near[0];
+  for (const x of near) if ((counts.get(slotKey(x.slot)) ?? 0) > (counts.get(slotKey(pick.slot)) ?? 0)) pick = x;
+  const named = [...near].sort((a, b) => compareCall(a.callNoClean, b.callNoClean));
+  return { slot: pick.slot, rule: 'R5', base: BASE.R5, data: { neighbours: named.map((x) => ({ callNoClean: x.callNoClean, title: x.title })) } };
+}
+
+function learnedCandidate(input: AllocInput, ctx: AllocCtx): Raw | null {
+  const dept = input.primaryDept?.trim();
+  const model = dept ? ctx.deptModel[dept.toUpperCase()] : undefined;
+  if (!dept || !model) return null;
+  const cmp = compareSlots(ctx.shelves);
+  let total = 0;
+  let top: { slot: Slot; n: number } | null = null;
+  for (const k of Object.keys(model).sort()) {
+    const m = /^(.+):B(\d+)$/.exec(k);
+    const n = model[k];
+    if (!m || !(n > 0)) continue;
+    const slot = { shelfId: m[1], bay: parseInt(m[2], 10), row: 1 };
+    if (!inGeometry(ctx.shelves, slot)) continue;
+    total += n;
+    if (!top || n > top.n || (n === top.n && cmp(slot, top.slot) < 0)) top = { slot, n };
+  }
+  if (!top || total === 0) return null;
+  let rowPick: { row: number; free: number } | null = null;
+  for (let row = 1; row <= ctx.shelves[top.slot.shelfId].rows; row++) {
+    const free = slotFree(ctx.shelves, { ...top.slot, row });
+    if (free > 0 && (!rowPick || free > rowPick.free)) rowPick = { row, free };
+  }
+  if (!rowPick) return null;
+  const share = top.n / total;
+  return { slot: { ...top.slot, row: rowPick.row }, rule: 'R6', base: BASE.R6 * share, data: { dept, share, bay: top.slot.bay } };
+}
+
+function defaultCandidate(input: AllocInput, ctx: AllocCtx): Raw | null {
+  const dept = input.primaryDept?.trim();
+  const listed = dept ? ctx.rules.deptDefault[dept.toUpperCase()] : undefined;
+  const shelfIds = listed && listed.length ? listed : input.hintShelfId ? [input.hintShelfId] : [];
+  for (const id of shelfIds) {
+    const slot = firstFreeIn(ctx.shelves, id);
+    if (slot) return { slot, rule: 'R7', base: BASE.R7, data: listed && dept ? { dept } : { shelfLabel: ctx.shelves[id].label } };
+  }
+  return null;
+}
+
 /** R4-R7 (call ranges, neighbours, learned department, department default). */
-function generateCallAndDept(_input: AllocInput, _ctx: AllocCtx): Raw[] {
-  return [];
+function generateCallAndDept(input: AllocInput, ctx: AllocCtx): Raw[] {
+  return [rangeCandidate(input, ctx), neighbourCandidate(input, ctx), learnedCandidate(input, ctx), defaultCandidate(input, ctx)].filter((x): x is Raw => !!x);
 }
 
 function refFilter(ctx: AllocCtx): Filter {
@@ -157,7 +254,7 @@ export function suggest(input: AllocInput, ctx: AllocCtx): Suggestion {
     const lead = real[0] ?? list[0];
     const agree = real.length > 0 ? real.length - 1 : 0;
     const fill = fillOf(shelves, lead.slot);
-    const score = lead.base + 5 * agree - (fill > rules.nearFull ? 15 : 0);
+    const score = Math.round((lead.base + 5 * agree - (fill > rules.nearFull ? 15 : 0)) * 100) / 100;
     scored.push({ slot: lead.slot, rule: lead.rule, score, reason: lead.reason, free: slotFree(shelves, lead.slot) });
     agreeing.set(k, real.slice(1).map((c) => c.reason));
   }

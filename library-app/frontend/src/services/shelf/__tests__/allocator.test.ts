@@ -134,3 +134,109 @@ describe('output shape', () => {
     expect(r.best.reason).toBe('Nearest free space');
   });
 });
+
+describe('R4 call-number range', () => {
+  const range = [{ shelfId: 'A', bay: 3, from: '004', to: '005.99' }];
+  const ctx = (extra: object = {}) => mkCtx({ rules: baseRules({ callRanges: range }), ...extra });
+  it('R4 matches a call number inside a range and interpolates the row', () => {
+    const at = (c: string) => suggest(mkInput({ callNoClean: c }), ctx());
+    expect(key(at('004'))).toBe('A:B3:R1');
+    expect(key(at('005.99'))).toBe('A:B3:R3');
+    expect(key(at('004.995'))).toBe('A:B3:R2');
+    expect(at('005.13').best.reason).toBe('Call no 005.13 is in range 004-005.99 (Bay 3)');
+    expect(at('005.13').best.rule).toBe('R4');
+  });
+  it('R4 range edges are inclusive even with a cutter tail', () => {
+    expect(suggest(mkInput({ callNoClean: '005.99 XYZ' }), ctx()).best.rule).toBe('R4');
+    expect(suggest(mkInput({ callNoClean: '006' }), ctx()).best.rule).not.toBe('R4');
+  });
+  it('R4 narrowest range wins over a wide overlapping range', () => {
+    const c = mkCtx({ rules: baseRules({ callRanges: [{ shelfId: 'A', bay: 1, from: '000', to: '999' }, { shelfId: 'A', bay: 2, from: '620', to: '621' }] }) });
+    expect(slotKey(suggest(mkInput({ callNoClean: '620.5' }), c).best.slot).startsWith('A:B2')).toBe(true);
+  });
+  it('R4 ignores invalid or missing call numbers', () => {
+    expect(suggest(mkInput({ callNoClean: 'QA76' }), ctx()).best.rule).not.toBe('R4');
+    expect(suggest(mkInput({ callNoClean: null }), ctx()).best.rule).not.toBe('R4');
+  });
+});
+
+describe('R5 neighbours', () => {
+  const nb = (callNoClean: string, title: string, slot = S('A', 2, 2)) => ({ callNoClean, title, slot });
+  it('R5 uses the nearest neighbours mode slot and names them', () => {
+    const r = suggest(mkInput({ callNoClean: '005.13' }), mkCtx({ neighbours: [nb('005.14', 'Stroustrup'), nb('005.12', 'Kernighan'), nb('900', 'Far', S('A', 1, 1))] }));
+    expect(r.best.rule).toBe('R5');
+    expect(key(r)).toBe('A:B2:R2');
+    expect(r.best.reason).toBe('Next to 005.12 Kernighan and 005.14 Stroustrup');
+  });
+  it('R5 single neighbour reason', () => {
+    const r = suggest(mkInput({ callNoClean: '005.13' }), mkCtx({ neighbours: [nb('005.12', 'Kernighan')] }));
+    expect(r.best.reason).toBe('Next to 005.12 Kernighan');
+  });
+  it('R5 nearest neighbour wins a tie between two different slots', () => {
+    const r = suggest(mkInput({ callNoClean: '005.13' }), mkCtx({ neighbours: [nb('005.14', 'B', S('A', 3, 3)), nb('005.12', 'A', S('A', 1, 1))] }));
+    expect(key(r)).toBe('A:B1:R1');
+  });
+  it('R5 skipped without neighbours or without call number', () => {
+    expect(suggest(mkInput({ callNoClean: '005.13' }), mkCtx()).best.rule).not.toBe('R5');
+    expect(suggest(mkInput(), mkCtx({ neighbours: [nb('005.12', 'K')] })).best.rule).not.toBe('R5');
+  });
+});
+
+describe('R6 learned department', () => {
+  const model = { CSE: { 'A:B2': 62, 'A:B1': 38 } };
+  it('R6 picks the top bay of the department with the freest row and reports the share', () => {
+    const r = suggest(mkInput({ primaryDept: 'CSE' }), mkCtx({ deptModel: model, shelvesOpts: { used: { 'A:B2:R1': 3, 'A:B2:R2': 1 } }, rules: baseRules({ deptDefault: {} }) }));
+    expect(r.best.rule).toBe('R6');
+    expect(key(r)).toBe('A:B2:R3');
+    expect(r.best.reason).toBe('62% of CSE books here were placed in Bay 2');
+    expect(r.best.score).toBeCloseTo(31, 5);
+  });
+  it('R6 is case-insensitive on the department and skipped with an empty model', () => {
+    expect(suggest(mkInput({ primaryDept: 'cse' }), mkCtx({ deptModel: model, rules: baseRules({ deptDefault: {} }) })).best.rule).toBe('R6');
+    expect(suggest(mkInput({ primaryDept: 'CSE' }), mkCtx({ deptModel: { CSE: {} } })).best.rule).not.toBe('R6');
+  });
+});
+
+describe('R7 department default', () => {
+  it('R7 default section first free bay', () => {
+    const r = suggest(mkInput({ primaryDept: 'CSE' }), mkCtx());
+    expect(r.best.rule).toBe('R7');
+    expect(key(r)).toBe('A:B1:R1');
+    expect(r.best.reason).toBe('Default section for CSE');
+  });
+  it('R7 uses hintShelfId for an unknown department (add-book category)', () => {
+    const r = suggest(mkInput({ primaryDept: undefined, hintShelfId: 'B' }), mkCtx());
+    expect(r.best.rule).toBe('R7');
+    expect(r.best.slot.shelfId).toBe('B');
+    expect(r.best.reason).toBe('Default section for Shelf B');
+  });
+  it('R7 skips a full default bay to the next bay with free space', () => {
+    const used = { 'A:B1:R1': 4, 'A:B1:R2': 4, 'A:B1:R3': 4 };
+    expect(key(suggest(mkInput({ primaryDept: 'CSE' }), mkCtx({ shelvesOpts: { used } })))).toBe('A:B2:R1');
+  });
+});
+
+describe('priority chain', () => {
+  const full = () => ({
+    input: mkInput({ callNoClean: '005.13', primaryDept: 'CSE', currentLoc: S('A', 1, 1) }),
+    ctx: mkCtx({
+      rules: baseRules({ callRanges: [{ shelfId: 'A', bay: 3, from: '004', to: '005.99' }], deptDefault: { CSE: ['B'] } }),
+      titleMemory: { home: S('A', 2, 3), counts: { 'A:B2:R3': 2 }, current: { 'A:B1:R3': 3 } },
+      neighbours: [{ callNoClean: '005.12', title: 'K', slot: S('A', 3, 1) }],
+      deptModel: { CSE: { 'A:B2': 10 } }
+    })
+  });
+  it.each([
+    ['R1', (x: any) => x],
+    ['R2', (x: any) => ({ ...x, input: { ...x.input, currentLoc: null } })],
+    ['R3', (x: any) => ({ input: { ...x.input, currentLoc: null }, ctx: { ...x.ctx, titleMemory: { ...x.ctx.titleMemory, current: {} } } })],
+    ['R4', (x: any) => ({ input: { ...x.input, currentLoc: null }, ctx: { ...x.ctx, titleMemory: null } })],
+    ['R5', (x: any) => ({ input: { ...x.input, currentLoc: null }, ctx: { ...x.ctx, titleMemory: null, rules: { ...x.ctx.rules, callRanges: [] } } })],
+    ['R6', (x: any) => ({ input: { ...x.input, currentLoc: null }, ctx: { ...x.ctx, titleMemory: null, rules: { ...x.ctx.rules, callRanges: [] }, neighbours: [] } })],
+    ['R7', (x: any) => ({ input: { ...x.input, currentLoc: null }, ctx: { ...x.ctx, titleMemory: null, rules: { ...x.ctx.rules, callRanges: [] }, neighbours: [], deptModel: {} } })],
+    ['R8', (x: any) => ({ input: { ...x.input, currentLoc: null, primaryDept: undefined }, ctx: { ...x.ctx, titleMemory: null, rules: { ...x.ctx.rules, callRanges: [] }, neighbours: [], deptModel: {} } })]
+  ])('best rule is %s after removing the higher sources', (rule, strip) => {
+    const { input, ctx } = strip(full());
+    expect(suggest(input, ctx).best.rule).toBe(rule);
+  });
+});
