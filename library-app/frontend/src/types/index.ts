@@ -191,11 +191,35 @@ export interface IAuthRepository {
   switchRoleForDev?(role: UserRole): Promise<UserProfile | null>;
 }
 
+export interface BookPageQuery {
+  shelfId?: string;
+  department?: string;
+  /** At most 30 are used (Firestore `in` limit). */
+  titleIds?: string[];
+  accFrom?: number;
+  accTo?: number;
+  /** 1..50 (clamped). */
+  limit?: number;
+  /** Cursor: the `accNo` of the last item of the previous page. */
+  after?: number | null;
+}
+
+export interface Page<T> {
+  items: T[];
+  /** Pass as `after` for the next page; null when there are no more. */
+  next: number | null;
+}
+
 export interface IBookRepository {
-  subscribeToBooks(listener: (books: Book[]) => void): () => void;
+  /** Fires after this device changes copies (add, edit, delete, status, lending). Not a remote feed. */
+  subscribeToBookChanges(listener: () => void): () => void;
   getLayout(): Promise<LayoutConfig>;
   getCategories(): Promise<Category[]>;
-  getBooks(category?: string, shelfId?: string): Promise<Book[]>;
+  getBooksPage(q: BookPageQuery): Promise<Page<Book>>;
+  /** Up to 30 ids per call; unknown ids are skipped. */
+  getBooksByIds(ids: string[]): Promise<Book[]>;
+  getBookCounts(): Promise<{ borrowed: number; returnPending: number }>;
+  /** Accepts LIB1:ACC-n, ACC-n, n and demo ids; one document read. */
   getBookById(id: string): Promise<Book | null>;
   addBook(input: BookInput): Promise<Book>;
   updateBook(id: string, input: BookInput): Promise<Book>;

@@ -102,13 +102,15 @@ export const CollectionsScreen: React.FC<CollectionsScreenProps> = ({ onBack }) 
 
   const loadData = useCallback(async (studentId?: string) => {
     const activeStudentId = studentId || AuthService.getCurrentUser()?.studentId;
-    const [loans, pendRet, pendBor, hist, allBooks] = await Promise.all([
+    const [loans, pendRet, pendBor, hist] = await Promise.all([
       LendingService.getUserActiveLoans(activeStudentId),
       LendingService.getUserPendingReturns(activeStudentId),
       LendingService.getUserPendingBorrowRequests(activeStudentId),
-      LendingService.getUserBorrowingHistory(activeStudentId),
-      LibraryApiService.getBooks()
+      LendingService.getUserBorrowingHistory(activeStudentId)
     ]);
+    // Only the copies this student's loans and requests refer to (not the whole catalog).
+    const wanted = [...loans, ...pendRet, ...hist].map((l) => l.bookId).concat(pendBor.map((r) => r.bookId));
+    const allBooks = wanted.length ? await LibraryApiService.getBooksByIds(wanted) : [];
 
     const map: Record<string, Book> = {};
     for (const b of allBooks) {
@@ -125,7 +127,7 @@ export const CollectionsScreen: React.FC<CollectionsScreenProps> = ({ onBack }) 
   useEffect(() => {
     loadData(user?.studentId);
     const unsubLending = LendingService.subscribe(() => loadData());
-    const unsubBooks = LibraryApiService.subscribeToBooks(() => loadData());
+    const unsubBooks = LibraryApiService.subscribeToBookChanges(() => loadData());
     const unsubAuth = AuthService.subscribe((updatedUser) => {
       setUser(updatedUser);
       loadData(updatedUser?.studentId);

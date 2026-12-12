@@ -32,7 +32,7 @@ export function useAdminData() {
   useEffect(() => {
     loadCatalog();
 
-    const unsubBooks = LibraryApiService.subscribeToBooks(() => loadCatalog());
+    const unsubBooks = LibraryApiService.subscribeToBookChanges(() => loadCatalog());
     const unsubLending = LendingService.subscribe(() => loadCatalog());
     return () => {
       unsubBooks();
@@ -42,7 +42,7 @@ export function useAdminData() {
 
   const loadCatalog = async () => {
     const [bRes, cRes, lRes, pBorrows, pReturns] = await Promise.all([
-      LibraryApiService.getBooks(),
+      LibraryApiService.getBooksPage({ limit: 50 }).then((p) => p.items),
       LibraryApiService.getCategories(),
       LibraryApiService.getLayout(),
       LendingService.getPendingBorrowRequests(),

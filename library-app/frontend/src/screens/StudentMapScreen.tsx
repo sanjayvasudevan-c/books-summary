@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { View, ActivityIndicator } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Map3DView } from '../components/Map3DView';
@@ -10,6 +10,9 @@ import { QRScannerScreen } from './QRScannerScreen';
 import { ProfileScreen } from './ProfileScreen';
 import { BookDetailModal } from '../components/BookDetailModal';
 import { LibraryApiService } from '../services/api';
+import { catalogToBooks } from '../services/catalogRepository';
+import { useCatalog } from '../hooks/useCatalog';
+import { useShelfBooks } from '../hooks/useShelfBooks';
 import { Book, LayoutConfig, ShelfItem } from '../types';
 
 interface StudentMapScreenProps {
@@ -19,7 +22,8 @@ interface StudentMapScreenProps {
 export const StudentMapScreen: React.FC<StudentMapScreenProps> = ({ onSwitchToAdmin }) => {
   const insets = useSafeAreaInsets();
   const [layout, setLayout] = useState<LayoutConfig | null>(null);
-  const [books, setBooks] = useState<Book[]>([]);
+  const { catalog } = useCatalog();
+  const [shelfSearch, setShelfSearch] = useState('');
 
   // Navigation Tabs State
   const [currentTab, setCurrentTab] = useState<NavTab>('home');
@@ -36,32 +40,27 @@ export const StudentMapScreen: React.FC<StudentMapScreenProps> = ({ onSwitchToAd
   const [selectedBookForQR, setSelectedBookForQR] = useState<Book | null>(null);
 
   useEffect(() => {
-    async function loadData() {
-      const [layoutRes, bookRes] = await Promise.all([
-        LibraryApiService.getLayout(),
-        LibraryApiService.getBooks()
-      ]);
-      setLayout(layoutRes);
-      setBooks(bookRes);
-    }
-    loadData();
-
-    // Subscribe to real-time updates (e.g. loan approvals, status changes)
-    const unsub = LibraryApiService.subscribeToBooks((updatedBooks) => {
-      setBooks(updatedBooks);
-    });
-    return () => unsub();
+    LibraryApiService.getLayout().then(setLayout);
   }, []);
+
+  // One row per title from the catalog pack (librarian search), with real copy totals per bay.
+  const catalogBooks = useMemo(() => (catalog ? catalogToBooks(catalog) : []), [catalog]);
+  const bayStats = useMemo(() => {
+    const stats: Record<string, { total: number; available: number }> = {};
+    for (const t of catalog?.titles ?? []) {
+      const s = (stats[t.section] ??= { total: 0, available: 0 });
+      s.total += t.copies;
+      s.available += t.issuable;
+    }
+    return stats;
+  }, [catalog]);
+  const shelf = useShelfBooks(shelfModalVisible ? selectedShelf?.shelfId : null, shelfSearch);
 
   // When a shelf bay in 3D is tapped -> opens 90% screen bottom sheet
   const handleShelfSelect = (shelfItem: ShelfItem) => {
     setSelectedShelf(shelfItem);
     setShelfModalVisible(true);
   };
-
-  const booksForSelectedShelf = selectedShelf
-    ? books.filter((b) => b.shelfId === selectedShelf.shelfId)
-    : [];
 
   return (
     <View className="flex-1 bg-appBg relative">
@@ -116,8 +115,15 @@ export const StudentMapScreen: React.FC<StudentMapScreenProps> = ({ onSwitchToAd
       <ShelfBooksModal
         visible={shelfModalVisible}
         shelf={selectedShelf}
-        books={booksForSelectedShelf}
-        onClose={() => setShelfModalVisible(false)}
+        books={shelf.books}
+        hasMore={shelf.hasMore}
+        onLoadMore={shelf.loadMore}
+        totalCount={shelf.total}
+        onSearchChange={setShelfSearch}
+        onClose={() => {
+          setShelfModalVisible(false);
+          setShelfSearch('');
+        }}
         onSelectBook={(book) => {
           setSelectedBookForQR(book);
           setQrModalVisible(true);
@@ -129,11 +135,14 @@ export const StudentMapScreen: React.FC<StudentMapScreenProps> = ({ onSwitchToAd
       {/* ========================================================= */}
       <LibrarianModal
         visible={librarianModalVisible}
-        books={books}
+        books={catalogBooks}
+        totalCount={catalog?.copyTotal}
+        bayStats={bayStats}
         layout={layout}
         onClose={() => setLibrarianModalVisible(false)}
-        onSelectBook={(book) => {
-          setSelectedBookForQR(book);
+        onSelectBook={async (book) => {
+          const live = await LibraryApiService.getBookById(book.id).catch(() => null);
+          setSelectedBookForQR(live ?? book);
           setQrModalVisible(true);
         }}
         onSelectShelfBay={(bay) => {
@@ -146,11 +155,7 @@ export const StudentMapScreen: React.FC<StudentMapScreenProps> = ({ onSwitchToAd
       {/* Book Details Modal (includes nested QR Pop-up & Ratings) */}
       <BookDetailModal
         visible={qrModalVisible}
-        book={
-          selectedBookForQR
-            ? books.find((b) => b.id === selectedBookForQR.id) || selectedBookForQR
-            : null
-        }
+        book={selectedBookForQR}
         onClose={() => setQrModalVisible(false)}
       />
     </View>

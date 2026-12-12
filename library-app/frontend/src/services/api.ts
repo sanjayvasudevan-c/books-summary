@@ -1,4 +1,6 @@
-import { Book, BookInput, BookHistoryEntry, BookReview, Category, IBookRepository, LayoutConfig } from '../types';
+import { Book, BookInput, BookHistoryEntry, BookPageQuery, BookReview, Category, IBookRepository, LayoutConfig, Page } from '../types';
+import { parseCopyId } from '../utils/bookId';
+import { mockTitleId } from './catalogRepository';
 import { APP_CONFIG } from '../config/env';
 import { generateNextBookId } from '../utils/bookId';
 import { FirestoreBookRepository } from './firestoreAdapter';
@@ -9,7 +11,7 @@ import mockLayout from '../../assets/data/layout.json';
 import mockCategories from '../../assets/data/categories.json';
 import mockBooks from '../../assets/data/books.json';
 
-let localBooksState: Book[] = [...(mockBooks as Book[])];
+let localBooksState: Book[] = (mockBooks as Book[]).map((b) => ({ ...b, titleId: b.titleId ?? mockTitleId(b) }));
 
 type BookListener = (books: Book[]) => void;
 const bookListeners: Set<BookListener> = new Set();
@@ -30,10 +32,34 @@ const notifyBooksChanged = () => {
  * Mirrors Cloud Firestore `books` collection reads, writes, and `onSnapshot` subscriptions.
  */
 class LocalBookRepository implements IBookRepository {
-  subscribeToBooks(listener: BookListener): () => void {
-    bookListeners.add(listener);
+  subscribeToBookChanges(listener: () => void): () => void {
+    const wrapped: BookListener = () => listener();
+    bookListeners.add(wrapped);
     return () => {
-      bookListeners.delete(listener);
+      bookListeners.delete(wrapped);
+    };
+  }
+
+  async getBooksPage(q: BookPageQuery): Promise<Page<Book>> {
+    const size = Math.min(Math.max(q.limit ?? 50, 1), 50);
+    const sorted = localBooksState
+      .filter((b) => (!q.shelfId || b.shelfId === q.shelfId) && (!q.titleIds || (b.titleId && q.titleIds.includes(b.titleId))))
+      .map((b, i) => ({ b, key: b.accNo ?? i + 1 }))
+      .filter((x) => (q.after == null || x.key > q.after) && (q.accFrom == null || x.key >= q.accFrom) && (q.accTo == null || x.key <= q.accTo))
+      .sort((x, y) => x.key - y.key);
+    const page = sorted.slice(0, size);
+    return { items: page.map((x) => x.b), next: sorted.length > size ? page[page.length - 1].key : null };
+  }
+
+  async getBooksByIds(ids: string[]): Promise<Book[]> {
+    const wanted = new Set(ids);
+    return localBooksState.filter((b) => wanted.has(b.id));
+  }
+
+  async getBookCounts(): Promise<{ borrowed: number; returnPending: number }> {
+    return {
+      borrowed: localBooksState.filter((b) => b.status === 'borrowed').length,
+      returnPending: localBooksState.filter((b) => b.status === 'return_pending').length
     };
   }
 
@@ -59,35 +85,15 @@ class LocalBookRepository implements IBookRepository {
     }
   }
 
-  async getBooks(category?: string, shelfId?: string): Promise<Book[]> {
-    if (APP_CONFIG.USE_MOCK_DATA) {
-      let filtered = [...localBooksState];
-      if (category) {
-        filtered = filtered.filter((b) => b.category.toLowerCase() === category.toLowerCase());
-      }
-      if (shelfId) {
-        filtered = filtered.filter((b) => b.shelfId === shelfId);
-      }
-      return filtered;
-    }
-    try {
-      const query = new URLSearchParams();
-      if (category) query.append('category', category);
-      if (shelfId) query.append('shelfId', shelfId);
-      return await apiFetch<Book[]>(`/api/books?${query.toString()}`);
-    } catch {
-      return localBooksState.filter((b) => !shelfId || b.shelfId === shelfId);
-    }
-  }
-
   async getBookById(id: string): Promise<Book | null> {
-    const cleanId = id.trim().toLowerCase();
-    const localMatch = localBooksState.find((b) => b.id.toLowerCase() === cleanId);
+    const parsed = parseCopyId(id);
+    if (!parsed) return null;
+    const localMatch = localBooksState.find((b) => b.id.toLowerCase() === parsed.copyId.toLowerCase());
     if (APP_CONFIG.USE_MOCK_DATA || localMatch) {
       return localMatch ? { ...localMatch } : null;
     }
     try {
-      return await apiFetch<Book>(`/api/books/${encodeURIComponent(id)}`);
+      return await apiFetch<Book>(`/api/books/${encodeURIComponent(parsed.copyId)}`);
     } catch {
       return null;
     }

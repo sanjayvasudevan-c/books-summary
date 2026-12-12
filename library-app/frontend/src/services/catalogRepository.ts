@@ -82,10 +82,14 @@ export function indexOf(titles: CatalogTitle[], departments: string[]): CatalogI
 }
 
 /** Local/mock provider: one title per distinct (title, author) of the demo books. */
+export function mockTitleId(b: Pick<Book, 'title' | 'author'>): string {
+  return `M-${deptSlug(`${b.title} ${b.author}`)}`;
+}
+
 export function catalogFromBooks(books: Book[]): CatalogIndex {
   const map = new Map<string, CatalogTitle>();
   for (const b of books) {
-    const key = `${b.title}|${b.author}`.toLowerCase();
+    const key = mockTitleId(b);
     const existing = map.get(key);
     if (existing) {
       existing.copies++;
@@ -93,7 +97,7 @@ export function catalogFromBooks(books: Book[]): CatalogIndex {
       continue;
     }
     map.set(key, {
-      id: `M${map.size + 1}`,
+      id: key,
       title: b.title,
       authors: [b.author],
       departments: [b.category],

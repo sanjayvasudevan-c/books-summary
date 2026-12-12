@@ -1,6 +1,12 @@
 import {
   collection,
   doc,
+  documentId,
+  getCountFromServer,
+  orderBy,
+  limit,
+  startAfter,
+  QueryConstraint,
   getDoc,
   getDocs,
   setDoc,
@@ -28,9 +34,11 @@ import {
   ActiveRequest,
   StudentLoan,
   IBookRepository,
-  ILendingRepository
+  ILendingRepository,
+  BookPageQuery,
+  Page
 } from '../types';
-import { generateNextBookId } from '../utils/bookId';
+import { copyIdFromAccNo, parseCopyId } from '../utils/bookId';
 import { AuthService } from './authService';
 import { invalidateAvailability } from './availabilityRepository';
 
@@ -113,58 +121,100 @@ function withCustody(book: Book, custody?: CustodyDoc): Book {
   };
 }
 
+const bookChangeListeners = new Set<() => void>();
+export function notifyBooksChanged(): void {
+  bookChangeListeners.forEach((l) => {
+    try {
+      l();
+    } catch (e) {
+      console.warn('book change listener failed', e);
+    }
+  });
+}
+
+const PAGE_MAX = 50;
+const IN_MAX = 30;
+
+function chunk<T>(list: T[], n: number): T[][] {
+  const out: T[][] = [];
+  for (let i = 0; i < list.length; i += n) out.push(list.slice(i, i + n));
+  return out;
+}
+
+/** Student view of a copy never carries borrower fields, even from legacy docs. */
+function toStudentBook(id: string, raw: Book): Book {
+  const { currentOwner, history, ...rest } = raw;
+  return { ...rest, id } as Book;
+}
+
+/** Admin custody for the given copies: one `in` read per 30 non-shelved copies (never the collection). */
+async function custodyFor(ids: string[]): Promise<Map<string, CustodyDoc>> {
+  const out = new Map<string, CustodyDoc>();
+  for (const part of chunk(ids, IN_MAX)) {
+    const snap = await getDocs(query(collection(db, CUSTODY_COL), where(documentId(), 'in', part)));
+    snap.docs.forEach((d) => out.set(d.id, d.data() as CustodyDoc));
+  }
+  return out;
+}
+
+async function withAdminCustody(books: Book[]): Promise<Book[]> {
+  if (!(await isAdminSession())) return books.map((b) => toStudentBook(b.id, b));
+  const off = books.filter((b) => b.status !== 'on_shelf').map((b) => b.id);
+  const custody = off.length ? await custodyFor(off) : new Map<string, CustodyDoc>();
+  return books.map((b) => withCustody({ ...b, currentOwner: undefined, history: undefined } as Book, custody.get(b.id)));
+}
+
 /**
- * Cloud Firestore implementation of IBookRepository.
+ * Cloud Firestore implementation of IBookRepository. Never reads the whole `books` collection:
+ * single-doc reads for scans, `limit <= 50` pages ordered by accNo, and `in` lookups of <= 30 ids.
  */
 export class FirestoreBookRepository implements IBookRepository {
-  private cachedBooks: Book[] = [];
-
-  subscribeToBooks(listener: (books: Book[]) => void): () => void {
-    let books: Book[] = [];
-    let custody = new Map<string, CustodyDoc>();
-    let admin = false;
-    let disposed = false;
-    let unsubCustody: (() => void) | null = null;
-
-    const emit = () => {
-      const list = admin ? books.map((b) => withCustody(b, custody.get(b.id))) : books;
-      this.cachedBooks = list;
-      listener(list);
-    };
-
-    const unsubBooks = onSnapshot(
-      collection(db, BOOKS_COL),
-      (snapshot) => {
-        // Students never get borrower fields, even from legacy docs that still carry them.
-        books = snapshot.docs.map((d) => {
-          const { currentOwner, history, ...rest } = d.data() as Book;
-          return admin ? ({ ...rest, currentOwner, history, id: d.id } as Book) : ({ ...rest, id: d.id } as Book);
-        });
-        emit();
-      },
-      (err) => {
-        console.warn('Firestore books snapshot error:', err);
-      }
-    );
-
-    isAdminSession().then((isAdmin) => {
-      if (disposed || !isAdmin) return;
-      admin = true;
-      unsubCustody = onSnapshot(
-        collection(db, CUSTODY_COL),
-        (snap) => {
-          custody = new Map(snap.docs.map((d) => [d.id, d.data() as CustodyDoc]));
-          emit();
-        },
-        (err) => console.warn('Firestore bookCustody snapshot error:', err)
-      );
-    });
-
+  subscribeToBookChanges(listener: () => void): () => void {
+    bookChangeListeners.add(listener);
     return () => {
-      disposed = true;
-      unsubBooks();
-      unsubCustody?.();
+      bookChangeListeners.delete(listener);
     };
+  }
+
+  async getBooksPage(q: BookPageQuery): Promise<Page<Book>> {
+    const size = Math.min(Math.max(Math.floor(q.limit ?? PAGE_MAX), 1), PAGE_MAX);
+    const cons: QueryConstraint[] = [];
+    if (q.shelfId) cons.push(where('shelfId', '==', q.shelfId));
+    if (q.department) cons.push(where('department', '==', q.department));
+    if (q.titleIds) {
+      const ids = q.titleIds.slice(0, IN_MAX);
+      if (ids.length === 0) return { items: [], next: null };
+      cons.push(where('titleId', 'in', ids));
+    }
+    if (q.accFrom != null) cons.push(where('accNo', '>=', q.accFrom));
+    if (q.accTo != null) cons.push(where('accNo', '<=', q.accTo));
+    cons.push(orderBy('accNo'));
+    if (q.after != null) cons.push(startAfter(q.after));
+    cons.push(limit(size + 1));
+    const snap = await getDocs(query(collection(db, BOOKS_COL), ...cons));
+    const all = snap.docs.map((d) => ({ ...(d.data() as Book), id: d.id }));
+    const hasMore = all.length > size;
+    const items = await withAdminCustody(all.slice(0, size));
+    return { items, next: hasMore ? items[items.length - 1].accNo ?? null : null };
+  }
+
+  async getBooksByIds(ids: string[]): Promise<Book[]> {
+    const unique = [...new Set(ids)];
+    const found = new Map<string, Book>();
+    for (const part of chunk(unique, IN_MAX)) {
+      const snap = await getDocs(query(collection(db, BOOKS_COL), where(documentId(), 'in', part)));
+      snap.docs.forEach((d) => found.set(d.id, { ...(d.data() as Book), id: d.id }));
+    }
+    const ordered = unique.map((id) => found.get(id)).filter((b): b is Book => !!b);
+    return withAdminCustody(ordered);
+  }
+
+  async getBookCounts(): Promise<{ borrowed: number; returnPending: number }> {
+    const [b, r] = await Promise.all([
+      getCountFromServer(query(collection(db, BOOKS_COL), where('status', '==', 'borrowed'))),
+      getCountFromServer(query(collection(db, BOOKS_COL), where('status', '==', 'return_pending')))
+    ]);
+    return { borrowed: b.data().count, returnPending: r.data().count };
   }
 
   async getLayout(): Promise<LayoutConfig> {
@@ -175,63 +225,46 @@ export class FirestoreBookRepository implements IBookRepository {
     return mockCategories as Category[];
   }
 
-  async getBooks(category?: string, shelfId?: string): Promise<Book[]> {
-    const admin = await isAdminSession();
-    const [snap, custodySnap] = await Promise.all([
-      getDocs(collection(db, BOOKS_COL)),
-      admin ? getDocs(collection(db, CUSTODY_COL)) : Promise.resolve(null)
-    ]);
-    const custody = new Map(custodySnap ? custodySnap.docs.map((d) => [d.id, d.data() as CustodyDoc]) : []);
-    let list = snap.docs.map((d) => {
-      const { currentOwner, history, ...rest } = d.data() as Book;
-      const base = { ...rest, id: d.id } as Book;
-      return admin ? withCustody({ ...base, currentOwner, history }, custody.get(d.id)) : base;
-    });
-    this.cachedBooks = list;
-
-    if (category) {
-      list = list.filter((b) => b.category.toLowerCase() === category.toLowerCase());
-    }
-    if (shelfId) {
-      list = list.filter((b) => b.shelfId === shelfId);
-    }
-    return list;
-  }
-
   async getBookById(id: string): Promise<Book | null> {
-    const trimmed = id.trim();
-    if (!trimmed) return null;
-
-    const exactRef = doc(db, BOOKS_COL, trimmed);
-    const exactSnap = await getDoc(exactRef);
-    if (exactSnap.exists()) {
-      const { currentOwner, history, ...rest } = exactSnap.data() as Book;
-      return (await isAdminSession())
-        ? ({ ...rest, currentOwner, history, id: exactSnap.id } as Book)
-        : ({ ...rest, id: exactSnap.id } as Book);
-    }
-
-    // Fallback case-insensitive match for manually typed barcode IDs
-    const all = this.cachedBooks.length > 0 ? this.cachedBooks : await this.getBooks();
-    return all.find((b) => b.id.toLowerCase() === trimmed.toLowerCase()) || null;
+    const parsed = parseCopyId(id);
+    if (!parsed) return null;
+    const snap = await getDoc(doc(db, BOOKS_COL, parsed.copyId));
+    if (!snap.exists()) return null;
+    const [book] = await withAdminCustody([{ ...(snap.data() as Book), id: snap.id }]);
+    return book;
   }
 
   async addBook(input: BookInput): Promise<Book> {
-    const existing = await this.getBooks();
-    const newId = generateNextBookId(existing, input.shelfId);
-    const newBook: Book = {
-      id: newId,
-      title: input.title,
-      author: input.author,
-      category: input.category,
-      shelfId: input.shelfId,
-      row: input.row,
-      status: 'on_shelf',
-      description: input.description || '',
-    };
-
-    await setDoc(doc(db, BOOKS_COL, newId), newBook);
-    return newBook;
+    // New copies get the next accession number from meta/accession (set by the import).
+    const counterRef = doc(db, 'meta', 'accession');
+    const book = await runTransaction(db, async (tx) => {
+      const snap = await tx.get(counterRef);
+      let accNo: number;
+      if (snap.exists()) {
+        accNo = (snap.data() as { next: number }).next;
+      } else {
+        const top = await getDocs(query(collection(db, BOOKS_COL), orderBy('accNo', 'desc'), limit(1)));
+        accNo = top.empty ? 1 : ((top.docs[0].data() as Book).accNo ?? 0) + 1;
+      }
+      const copy: Book = {
+        id: copyIdFromAccNo(accNo),
+        accNo,
+        title: input.title,
+        author: input.author,
+        category: input.category,
+        shelfId: input.shelfId,
+        row: input.row,
+        status: 'on_shelf',
+        resourceType: 'issuable',
+        loc: null,
+        description: input.description || ''
+      };
+      tx.set(doc(db, BOOKS_COL, copy.id), copy);
+      tx.set(counterRef, { next: accNo + 1 });
+      return copy;
+    });
+    notifyBooksChanged();
+    return book;
   }
 
   async updateBook(id: string, input: BookInput): Promise<Book> {
@@ -246,6 +279,7 @@ export class FirestoreBookRepository implements IBookRepository {
     });
     const updated = await getDoc(ref);
     if (!updated.exists()) throw new Error('Book not found');
+    notifyBooksChanged();
     return { ...(updated.data() as Book), id: updated.id };
   }
 
@@ -283,6 +317,7 @@ export class FirestoreBookRepository implements IBookRepository {
       return { ...current, id: snap.id, status, unavailableUntil, currentOwner: owner, history } as Book;
     });
 
+    notifyBooksChanged();
     return updatedBook;
   }
 
@@ -354,6 +389,7 @@ export class FirestoreBookRepository implements IBookRepository {
 
   async deleteBook(id: string): Promise<void> {
     await deleteDoc(doc(db, BOOKS_COL, id));
+    notifyBooksChanged();
   }
 }
 
@@ -558,6 +594,7 @@ export class FirestoreLendingRepository implements ILendingRepository {
     });
 
     if (touchedDept) invalidateAvailability(touchedDept);
+    notifyBooksChanged();
     return loan;
   }
 
@@ -694,6 +731,7 @@ export class FirestoreLendingRepository implements ILendingRepository {
     });
 
     if (touchedDept) invalidateAvailability(touchedDept);
+    notifyBooksChanged();
     return result;
   }
 

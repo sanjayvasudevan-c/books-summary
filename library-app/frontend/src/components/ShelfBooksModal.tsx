@@ -24,6 +24,11 @@ interface ShelfBooksModalProps {
   visible: boolean;
   shelf: ShelfItem | null;
   books: Book[];
+  /** Paged mode (optional): more copies can be fetched, total shown in the placeholder, search handled by the parent. */
+  hasMore?: boolean;
+  onLoadMore?: () => void;
+  totalCount?: number;
+  onSearchChange?: (q: string) => void;
   onClose: () => void;
   onSelectBook: (book: Book) => void;
   adminMode?: boolean;
@@ -158,6 +163,10 @@ export const ShelfBooksModal: React.FC<ShelfBooksModalProps> = ({
   visible,
   shelf,
   books,
+  hasMore,
+  onLoadMore,
+  totalCount,
+  onSearchChange,
   onClose,
   onSelectBook,
   adminMode = false,
@@ -285,8 +294,8 @@ export const ShelfBooksModal: React.FC<ShelfBooksModalProps> = ({
   const iconColors = ['#0284c7', '#dc2626', '#16a34a', '#d97706', '#9333ea', '#ea580c', '#0d9488'];
 
   const filteredBooks = useMemo(() => {
-    return searchBooksBySimilarity(books, searchQuery, 0.28);
-  }, [books, searchQuery]);
+    return onSearchChange ? books : searchBooksBySimilarity(books, searchQuery, 0.28);
+  }, [books, searchQuery, onSearchChange]);
 
   const rowGroups = useMemo(() => {
     const map = new Map<number, Book[]>();
@@ -505,6 +514,11 @@ export const ShelfBooksModal: React.FC<ShelfBooksModalProps> = ({
                   </View>
                 ))
               )}
+              {hasMore && onLoadMore && (
+                <Pressable onPress={onLoadMore} className="py-4 items-center">
+                  <Text className="text-xs font-bold text-sky-600">Load more books</Text>
+                </Pressable>
+              )}
             </ScrollView>
 
             {/* Soft Bottom Gradient Fade to White Above Search Bar */}
@@ -538,10 +552,13 @@ export const ShelfBooksModal: React.FC<ShelfBooksModalProps> = ({
           >
             <View className="flex-1 rounded-full bg-slate-100 px-5 min-h-[48px] justify-center">
               <TextInput
-                placeholder={`Search from ${books.length} books`}
+                placeholder={`Search from ${totalCount ?? books.length} books`}
                 placeholderTextColor="#64748b"
                 value={searchQuery}
-                onChangeText={setSearchQuery}
+                onChangeText={(q) => {
+                  setSearchQuery(q);
+                  onSearchChange?.(q);
+                }}
                 onFocus={() => setIsSearchFocused(true)}
                 onBlur={() => setIsSearchFocused(false)}
                 returnKeyType="search"

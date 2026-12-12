@@ -244,14 +244,14 @@ describe('lending (Firestore emulator)', () => {
     expect(book.history).toBeUndefined();
   });
 
-  it('getBooks: admin sees owner and history, student does not', async () => {
+  it('getBooksByIds: admin sees owner and history, student does not', async () => {
     const loan = await borrowed();
     await asAdmin();
-    const forAdmin = (await bookRepo.getBooks()).find((b) => b.id === 'LIB1:CS01-1')!;
+    const forAdmin = (await bookRepo.getBooksByIds(['LIB1:CS01-1']))[0];
     expect(forAdmin.currentOwner?.studentId).toBe(A.id);
     expect(forAdmin.history![0].loanId).toBe(loan.loanId);
     await asBob();
-    const forStudent = (await bookRepo.getBooks()).find((b) => b.id === 'LIB1:CS01-1')!;
+    const forStudent = (await bookRepo.getBooksByIds(['LIB1:CS01-1']))[0];
     expect(forStudent.currentOwner).toBeUndefined();
     expect(forStudent.history).toBeUndefined();
   });
@@ -267,10 +267,11 @@ describe('lending (Firestore emulator)', () => {
     expect((await get('books', 'LIB1:CS01-1')).title).toBe('Title LIB1:CS01-1');
   });
 
-  it('getBooks never seeds an empty catalog', async () => {
+  it('book reads never seed an empty catalog', async () => {
     await clearAll();
     await asAlice();
-    expect(await bookRepo.getBooks()).toEqual([]);
+    expect(await bookRepo.getBooksByIds(['LIB1:CS01-1'])).toEqual([]);
+    expect((await bookRepo.getBooksPage({})).items).toEqual([]);
     expect(await count('books')).toBe(0);
   });
 });

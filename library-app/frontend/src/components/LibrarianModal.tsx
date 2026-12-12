@@ -17,6 +17,9 @@ import { searchBooksBySimilarity } from '../services/searchService';
 interface LibrarianModalProps {
   visible: boolean;
   books: Book[];
+  /** Optional (catalog mode): real copy totals when `books` holds one row per title. */
+  totalCount?: number;
+  bayStats?: Record<string, { total: number; available: number }>;
   layout: LayoutConfig | null;
   onClose: () => void;
   onSelectBook: (book: Book) => void;
@@ -71,6 +74,8 @@ const LibrarianDeskIcon: React.FC<{ color?: string }> = ({ color = '#0284c7' }) 
 export const LibrarianModal: React.FC<LibrarianModalProps> = ({
   visible,
   books,
+  totalCount,
+  bayStats,
   layout,
   onClose,
   onSelectBook,
@@ -153,7 +158,7 @@ export const LibrarianModal: React.FC<LibrarianModalProps> = ({
                       Virtual Librarian
                     </Text>
                     <Text className="text-xs text-slate-500">
-                      {books.length} Books in Library • {shelfItems.length} Shelf Bays
+                      {totalCount ?? books.length} Books in Library • {shelfItems.length} Shelf Bays
                     </Text>
                   </View>
                 </View>
@@ -334,8 +339,10 @@ export const LibrarianModal: React.FC<LibrarianModalProps> = ({
 
                       <View className="flex-row flex-wrap">
                         {bays.map((bay) => {
-                          const bayBooks = books.filter((b) => b.shelfId === bay.shelfId);
-                          const availableCount = bayBooks.filter((b) => b.status === 'on_shelf').length;
+                          const bayBooks = bayStats ? [] : books.filter((b) => b.shelfId === bay.shelfId);
+                          const availableCount = bayStats
+                            ? bayStats[bay.shelfId ?? '']?.available ?? 0
+                            : bayBooks.filter((b) => b.status === 'on_shelf').length;
 
                           return (
                             <Pressable
@@ -355,7 +362,7 @@ export const LibrarianModal: React.FC<LibrarianModalProps> = ({
                                   {bay.shelfId}
                                 </Text>
                                 <Text className="text-[10px] text-emerald-700 font-bold">
-                                  {availableCount}/{bayBooks.length}
+                                  {availableCount}/{bayStats ? bayStats[bay.shelfId ?? '']?.total ?? 0 : bayBooks.length}
                                 </Text>
                               </View>
                               <Text className="text-xs text-slate-600 mt-1 font-semibold" numberOfLines={1}>

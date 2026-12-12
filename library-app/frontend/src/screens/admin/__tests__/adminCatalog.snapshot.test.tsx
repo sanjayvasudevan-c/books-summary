@@ -42,10 +42,12 @@ const req = (id: string, type: 'borrow' | 'return', bookId: string, title: strin
 
 jest.mock('../../../services/api', () => ({
   LibraryApiService: {
-    getBooks: jest.fn(async () => mockBooks),
+    getBooksPage: jest.fn(async () => ({ items: mockBooks, next: null })),
+    getBooksByIds: jest.fn(async () => mockBooks),
+    getBookCounts: jest.fn(async () => ({ borrowed: 1, returnPending: 1 })),
     getCategories: jest.fn(async () => mockCategories),
     getLayout: jest.fn(async () => require('../../../components/map3d/__tests__/__fixtures__/layout.fixture').layoutFixture),
-    subscribeToBooks: jest.fn(() => () => {}),
+    subscribeToBookChanges: jest.fn(() => () => {}),
     addBook: jest.fn(),
     deleteBook: jest.fn(),
     updateBook: jest.fn()

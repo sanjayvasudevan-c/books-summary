@@ -196,7 +196,6 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onBack }) => {
     };
 
     syncStats(AuthService.getCurrentUser());
-    LibraryApiService.getBooks().then(setAllBooks).catch(() => {});
 
     const unsubAuth = AuthService.subscribe((updatedUser) => {
       setUser(updatedUser);
@@ -205,16 +204,23 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onBack }) => {
     const unsubLending = LendingService.subscribe(() => {
       syncStats(AuthService.getCurrentUser());
     });
-    const unsubBooks = LibraryApiService.subscribeToBooks(setAllBooks);
     const unsubReadLater = ReadLaterService.subscribe(setReadLaterIds);
 
     return () => {
       unsubAuth();
       unsubLending();
-      unsubBooks();
       unsubReadLater();
     };
   }, []);
+
+  // Only the saved copies are fetched (by id), never the whole catalog.
+  useEffect(() => {
+    if (readLaterIds.length === 0) {
+      setAllBooks([]);
+      return;
+    }
+    LibraryApiService.getBooksByIds(readLaterIds).then(setAllBooks).catch(() => {});
+  }, [readLaterIds]);
 
   const readLaterBooks = useMemo(() => {
     const byId = new Map(allBooks.map((b) => [b.id, b]));
