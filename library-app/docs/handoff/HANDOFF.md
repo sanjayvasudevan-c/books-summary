@@ -42,7 +42,7 @@ Real catalog data: `data/CIT_Library_Organized.xlsx` (4,223 titles, 22,840 copie
 | P0 | Hardening: dev-login flag + release guard, FastAPI auth/CORS, Jest/emulator test baseline, split of `AdminCatalogScreen` and `Map3DView` | DONE, pushed |
 | V1 | Firestore/Storage rules from one template, role custom claim, `set_admin.py`, borrower data moved to `bookCustody`, lending bug fixes, CI moved to repo root | DONE, pushed |
 | V2 | Real catalog import (accession-number copy ids), versioned gzipped packs + manifest, on-device cache, paged admin catalog, reviews moved to `titles/{id}/reviews`, printable QR label sheet | DONE, pushed |
-| V3 | Shelf memory and smart placement (allocator, first-placement CSV, reshelve/add-book integration, shelf audit) | IN PROGRESS. See `ledgers/V3.md`: tasks 1 to 11 done at the time this file was written; tasks 12 to 14 (learned model + shelf tools, shelf audit, final verification and runbook) remaining. Check `git log` and `ledgers/V3.md` for the real state. |
+| V3 | Shelf memory and smart placement (allocator, first-placement CSV, reshelve/add-book integration, learned model, shelf audit) | DONE, pushed (14 tasks, HEAD 2eca5c0). Real-register placement on the emulator: 100% of 22,840 copies placed, but 14.1% spill to another section because the assumed 17-bay geometry is too small (suggested bays: ME 26, CE 23, EC 20, CS 13 each, PH 14, REF 11). Geometry and the department table are defaults awaiting the owner (`seed/shelf-config.json`). |
 | V4 | Admin content engine (generic CMS), books.json content import, topics and tagging, club accounts, settings | TODO (largest phase, critical path) |
 | V5 | Explore entry, search (on-device pack search), title info screen | TODO |
 | V6 | Club hub (articles, podcasts, events) and Tech Weekly (weekly draft, admin publishes), with mock seed | TODO |
@@ -127,7 +127,7 @@ Suggested split that worked well: an Opus agent for architecture, a Sonnet agent
 
 ## 8. Next steps, in order
 
-1. Finish V3: tasks 12 to 14 in `plans/V3.md` (see `ledgers/V3.md` for where it stopped). Then re-sync this file's status table and copy the final plan/ledger into `docs/handoff/`.
+1. V3 is finished. Optional: get real shelf numbers from the owner, edit `seed/shelf-config.json`, re-run `seed_placement.py` (emulator only for now).
 2. V11 (renew, reminders, push, email) is small, depends only on V2, and the projection recommends it early. Note: push needs an EAS dev build (not Expo Go); email via Brevo free tier from the FastAPI service; exactly 3 Cloud Scheduler jobs are budgeted.
 3. V4 (admin CMS engine), then V5 (Explore + search), then V6/V7/V8 (club hub + Tech Weekly, reels, roadmaps) with the mock seed under `library-app/seed/content`, then V9, V10. Task lists must be written from `design/03-integration-v2-MASTER.md` section 9 (phases, file changes, dependencies).
 4. Mock content to ship through the same admin import path (not hard-coded): one tech club, 2 podcast episodes (links and notes), 4 articles, 10 reels built from `data/books.json` hooks/facts, a sample Tech Weekly issue, 3 roadmaps (AI Engineer, DevOps, Full-Stack) using real Title_IDs. CI should fail if a seed points to a title that does not exist.
