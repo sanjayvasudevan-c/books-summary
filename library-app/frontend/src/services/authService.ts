@@ -8,52 +8,9 @@ import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { auth, db } from '../config/firebase';
 import { APP_CONFIG } from '../config/env';
 import { IAuthRepository, RegisterInput, UserProfile, UserRole } from '../types';
-
-interface StoredAccount {
-  profile: UserProfile;
-  password: string;
-}
+import { SEEDED_ACCOUNTS, StoredAccount } from './devAccounts';
 
 type AuthListener = (user: UserProfile | null) => void;
-
-const SEEDED_ACCOUNTS: StoredAccount[] = [
-  {
-    password: 'student123',
-    profile: {
-      uid: 'uid-stu-9921',
-      email: 'raghu@college.edu',
-      name: 'Raghu',
-      studentId: 'STU-9921',
-      department: 'Computer Science & Eng',
-      role: 'student',
-      createdAt: '2026-09-01T09:00:00.000Z'
-    }
-  },
-  {
-    password: 'student123',
-    profile: {
-      uid: 'uid-stu-9922',
-      email: 'ananya@college.edu',
-      name: 'Ananya Sharma',
-      studentId: 'STU-9922',
-      department: 'Electronics & Comm',
-      role: 'student',
-      createdAt: '2026-09-05T10:30:00.000Z'
-    }
-  },
-  {
-    password: 'admin123',
-    profile: {
-      uid: 'uid-adm-0001',
-      email: 'librarian@college.edu',
-      name: 'Dr. Rao (Head Librarian)',
-      studentId: 'STAFF-001',
-      department: 'Central Library',
-      role: 'admin',
-      createdAt: '2026-08-15T08:00:00.000Z'
-    }
-  }
-];
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const USERS_COL = 'users';
@@ -177,7 +134,16 @@ class LocalAuthManager implements IAuthRepository {
     this.notifyListeners();
   }
 
-  async switchRoleForDev(role: UserRole): Promise<UserProfile | null> {
+  // Defined only when dev quick-login is on (see constructor).
+  switchRoleForDev?: (role: UserRole) => Promise<UserProfile | null>;
+
+  constructor() {
+    if (APP_CONFIG.ALLOW_DEV_QUICK_LOGIN) {
+      this.switchRoleForDev = (role) => this.switchRoleForDevImpl(role);
+    }
+  }
+
+  private async switchRoleForDevImpl(role: UserRole): Promise<UserProfile | null> {
     const targetEmail = role === 'admin' ? 'librarian@college.edu' : 'raghu@college.edu';
     const found = this.accounts.find((acc) => acc.profile.email === targetEmail);
     if (!found) return null;
@@ -197,6 +163,9 @@ class FirebaseAuthManager implements IAuthRepository {
   private authUnsub: (() => void) | null = null;
 
   constructor() {
+    if (APP_CONFIG.ALLOW_DEV_QUICK_LOGIN) {
+      this.switchRoleForDev = (role) => this.switchRoleForDevImpl(role);
+    }
     this.initAuthListener();
   }
 
@@ -216,7 +185,9 @@ class FirebaseAuthManager implements IAuthRepository {
           this.currentUser = snap.data() as UserProfile;
         } else {
           const email = (fbUser.email || '').toLowerCase();
-          const seeded = SEEDED_ACCOUNTS.find((a) => a.profile.email === email);
+          const seeded = APP_CONFIG.ALLOW_DEV_QUICK_LOGIN
+            ? SEEDED_ACCOUNTS.find((a) => a.profile.email === email)
+            : undefined;
           const fallbackProfile: UserProfile = seeded
             ? { ...seeded.profile, uid: fbUser.uid }
             : {
@@ -225,7 +196,7 @@ class FirebaseAuthManager implements IAuthRepository {
                 name: fbUser.displayName || email.split('@')[0] || 'Student',
                 studentId: `STU-${fbUser.uid.slice(0, 4).toUpperCase()}`,
                 department: 'Computer Science & Eng',
-                role: email === 'librarian@college.edu' ? 'admin' : 'student',
+                role: 'student',
                 createdAt: new Date().toISOString()
               };
           await setDoc(userRef, fallbackProfile);
@@ -278,7 +249,9 @@ class FirebaseAuthManager implements IAuthRepository {
         return this.currentUser;
       }
 
-      const seeded = SEEDED_ACCOUNTS.find((a) => a.profile.email === cleanEmail);
+      const seeded = APP_CONFIG.ALLOW_DEV_QUICK_LOGIN
+        ? SEEDED_ACCOUNTS.find((a) => a.profile.email === cleanEmail)
+        : undefined;
       const profile: UserProfile = seeded
         ? { ...seeded.profile, uid: cred.user.uid }
         : {
@@ -287,7 +260,7 @@ class FirebaseAuthManager implements IAuthRepository {
             name: cleanEmail.split('@')[0],
             studentId: `STU-${cred.user.uid.slice(0, 4).toUpperCase()}`,
             department: 'Computer Science & Eng',
-            role: cleanEmail === 'librarian@college.edu' ? 'admin' : 'student',
+            role: 'student',
             createdAt: new Date().toISOString()
           };
       await setDoc(doc(db, USERS_COL, cred.user.uid), profile);
@@ -297,11 +270,10 @@ class FirebaseAuthManager implements IAuthRepository {
     } catch (err: any) {
       // Auto-provision seeded dev test accounts on first click in a brand-new Firebase project
       const code = err?.code || '';
-      const seededMatch = SEEDED_ACCOUNTS.find(
-        (a) => a.profile.email === cleanEmail && a.password === password
-      );
+      const seededMatch = APP_CONFIG.ALLOW_DEV_QUICK_LOGIN
+        ? SEEDED_ACCOUNTS.find((a) => a.profile.email === cleanEmail && a.password === password)
+        : undefined;
       if (
-        APP_CONFIG.ALLOW_DEV_QUICK_LOGIN &&
         seededMatch &&
         (code === 'auth/user-not-found' || code === 'auth/invalid-credential')
       ) {
@@ -335,7 +307,8 @@ class FirebaseAuthManager implements IAuthRepository {
 
     try {
       const cred = await createUserWithEmailAndPassword(auth, cleanEmail, input.password);
-      const assignedRole: UserRole = input.role || 'student';
+      // Client-supplied roles are honoured only for dev quick-login seeding.
+      const assignedRole: UserRole = APP_CONFIG.ALLOW_DEV_QUICK_LOGIN ? input.role || 'student' : 'student';
       const assignedId =
         input.studentId?.trim() ||
         `${assignedRole === 'admin' ? 'STAFF' : 'STU'}-${cred.user.uid.slice(0, 4).toUpperCase()}`;
@@ -365,8 +338,10 @@ class FirebaseAuthManager implements IAuthRepository {
     this.notifyListeners();
   }
 
-  async switchRoleForDev(role: UserRole): Promise<UserProfile | null> {
-    if (!APP_CONFIG.ALLOW_DEV_QUICK_LOGIN) return null;
+  // Assigned in the constructor only when dev quick-login is on, so it is undefined in release.
+  switchRoleForDev?: (role: UserRole) => Promise<UserProfile | null>;
+
+  private async switchRoleForDevImpl(role: UserRole): Promise<UserProfile | null> {
     const seeded = SEEDED_ACCOUNTS.find((a) => a.profile.role === role);
     if (!seeded) return null;
     return this.signInWithEmail(seeded.profile.email, seeded.password);

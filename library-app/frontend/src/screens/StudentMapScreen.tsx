@@ -13,7 +13,7 @@ import { LibraryApiService } from '../services/api';
 import { Book, LayoutConfig, ShelfItem } from '../types';
 
 interface StudentMapScreenProps {
-  onSwitchToAdmin: () => void;
+  onSwitchToAdmin?: () => void;
 }
 
 export const StudentMapScreen: React.FC<StudentMapScreenProps> = ({ onSwitchToAdmin }) => {

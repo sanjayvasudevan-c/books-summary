@@ -21,13 +21,18 @@ export default function App() {
     return () => unsub();
   }, []);
 
-  const handleSwitchToAdmin = () => {
-    AuthService.switchRoleForDev?.('admin');
-  };
+  // Dev-only role switching: undefined (and the UI entry points hidden) when dev quick-login is off.
+  const handleSwitchToAdmin = AuthService.switchRoleForDev
+    ? () => {
+        AuthService.switchRoleForDev?.('admin');
+      }
+    : undefined;
 
-  const handleBackFromAdmin = () => {
-    AuthService.switchRoleForDev?.('student');
-  };
+  const handleBackFromAdmin = AuthService.switchRoleForDev
+    ? () => {
+        AuthService.switchRoleForDev?.('student');
+      }
+    : undefined;
 
   const handleSignOut = () => {
     AuthService.signOut();

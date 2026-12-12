@@ -13,6 +13,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path, Rect, Circle } from 'react-native-svg';
 import { AuthService } from '../services/authService';
+import { APP_CONFIG } from '../config/env';
 
 // Filled Mail Icon
 const MailFilledIcon: React.FC<{ color?: string }> = ({ color = '#64748b' }) => (
@@ -171,7 +172,8 @@ export const AuthScreen: React.FC = () => {
             Login
           </Text>
 
-          {/* Slider: Sign In | Quick Test Accounts */}
+          {/* Slider: Sign In | Quick Test Accounts (dev builds only) */}
+          {APP_CONFIG.ALLOW_DEV_QUICK_LOGIN && (
           <View className="flex-row bg-slate-100 p-1 rounded-full mb-6">
             <Pressable
               onPress={() => {
@@ -209,8 +211,9 @@ export const AuthScreen: React.FC = () => {
               </Text>
             </Pressable>
           </View>
+          )}
 
-          {tab === 'login' ? (
+          {tab === 'login' || !APP_CONFIG.ALLOW_DEV_QUICK_LOGIN ? (
             <View>
               {/* Rounded Email Input (No Border, Filled Mail Icon) */}
               <View className="flex-row items-center bg-slate-100 rounded-full px-4 mb-3.5">

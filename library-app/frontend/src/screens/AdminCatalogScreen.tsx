@@ -24,7 +24,7 @@ import { formatDisplayDate, parseLibraryDate } from '../utils/dateUtils';
 import { Book, Category, LayoutConfig, ShelfItem, ActiveRequest } from '../types';
 
 interface AdminCatalogScreenProps {
-  onBack: () => void;
+  onBack?: () => void;
   onSignOut?: () => void;
 }
 
