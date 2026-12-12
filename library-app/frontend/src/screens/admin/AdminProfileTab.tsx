@@ -14,6 +14,8 @@ interface AdminProfileTabProps {
   onOpenTerms: () => void;
   /** When given, a "Print QR labels" row is shown. */
   onOpenLabels?: () => void;
+  /** When given, a "Shelf tools" row (setup and audit) is shown. */
+  onOpenShelfTools?: () => void;
   onSignOut: () => void;
 }
 
@@ -22,6 +24,7 @@ export const AdminProfileTab: React.FC<AdminProfileTabProps> = ({
   currentAdmin,
   onOpenTerms,
   onOpenLabels,
+  onOpenShelfTools,
   onSignOut
 }) => {
   return (
@@ -95,6 +98,20 @@ export const AdminProfileTab: React.FC<AdminProfileTabProps> = ({
             <View className="flex-row items-center">
               <TermsDocIcon color="#334155" />
               <Text className="text-sm font-bold text-slate-800 ml-3">Print QR labels</Text>
+            </View>
+            <ChevronRightIcon color="#64748b" />
+          </Pressable>
+        ) : null}
+
+        {onOpenShelfTools ? (
+          <Pressable
+            onPress={onOpenShelfTools}
+            style={({ pressed }) => [{ opacity: pressed ? 0.65 : 1 }]}
+            className="flex-row items-center justify-between py-3.5"
+          >
+            <View className="flex-row items-center">
+              <TermsDocIcon color="#334155" />
+              <Text className="text-sm font-bold text-slate-800 ml-3">Shelf tools</Text>
             </View>
             <ChevronRightIcon color="#64748b" />
           </Pressable>

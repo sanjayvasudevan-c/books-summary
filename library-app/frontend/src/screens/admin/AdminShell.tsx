@@ -8,6 +8,8 @@ import { AddBookModal } from '../../components/admin/AddBookModal';
 import { BookAuditTrailModal } from '../../components/admin/BookAuditTrailModal';
 import { TermsModal } from '../../components/admin/TermsModal';
 import { LabelSheetModal } from '../../components/admin/LabelSheetModal';
+import { ShelfToolsModal } from '../../components/admin/ShelfToolsModal';
+import { ShelfAuditPanel } from '../../features/admin/shelf/ShelfAuditPanel';
 import { AdminBottomNavBar, AdminNavTab } from '../../components/BottomNavBar';
 import { Book, BookInput, ShelfItem } from '../../types';
 import { Suggestion } from '../../services/shelf/types';
@@ -75,6 +77,7 @@ export const AdminShell: React.FC<AdminShellProps> = ({ onSignOut }) => {
   const [selectedBookForQR, setSelectedBookForQR] = useState<Book | null>(null);
   const [termsModalVisible, setTermsModalVisible] = useState(false);
   const [labelsModalVisible, setLabelsModalVisible] = useState(false);
+  const [shelfToolsVisible, setShelfToolsVisible] = useState(false);
 
   // Book Audit History Modal
   const [auditModalVisible, setAuditModalVisible] = useState(false);
@@ -234,6 +237,7 @@ export const AdminShell: React.FC<AdminShellProps> = ({ onSignOut }) => {
             currentAdmin={currentAdmin}
             onOpenTerms={() => setTermsModalVisible(true)}
             onOpenLabels={() => setLabelsModalVisible(true)}
+            onOpenShelfTools={SHELF_MEMORY_ON ? () => setShelfToolsVisible(true) : undefined}
             onSignOut={() => (onSignOut ? onSignOut() : AuthService.signOut())}
           />
         )}
@@ -329,6 +333,13 @@ export const AdminShell: React.FC<AdminShellProps> = ({ onSignOut }) => {
 
       <TermsModal visible={termsModalVisible} onClose={() => setTermsModalVisible(false)} />
       <LabelSheetModal visible={labelsModalVisible} onClose={() => setLabelsModalVisible(false)} />
+      {SHELF_MEMORY_ON ? (
+        <ShelfToolsModal
+          visible={shelfToolsVisible}
+          onClose={() => setShelfToolsVisible(false)}
+          auditSection={shelfToolsVisible ? <ShelfAuditPanel /> : undefined}
+        />
+      ) : null}
 
       <QRCodeModal
         visible={qrModalVisible}

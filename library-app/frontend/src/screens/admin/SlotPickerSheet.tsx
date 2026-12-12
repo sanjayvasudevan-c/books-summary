@@ -17,7 +17,7 @@ interface Props {
   onClose: () => void;
 }
 
-const Stepper: React.FC<{ label: string; value: number; min: number; max: number; onChange: (v: number) => void }> = ({ label, value, min, max, onChange }) => (
+export const Stepper: React.FC<{ label: string; value: number; min: number; max: number; onChange: (v: number) => void }> = ({ label, value, min, max, onChange }) => (
   <View className="flex-row items-center justify-between py-1">
     <Text className="text-sm font-semibold text-slate-700">{label}</Text>
     <View className="flex-row items-center">
