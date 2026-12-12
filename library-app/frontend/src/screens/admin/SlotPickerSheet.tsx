@@ -1,9 +1,11 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Modal, Pressable, Text, View } from 'react-native';
 import { Candidate } from '../../services/shelf/types';
 import { Slot } from '../../types';
 import { formatSlot } from '../../utils/shelfUtils';
 import { LayoutConfig } from '../../types';
+import { loadSetupSummary } from '../../services/shelf/shelfRepository';
+import { SetupSummary } from '../../services/shelf/types';
 
 interface Props {
   visible: boolean;
@@ -35,6 +37,16 @@ export const Stepper: React.FC<{ label: string; value: number; min: number; max:
 /** Lists the allocator's alternatives; below them a manual shelf / bay / row picker. */
 export const SlotPickerSheet: React.FC<Props> = ({ visible, layout, alternatives, current, shelfIds, maxBay, maxRow, onPick, onClose }) => {
   const [manual, setManual] = useState<Slot>(current);
+  const [geometry, setGeometry] = useState<SetupSummary['shelves']>([]);
+  useEffect(() => {
+    if (!visible) return;
+    setManual(current);
+    loadSetupSummary().then((s) => setGeometry(s.shelves)).catch(() => setGeometry([]));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visible]);
+  // Bays, rows and shelves come from the stored geometry; the props are only the fallback while it loads.
+  const geom = geometry.find((g) => g.id === manual.shelfId);
+  const shelves = geometry.length ? geometry.map((g) => g.id) : shelfIds;
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <View className="flex-1 justify-end bg-black/40">
@@ -53,14 +65,14 @@ export const SlotPickerSheet: React.FC<Props> = ({ visible, layout, alternatives
           ))}
           <Text className="text-xs font-bold text-slate-400 mt-4 mb-2">Another shelf</Text>
           <View className="flex-row flex-wrap">
-            {shelfIds.map((id) => (
+            {shelves.map((id) => (
               <Pressable key={id} onPress={() => setManual({ ...manual, shelfId: id })} className={`px-3 py-1.5 mr-2 mb-2 rounded-full ${manual.shelfId === id ? 'bg-sky-600' : 'bg-slate-200'}`}>
                 <Text className={`text-xs font-bold ${manual.shelfId === id ? 'text-white' : 'text-slate-700'}`}>{id}</Text>
               </Pressable>
             ))}
           </View>
-          <Stepper label="Bay" value={manual.bay} min={1} max={maxBay} onChange={(bay) => setManual({ ...manual, bay })} />
-          <Stepper label="Row" value={manual.row} min={1} max={maxRow} onChange={(row) => setManual({ ...manual, row })} />
+          <Stepper label="Bay" value={manual.bay} min={1} max={geom?.bays ?? maxBay} onChange={(bay) => setManual({ ...manual, bay })} />
+          <Stepper label="Row" value={manual.row} min={1} max={geom?.rows ?? maxRow} onChange={(row) => setManual({ ...manual, row })} />
           <Pressable onPress={() => onPick(manual)} className="mt-3 py-3 bg-sky-600 rounded-full items-center">
             <Text className="text-sm font-black text-white">Place at {formatSlot(manual, layout)}</Text>
           </Pressable>

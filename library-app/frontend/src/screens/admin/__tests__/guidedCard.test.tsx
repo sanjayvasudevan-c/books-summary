@@ -4,6 +4,13 @@ import { layoutFixture } from '../../../components/map3d/__tests__/__fixtures__/
 import { ReshelveItem } from '../reshelveStorage';
 
 jest.mock('../../../components/Map3DView', () => ({ Map3DView: () => null }));
+jest.mock('../../../services/shelf/shelfRepository', () => ({
+  loadSetupSummary: jest.fn(async () => ({
+    shelves: [{ id: 'SH-CS-1', label: 'CS 1', bays: 26, rows: 4, slotCapacity: 35, placed: 0, capacity: 1, fillPct: 0 }],
+    suggestions: [],
+    lastRun: null
+  }))
+}));
 
 import { GuidedReshelveModal } from '../GuidedReshelveModal';
 
@@ -74,6 +81,15 @@ describe('guided reshelve card', () => {
   it('shows a status message when given', async () => {
     const { ui } = await setup(withSuggestion, { statusMessage: 'That spot just filled up. Showing the next best spot.' });
     expect(await ui.findByText('That spot just filled up. Showing the next best spot.')).toBeTruthy();
+  });
+
+  it('the manual picker follows the stored geometry (26 bays), not a hard-coded 17', async () => {
+    const { ui, props } = await setup(withSuggestion);
+    await fireEvent.press(await ui.findByText('Choose another'));
+    await ui.findByText(/Place at/);
+    for (let i = 0; i < 40; i++) await fireEvent.press(ui.getByLabelText('Bay plus'));
+    await fireEvent.press(await ui.findByText(/Place at .*Bay 26 · Row 2/));
+    await waitFor(() => expect(props.onMarkReshelvedAt).toHaveBeenCalledWith('RT-1', { shelfId: 'SH-CS-1', bay: 26, row: 2 }));
   });
 
   it('a second tap while the first confirm is in flight is ignored', async () => {
