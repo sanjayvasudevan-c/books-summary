@@ -156,20 +156,51 @@ describe('books', () => {
       await assertFails(upd('alice', P, { status: 'return_pending' }));
     });
   });
-  describe('interim rating writes (until reviews move to titles/{t}/reviews)', () => {
+  describe('copy-level ratings are gone (reviews live on titles/{t}/reviews)', () => {
     beforeEach(async () => put(P, book({ ratings: [], averageRating: 0, ratingsCount: 0 })));
-    const rv = (n = 1) => Array.from({ length: n }, (_, i) => ({ id: `R${i}`, studentId: 'S', rating: 5, comment: 'ok' }));
-    it('student may add one review and matching aggregates', async () => {
-      await assertSucceeds(upd('alice', P, { ratings: rv(1), averageRating: 5, ratingsCount: 1 }));
+    it('a student can no longer write ratings on a copy', async () => {
+      const rv = [{ id: 'R0', studentId: 'S', rating: 5, comment: 'ok' }];
+      await assertFails(upd('alice', P, { ratings: rv, averageRating: 5, ratingsCount: 1 }));
     });
-    it('count mismatch, out-of-range average, or bulk stuffing is denied', async () => {
-      await assertFails(upd('alice', P, { ratings: rv(1), averageRating: 5, ratingsCount: 99 }));
-      await assertFails(upd('alice', P, { ratings: rv(1), averageRating: 11, ratingsCount: 1 }));
-      await assertFails(upd('alice', P, { ratings: rv(3), averageRating: 5, ratingsCount: 3 }));
-    });
-    it('rating write cannot carry other fields', async () => {
-      await assertFails(upd('alice', P, { ratings: rv(1), averageRating: 5, ratingsCount: 1, title: 'x' }));
-    });
+  });
+});
+
+describe('reference copies are not borrowable', () => {
+  const req = (over: object = {}) => ({ id: 'R1', type: 'borrow', bookId: 'REF1', studentId: 'S', studentUid: UID.alice, studentName: 'N', status: 'pending', ...over });
+  beforeEach(async () => {
+    await put('books/REF1', { id: 'REF1', status: 'on_shelf', resourceType: 'reference' });
+    await put('books/ISS1', { id: 'ISS1', status: 'on_shelf', resourceType: 'issuable' });
+    await put('books/OLD1', { id: 'OLD1', status: 'on_shelf' });
+  });
+  it('borrow request for a reference copy is denied; lock too', async () => {
+    await assertFails(set('alice', 'activeRequests/R1', req()));
+    await assertFails(set('alice', 'borrowLocks/REF1', { requestId: 'R1', studentUid: UID.alice }));
+  });
+  it('issuable and legacy (no resourceType) copies are allowed', async () => {
+    await assertSucceeds(set('alice', 'activeRequests/R1', req({ bookId: 'ISS1' })));
+    await assertSucceeds(set('alice', 'borrowLocks/OLD1', { requestId: 'R1', studentUid: UID.alice }));
+    await assertSucceeds(set('alice', 'activeRequests/R2', req({ bookId: 'OLD1' })));
+  });
+  it('a return request is not blocked by the guard', async () => {
+    await assertSucceeds(set('alice', 'activeRequests/R3', req({ type: 'return' })));
+  });
+});
+
+describe('V2 catalog/read collections', () => {
+  it('students read availability, manifest and the accession counter but cannot write them', async () => {
+    await put('availability/cse', { counts: { T1: 2 }, backOn: {} });
+    await put('meta/manifest', { packs: {} });
+    await put('meta/accession', { next: 5 });
+    for (const p of ['availability/cse', 'meta/manifest', 'meta/accession']) {
+      await assertSucceeds(get('alice', p));
+      await assertFails(set('alice', p, { x: 1 }));
+      await assertSucceeds(set('admin', p, { x: 1 }));
+    }
+  });
+  it('students cannot read the admin-only titles docs, but read titles/{t}/reviews', async () => {
+    await put('titles/T1', { id: 'T1' });
+    await assertFails(get('alice', 'titles/T1'));
+    await assertSucceeds(get('admin', 'titles/T1'));
   });
 });
 

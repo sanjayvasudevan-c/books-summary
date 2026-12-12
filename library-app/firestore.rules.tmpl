@@ -11,6 +11,12 @@ service cloud.firestore {
     function me() { return request.auth.uid; }
     function onlyKeys(k) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(k); }
 
+    // Reference copies are never issuable; a missing copy is left to the lending transaction to reject.
+    function notReference(copyId) {
+      return !exists(/databases/$(database)/documents/books/$(copyId))
+        || get(/databases/$(database)/documents/books/$(copyId)).data.get('resourceType', 'issuable') != 'reference';
+    }
+
     function db() { return /databases/$(database)/documents; }
     function validRating(d) {
       return d.rating is int && d.rating >= 1 && d.rating <= 5
@@ -39,14 +45,7 @@ service cloud.firestore {
             && resource.data.status == 'borrowed'
             && request.resource.data.status == 'return_pending'
             && exists(/databases/$(database)/documents/bookCustody/$(c))
-            && get(/databases/$(database)/documents/bookCustody/$(c)).data.uid == me())
-        // interim: reviews still live on the copy until they move to titles/{t}/reviews
-        || (authed() && onlyKeys(['ratings', 'averageRating', 'ratingsCount'])
-            && request.resource.data.ratings is list
-            && request.resource.data.ratingsCount == request.resource.data.ratings.size()
-            && request.resource.data.ratings.size() <= resource.data.get('ratings', []).size() + 1
-            && (request.resource.data.averageRating is int || request.resource.data.averageRating is float)
-            && request.resource.data.averageRating >= 0 && request.resource.data.averageRating <= 5);
+            && get(/databases/$(database)/documents/bookCustody/$(c)).data.uid == me());
     }
     match /bookCustody/{c} {
       allow read: if isAdmin() || (authed() && resource.data.uid == me());
@@ -54,7 +53,7 @@ service cloud.firestore {
     }
     match /borrowLocks/{b} {
       allow read: if authed();
-      allow create: if authed() && request.resource.data.studentUid == me();
+      allow create: if authed() && request.resource.data.studentUid == me() && notReference(b);
       allow update, delete: if isAdmin();
     }
     match /activeRequests/{r} {
@@ -63,7 +62,8 @@ service cloud.firestore {
       allow list: if isAdmin() || (authed() && resource.data.studentUid == me());
       allow create: if isAdmin() || (authed() && request.resource.data.studentUid == me()
         && request.resource.data.status == 'pending'
-        && request.resource.data.type in ['borrow', 'return']);
+        && request.resource.data.type in ['borrow', 'return']
+        && (request.resource.data.type == 'return' || notReference(request.resource.data.bookId)));
       allow update, delete: if isAdmin();
     }
     match /loans/{l} {
