@@ -164,7 +164,7 @@ export type BillReceipt = StudentLoan;
 // ----------------------------------------------------------------------------
 // Authentication & User Session Models (Firestore users/{uid} 1:1 Mirror)
 // ----------------------------------------------------------------------------
-export type UserRole = 'student' | 'admin';
+export type UserRole = 'student' | 'admin' | 'editor' | 'club_owner';
 
 export interface UserProfile {
   uid: string;

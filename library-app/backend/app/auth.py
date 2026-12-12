@@ -14,7 +14,8 @@ log = logging.getLogger(__name__)
 class CurrentUser:
     uid: str
     email: str
-    role: str  # 'student' | 'admin'
+    role: str  # 'student' | 'admin' | 'editor' | 'club_owner'
+    club_id: str | None = None
 
 
 def email_in_domain(email: str, domain: str) -> bool:
@@ -64,14 +65,33 @@ def require_user(
     if not isinstance(email, str) or not email_in_domain(email, settings.college_domain):
         raise HTTPException(status_code=403, detail="domain_not_allowed")
 
-    role = "admin" if claims.get("role") == "admin" else "student"
-    return CurrentUser(uid=str(claims.get("uid") or claims.get("user_id") or ""), email=email, role=role)
+    role = claims.get("role") if claims.get("role") in ("admin", "editor", "club_owner") else "student"
+    club_id = claims.get("clubId") if isinstance(claims.get("clubId"), str) and claims.get("clubId") else None
+    if role == "club_owner" and not club_id:
+        role = "student"  # fail closed: an owner without a club has no rights
+    if role != "club_owner":
+        club_id = None
+    return CurrentUser(uid=str(claims.get("uid") or claims.get("user_id") or ""), email=email, role=role, club_id=club_id)
 
 
 def require_admin(user: CurrentUser = Depends(require_user)) -> CurrentUser:
     if user.role != "admin":
         raise HTTPException(status_code=403, detail="admin_required")
     return user
+
+
+def require_roles(*allowed: str):
+    """Dependency factory: the user's role must be one of `allowed` (403 role_required)."""
+
+    def dep(user: CurrentUser = Depends(require_user)) -> CurrentUser:
+        if user.role not in allowed:
+            raise HTTPException(status_code=403, detail="role_required")
+        return user
+
+    return dep
+
+
+require_content_team = require_roles("admin", "editor", "club_owner")
 
 
 def require_google_oidc(

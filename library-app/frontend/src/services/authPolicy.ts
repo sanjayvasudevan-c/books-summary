@@ -7,9 +7,18 @@ export function emailInDomain(email: string, domain: string): boolean {
   return email.split('@')[1].trim().toLowerCase() === domain.trim().toLowerCase();
 }
 
-/** The `role` custom claim is the only authority: exactly 'admin' means admin, everything else is student. */
+const ROLES: readonly UserRole[] = ['admin', 'editor', 'club_owner'];
+
+/** The `role` custom claim is the only authority: an exact known string, everything else is student. */
 export function roleFromClaims(claims: Record<string, unknown> | null | undefined): UserRole {
-  return claims && claims.role === 'admin' ? 'admin' : 'student';
+  const r = claims?.role;
+  return typeof r === 'string' && (ROLES as readonly string[]).includes(r) ? (r as UserRole) : 'student';
+}
+
+/** The club a `club_owner` may edit, from the `clubId` claim; null for every other role. */
+export function clubIdFromClaims(claims: Record<string, unknown> | null | undefined): string | null {
+  const c = claims?.clubId;
+  return claims?.role === 'club_owner' && typeof c === 'string' && c ? c : null;
 }
 
 /** Thrown when sign-in/registration succeeded but the email is not verified yet. Message is user-facing. */

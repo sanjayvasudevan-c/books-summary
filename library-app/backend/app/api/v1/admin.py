@@ -32,7 +32,8 @@ def write_audit(entry: dict) -> None:
 class RoleRequest(BaseModel):
     email: str | None = None
     uid: str | None = None
-    role: Literal["admin", "student"]
+    role: Literal["admin", "editor", "club_owner", "student"]
+    clubId: str | None = None
 
 
 @router.post("/roles")
@@ -47,7 +48,7 @@ def set_role(
         raise HTTPException(status_code=403, detail="cannot_change_own_role")
     try:
         result = roles.grant_role(
-            auth_mod, role=body.role, domain=settings.college_domain, uid=body.uid, email=body.email
+            auth_mod, role=body.role, domain=settings.college_domain, uid=body.uid, email=body.email, club_id=body.clubId
         )
     except LookupError:
         raise HTTPException(status_code=404, detail="user_not_found")
@@ -56,6 +57,6 @@ def set_role(
     if result["uid"] == user.uid:
         raise HTTPException(status_code=403, detail="cannot_change_own_role")
     write_audit(
-        {"actorUid": user.uid, "action": "role.set", "target": result["uid"], "summary": f"role={body.role}"}
+        {"actorUid": user.uid, "action": "role.set", "target": result["uid"], "summary": f"role={body.role}" + (f" club={body.clubId}" if body.clubId else "")}
     )
     return result

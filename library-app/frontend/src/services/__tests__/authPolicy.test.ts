@@ -1,4 +1,4 @@
-import { emailInDomain, roleFromClaims, VerificationRequiredError } from '../authPolicy';
+import { clubIdFromClaims, emailInDomain, roleFromClaims, VerificationRequiredError } from '../authPolicy';
 
 describe('emailInDomain', () => {
   it.each([
@@ -26,6 +26,22 @@ describe('roleFromClaims', () => {
       expect(roleFromClaims(c as any)).toBe('student');
     }
   );
+});
+
+describe('editor and club_owner claims', () => {
+  it.each(['editor', 'club_owner', 'admin'])('role %s is kept', (r) => {
+    expect(roleFromClaims({ role: r })).toBe(r);
+  });
+  it.each([{ role: 'EDITOR' }, { role: 'root' }])('unknown %p is student', (c) => {
+    expect(roleFromClaims(c)).toBe('student');
+  });
+  it('clubIdFromClaims only for club_owner with a non-empty id', () => {
+    expect(clubIdFromClaims({ role: 'club_owner', clubId: 'c1' })).toBe('c1');
+    expect(clubIdFromClaims({ role: 'club_owner' })).toBeNull();
+    expect(clubIdFromClaims({ role: 'club_owner', clubId: '' })).toBeNull();
+    expect(clubIdFromClaims({ role: 'admin', clubId: 'c1' })).toBeNull();
+    expect(clubIdFromClaims(null)).toBeNull();
+  });
 });
 
 describe('VerificationRequiredError', () => {

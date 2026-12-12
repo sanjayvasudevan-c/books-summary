@@ -180,3 +180,30 @@ def test_firebase_token_not_accepted_as_oidc_even_if_firebase_verifier_would(cli
     patch_firebase(monkeypatch, GOOD)
     patch_oidc(monkeypatch, exc=ValueError("bad"))
     assert client.post("/internal/ping", headers=bearer()).status_code == 401
+
+
+def test_editor_and_club_owner_claims(client, monkeypatch):
+    patch_firebase(monkeypatch, {**GOOD, "role": "editor"})
+    assert client.get("/v1/me", headers=bearer()).json()["role"] == "editor"
+    patch_firebase(monkeypatch, {**GOOD, "role": "club_owner", "clubId": "c1"})
+    body = client.get("/v1/me", headers=bearer()).json()
+    assert body["role"] == "club_owner" and body["clubId"] == "c1"
+
+
+def test_club_owner_without_club_is_student_and_stray_club_ignored(client, monkeypatch):
+    patch_firebase(monkeypatch, {**GOOD, "role": "club_owner"})
+    assert client.get("/v1/me", headers=bearer()).json()["role"] == "student"
+    patch_firebase(monkeypatch, {**GOOD, "role": "editor", "clubId": "c1"})
+    assert "clubId" not in client.get("/v1/me", headers=bearer()).json()
+
+
+def test_require_roles_dependency():
+    from fastapi import HTTPException
+
+    from app.auth import CurrentUser, require_roles
+
+    dep = require_roles("admin", "editor")
+    assert dep(CurrentUser("u", "a@b", "editor")).role == "editor"
+    with pytest.raises(HTTPException) as e:
+        dep(CurrentUser("u", "a@b", "club_owner", "c1"))
+    assert e.value.status_code == 403 and e.value.detail == "role_required"

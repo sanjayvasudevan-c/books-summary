@@ -192,3 +192,48 @@ def test_route_unknown_user_404_and_off_domain_400(routed):
     h = as_({**GOOD, "role": "admin"})
     assert client.post("/v1/admin/roles", json={"email": "nobody@college.edu", "role": "admin"}, headers=h).status_code == 404
     assert client.post("/v1/admin/roles", json={"email": "out@evil.com", "role": "admin"}, headers=h).status_code == 400
+
+
+# ---- V4: editor and club_owner ----
+
+
+def test_editor_role_sets_claim_and_revokes():
+    a = fake()
+    r = roles.grant_role(a, email="stu@college.edu", role="editor", domain=DOMAIN)
+    assert a.claims_set["s1"] == {"foo": 1, "role": "editor"} and a.revoked == ["s1"] and r["changed"] is True
+
+
+def test_club_owner_needs_club_id_and_sets_both_claims():
+    a = fake()
+    with pytest.raises(roles.RoleError):
+        roles.grant_role(a, email="stu@college.edu", role="club_owner", domain=DOMAIN)
+    r = roles.grant_role(a, email="stu@college.edu", role="club_owner", domain=DOMAIN, club_id="tech-circle")
+    assert a.claims_set["s1"] == {"foo": 1, "role": "club_owner", "clubId": "tech-circle"} and r["clubId"] == "tech-circle"
+
+
+def test_club_owner_back_to_student_removes_both():
+    a = fake()
+    a.users["s1"]["claims"] = {"role": "club_owner", "clubId": "c1", "foo": 1}
+    roles.grant_role(a, uid="s1", role="student", domain=DOMAIN)
+    assert a.claims_set["s1"] == {"foo": 1}
+
+
+def test_admin_with_club_id_rejected_and_club_change_counts_as_change():
+    a = fake()
+    with pytest.raises(roles.RoleError):
+        roles.grant_role(a, uid="s1", role="admin", domain=DOMAIN, club_id="c1")
+    a.users["s1"]["claims"] = {"role": "club_owner", "clubId": "c1"}
+    r = roles.grant_role(a, uid="s1", role="club_owner", domain=DOMAIN, club_id="c2")
+    assert r["changed"] is True and a.claims_set["s1"]["clubId"] == "c2"
+
+
+def test_route_editor_forbidden_and_owner_grant_audited(routed):
+    client, a, audit, as_ = routed
+    h = as_({**GOOD, "uid": "e1", "role": "editor"})
+    assert client.post("/v1/admin/roles", json={"email": "stu@college.edu", "role": "editor"}, headers=h).status_code == 403
+    h = as_({**GOOD, "role": "admin"})
+    r = client.post("/v1/admin/roles", json={"email": "stu@college.edu", "role": "club_owner", "clubId": "c1"}, headers=h)
+    assert r.status_code == 200 and r.json()["clubId"] == "c1"
+    assert "club=c1" in audit[-1]["summary"]
+    r = client.post("/v1/admin/roles", json={"email": "stu@college.edu", "role": "club_owner"}, headers=h)
+    assert r.status_code == 400
