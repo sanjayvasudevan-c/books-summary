@@ -11,6 +11,7 @@ import { ProfileScreen } from './ProfileScreen';
 import { BookDetailModal } from '../components/BookDetailModal';
 import { NotificationsScreen } from '../features/notifications/NotificationsScreen';
 import { useNotifications } from '../hooks/useNotifications';
+import { ExploreStack } from '../features/explore/ExploreStack';
 import { LibraryApiService } from '../services/api';
 import { catalogToBooks } from '../services/catalogRepository';
 import { useCatalog } from '../hooks/useCatalog';
@@ -36,6 +37,7 @@ export const StudentMapScreen: React.FC<StudentMapScreenProps> = ({ onSwitchToAd
 
   const [noticesOpen, setNoticesOpen] = useState(false);
   const notices = useNotifications(true);
+  const [exploreOpen, setExploreOpen] = useState(false);
 
   // Virtual Librarian Modal State
   const [librarianModalVisible, setLibrarianModalVisible] = useState(false);
@@ -93,6 +95,13 @@ export const StudentMapScreen: React.FC<StudentMapScreenProps> = ({ onSwitchToAd
                 {notices.unread > 0 ? `Notices (${notices.unread})` : 'Notices'}
               </Text>
             </Pressable>
+            <Pressable
+              testID="open-explore"
+              onPress={() => setExploreOpen(true)}
+              className="absolute top-12 right-4 px-4 py-2 rounded-full bg-white border border-slate-200 shadow-sm"
+            >
+              <Text className="text-sm font-bold text-sky-700">Explore</Text>
+            </Pressable>
           </View>
         )}
 
@@ -133,6 +142,20 @@ export const StudentMapScreen: React.FC<StudentMapScreenProps> = ({ onSwitchToAd
             onRead={notices.markRead}
             onRefresh={notices.reload}
             onClose={() => setNoticesOpen(false)}
+          />
+        </View>
+      ) : null}
+
+      {exploreOpen ? (
+        <View className="absolute inset-0 bg-white">
+          <ExploreStack
+            onExit={() => setExploreOpen(false)}
+            onShowOnMap={(section) => {
+              const item = layout?.items.find((i) => i.type === 'shelf' && i.shelfId === section);
+              setExploreOpen(false);
+              setCurrentTab('home');
+              if (item) handleShelfSelect(item);
+            }}
           />
         </View>
       ) : null}
