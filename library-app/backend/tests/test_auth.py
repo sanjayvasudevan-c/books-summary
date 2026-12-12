@@ -1,0 +1,182 @@
+import pytest
+from fastapi import Depends
+from firebase_admin import auth as fb_auth
+
+import app.auth as auth_mod
+from app.auth import CurrentUser, email_in_domain, require_admin
+from main import create_app
+from fastapi.testclient import TestClient
+from tests.conftest import SA, make_settings
+
+GOOD = {"uid": "u1", "email": "a@college.edu", "email_verified": True}
+
+
+def patch_firebase(monkeypatch, result=None, exc=None):
+    def fake(token):
+        if exc is not None:
+            raise exc
+        return result
+
+    monkeypatch.setattr(auth_mod, "verify_firebase_token", fake)
+
+
+def bearer(t="tok"):
+    return {"Authorization": f"Bearer {t}"}
+
+
+def test_health_open(client):
+    assert client.get("/health").status_code == 200
+
+
+def test_me_without_header_is_401(client):
+    assert client.get("/v1/me").status_code == 401
+
+
+@pytest.mark.parametrize("header", ["Bearer", "Bearer ", "Token x", "Basic abc", "Bearer a b", ""])
+def test_malformed_authorization_is_401(client, monkeypatch, header):
+    patch_firebase(monkeypatch, GOOD)
+    assert client.get("/v1/me", headers={"Authorization": header}).status_code == 401
+
+
+def test_lowercase_scheme_is_accepted(client, monkeypatch):
+    patch_firebase(monkeypatch, GOOD)
+    assert client.get("/v1/me", headers={"Authorization": "bearer x"}).status_code == 200
+
+
+@pytest.mark.parametrize(
+    "exc",
+    [
+        fb_auth.RevokedIdTokenError("revoked"),
+        fb_auth.ExpiredIdTokenError("expired", cause=None),
+        fb_auth.InvalidIdTokenError("invalid"),
+        ValueError("garbage"),
+        RuntimeError("boom"),
+    ],
+)
+def test_verification_failures_are_401_never_500(client, monkeypatch, exc):
+    patch_firebase(monkeypatch, exc=exc)
+    r = client.get("/v1/me", headers=bearer())
+    assert r.status_code == 401
+    assert "boom" not in r.text
+
+
+def test_unverified_email_is_403(client, monkeypatch):
+    patch_firebase(monkeypatch, {**GOOD, "email_verified": False})
+    r = client.get("/v1/me", headers=bearer())
+    assert r.status_code == 403
+    assert r.json()["detail"] == "email_not_verified"
+
+
+def test_missing_email_verified_claim_is_403(client, monkeypatch):
+    patch_firebase(monkeypatch, {"uid": "u1", "email": "a@college.edu"})
+    assert client.get("/v1/me", headers=bearer()).status_code == 403
+
+
+@pytest.mark.parametrize(
+    "email,expected",
+    [
+        ("a@college.edu", True),
+        ("A@COLLEGE.EDU", True),
+        ("a@college.edu.evil.com", False),
+        ("a@evilcollege.edu", False),
+        ("a@sub.college.edu", False),
+        ("college.edu", False),
+        ("a@b@college.edu", True),  # rpartition('@'): only the last part is the domain
+        ("", False),
+    ],
+)
+def test_email_in_domain(email, expected):
+    assert email_in_domain(email, "college.edu") is expected
+
+
+def test_empty_domain_setting_denies_everyone():
+    assert email_in_domain("a@college.edu", "") is False
+
+
+@pytest.mark.parametrize("email", ["x@college.edu.evil.com", "x@evilcollege.edu", None])
+def test_off_domain_user_is_403(client, monkeypatch, email):
+    patch_firebase(monkeypatch, {"uid": "u", "email": email, "email_verified": True})
+    assert client.get("/v1/me", headers=bearer()).status_code == 403
+
+
+def test_role_defaults_to_student(client, monkeypatch):
+    patch_firebase(monkeypatch, GOOD)
+    assert client.get("/v1/me", headers=bearer()).json() == {
+        "uid": "u1", "email": "a@college.edu", "role": "student"
+    }
+
+
+def test_admin_role_claim(client, monkeypatch):
+    patch_firebase(monkeypatch, {**GOOD, "role": "admin"})
+    assert client.get("/v1/me", headers=bearer()).json()["role"] == "admin"
+
+
+@pytest.mark.parametrize("claim", ["Admin", "superuser", True, None, ["admin"]])
+def test_non_exact_role_claim_is_student(client, monkeypatch, claim):
+    patch_firebase(monkeypatch, {**GOOD, "role": claim})
+    assert client.get("/v1/me", headers=bearer()).json()["role"] == "student"
+
+
+def test_require_admin(monkeypatch):
+    app = create_app(make_settings())
+
+    @app.get("/v1/admin-only")
+    def admin_only(user: CurrentUser = Depends(require_admin)):
+        return {"ok": True}
+
+    c = TestClient(app)
+    patch_firebase(monkeypatch, GOOD)
+    assert c.get("/v1/admin-only", headers=bearer()).status_code == 403
+    patch_firebase(monkeypatch, {**GOOD, "role": "admin"})
+    assert c.get("/v1/admin-only", headers=bearer()).status_code == 200
+
+
+# ---- /internal (Google OIDC) ----
+
+
+def patch_oidc(monkeypatch, result=None, exc=None):
+    def fake(token, audience):
+        assert audience == "https://api"
+        if exc is not None:
+            raise exc
+        return result
+
+    monkeypatch.setattr(auth_mod, "verify_google_oidc", fake)
+
+
+def test_internal_requires_header(client):
+    assert client.post("/internal/ping").status_code == 401
+
+
+def test_internal_wrong_service_account_is_403(client, monkeypatch):
+    patch_oidc(monkeypatch, {"email": "other@x", "email_verified": True})
+    assert client.post("/internal/ping", headers=bearer()).status_code == 403
+
+
+def test_internal_unverified_sa_email_is_403(client, monkeypatch):
+    patch_oidc(monkeypatch, {"email": SA, "email_verified": False})
+    assert client.post("/internal/ping", headers=bearer()).status_code == 403
+
+
+def test_internal_correct_sa_is_200(client, monkeypatch):
+    patch_oidc(monkeypatch, {"email": SA, "email_verified": True})
+    r = client.post("/internal/ping", headers=bearer())
+    assert r.status_code == 200 and r.json() == {"ok": True}
+
+
+def test_internal_rejects_firebase_user_token(client, monkeypatch):
+    patch_oidc(monkeypatch, exc=ValueError("Wrong issuer"))
+    assert client.post("/internal/ping", headers=bearer()).status_code == 401
+
+
+def test_internal_denies_when_sa_not_configured(monkeypatch):
+    c = TestClient(create_app(make_settings(scheduler_sa_email="")))
+    patch_oidc(monkeypatch, {"email": "", "email_verified": True})
+    assert c.post("/internal/ping", headers=bearer()).status_code == 403
+
+
+def test_firebase_token_not_accepted_as_oidc_even_if_firebase_verifier_would(client, monkeypatch):
+    # /internal must not fall back to the Firebase verifier.
+    patch_firebase(monkeypatch, GOOD)
+    patch_oidc(monkeypatch, exc=ValueError("bad"))
+    assert client.post("/internal/ping", headers=bearer()).status_code == 401
