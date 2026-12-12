@@ -120,10 +120,21 @@ service cloud.firestore {
     match /weeklyIssues/{x} { allow read, write: if isAdmin(); }
 
     // ---- shelf operations (admin) ----
-    match /reshelveTasks/{x} { allow read, create, update: if isAdmin(); allow delete: if false; }
+    match /reshelveTasks/{x} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() && request.resource.data.status == 'pending' && request.resource.data.copyId is string;
+      allow update: if isAdmin() && onlyKeys(['status', 'doneAt', 'doneBy', 'finalSlot', 'suggestion']);
+      allow delete: if false;
+    }
     match /placementRuns/{x} { allow read, create, update: if isAdmin(); allow delete: if false; }
     match /shelfModel/{x}    { allow read, create, update: if isAdmin(); allow delete: if false; }
-    match /locationEvents/{x} { allow read, create: if isAdmin(); allow update, delete: if false; }
+    match /locationEvents/{x} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() && request.resource.data.actorUid == me()
+        && request.resource.data.copyId is string && request.resource.data.to is map
+        && request.resource.data.reason in ['seed', 'reshelve', 'add', 'move', 'audit'];
+      allow update, delete: if false;
+    }
 
     // ---- student-originated ----
     match /feedback/{x} {

@@ -396,7 +396,7 @@ describe('own reviews across titles (collection group)', () => {
 });
 
 describe('admin-only operational collections', () => {
-  for (const col of ['reshelveTasks', 'placementRuns', 'shelfModel']) {
+  for (const col of ['placementRuns', 'shelfModel']) {
     it(`${col}: student denied; admin reads, creates, updates; nobody deletes`, async () => {
       await put(`${col}/d1`, { a: 1 });
       await assertFails(get('alice', `${col}/d1`));
@@ -407,13 +407,63 @@ describe('admin-only operational collections', () => {
       await assertFails(del('admin', `${col}/d1`));
     });
   }
+  it('shelfModel/suggestions follows the same admin-only row', async () => {
+    await assertFails(set('alice', 'shelfModel/suggestions', { items: [] }));
+    await assertSucceeds(set('admin', 'shelfModel/suggestions', { items: [] }));
+    await assertFails(get('alice', 'shelfModel/suggestions'));
+  });
+  const task = (over: object = {}) => ({ copyId: 'LIB1:ACC-1', title: 'T', status: 'pending', createdAt: 'now', ...over });
+  it('reshelveTasks: student denied, admin creates pending tasks only, nobody deletes', async () => {
+    await assertFails(set('alice', 'reshelveTasks/t1', task()));
+    await assertFails(get('alice', 'reshelveTasks/t1'));
+    await assertFails(set('unverifiedAdmin', 'reshelveTasks/t1', task()));
+    await assertFails(set('offdomainAdmin', 'reshelveTasks/t1', task()));
+    await assertFails(set('admin', 'reshelveTasks/t1', task({ status: 'done' })));
+    await assertSucceeds(set('admin', 'reshelveTasks/t1', task()));
+    await assertSucceeds(get('admin', 'reshelveTasks/t1'));
+    await assertFails(del('admin', 'reshelveTasks/t1'));
+  });
+  it('reshelveTasks update: only the completion keys (and suggestion refresh) change', async () => {
+    await put('reshelveTasks/t2', task());
+    await assertFails(upd('alice', 'reshelveTasks/t2', { status: 'done' }));
+    await assertFails(upd('admin', 'reshelveTasks/t2', { copyId: 'LIB1:ACC-2' }));
+    await assertSucceeds(upd('admin', 'reshelveTasks/t2', { suggestion: { best: {} } }));
+    await assertSucceeds(
+      upd('admin', 'reshelveTasks/t2', { status: 'done', doneAt: 'now', doneBy: UID.admin, finalSlot: { shelfId: 'S', bay: 1, row: 1 } })
+    );
+  });
+  const ev = (over: object = {}) => ({ copyId: 'C1', to: { shelfId: 'S', bay: 1, row: 1 }, reason: 'reshelve', actorUid: UID.admin, at: 'now', ...over });
   it('locationEvents is append-only: admin creates and reads, never updates or deletes', async () => {
-    await assertFails(set('alice', 'locationEvents/e1', { copyId: 'C1' }));
-    await assertSucceeds(set('admin', 'locationEvents/e1', { copyId: 'C1' }));
+    await assertFails(set('alice', 'locationEvents/e1', ev({ actorUid: UID.alice })));
+    await assertSucceeds(set('admin', 'locationEvents/e1', ev()));
     await assertSucceeds(get('admin', 'locationEvents/e1'));
     await assertFails(get('alice', 'locationEvents/e1'));
     await assertFails(upd('admin', 'locationEvents/e1', { copyId: 'C2' }));
     await assertFails(del('admin', 'locationEvents/e1'));
+  });
+  it('locationEvents create must carry the admin uid, a map target and a known reason', async () => {
+    await assertFails(set('admin', 'locationEvents/e2', ev({ actorUid: UID.bob })));
+    await assertFails(set('admin', 'locationEvents/e3', ev({ reason: 'x' })));
+    await assertFails(set('admin', 'locationEvents/e4', ev({ to: 'S' })));
+    await assertFails(set('admin', 'locationEvents/e5', ev({ copyId: 5 })));
+  });
+  it('shelves: students read, only admin writes, nobody deletes', async () => {
+    await put('shelves/SH-A', { label: 'A', bays: 2, rows: 2, slotCapacity: 3, slots: {} });
+    await assertSucceeds(get('alice', 'shelves/SH-A'));
+    await assertFails(upd('alice', 'shelves/SH-A', { bays: 9 }));
+    await assertSucceeds(upd('admin', 'shelves/SH-A', { 'slots.B01R1': { cap: 3, used: 1 } }));
+    await assertFails(get('anon', 'shelves/SH-A'));
+  });
+  it('config/shelfRules: students read, only admin writes', async () => {
+    await put('config/shelfRules', { v: 1, callRanges: [] });
+    await assertSucceeds(get('alice', 'config/shelfRules'));
+    await assertFails(upd('alice', 'config/shelfRules', { v: 2 }));
+    await assertSucceeds(upd('admin', 'config/shelfRules', { v: 2 }));
+  });
+  it('books.loc: students cannot write a location, admin can', async () => {
+    await put('books/LIB1:ACC-1', { status: 'on_shelf', shelfId: 'S', row: 1, loc: null });
+    await assertFails(upd('alice', 'books/LIB1:ACC-1', { loc: { shelfId: 'S', bay: 1, row: 1 } }));
+    await assertSucceeds(upd('admin', 'books/LIB1:ACC-1', { loc: { shelfId: 'S', bay: 1, row: 1 } }));
   });
 });
 
