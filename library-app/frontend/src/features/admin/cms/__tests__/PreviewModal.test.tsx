@@ -20,7 +20,7 @@ describe('PreviewModal', () => {
     for (const t of CONTENT_TYPES) {
       const ui = await render(<PreviewModal visible type={t} value={{}} onClose={jest.fn()} />);
       expect(ui.getByText('Preview as student')).toBeTruthy();
-      ui.unmount();
+      await ui.unmount();
     }
   });
   it('renders nothing visible when not visible', async () => {
