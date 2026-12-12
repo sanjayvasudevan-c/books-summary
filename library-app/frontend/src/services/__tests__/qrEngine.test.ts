@@ -60,3 +60,12 @@ describe('generateQRCode', () => {
     expect(m.size).toBe(29);
   });
 });
+
+describe('accession payloads', () => {
+  it.each([1, 99, 4096, 19903, 22920])('LIB1:ACC-%i is version 1 and round-trips', (n) => {
+    const t = `LIB1:ACC-${n}`;
+    const m = generateQRCode(t);
+    expect(m.size).toBe(21);
+    expect(decode(m)).toBe(t);
+  });
+});

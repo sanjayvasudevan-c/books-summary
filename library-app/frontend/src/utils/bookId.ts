@@ -47,3 +47,46 @@ export function generateNextBookId(existingBooks: Book[], shelfId: string): stri
   sessionHighWaterMark.set(shelfPrefix, nextNum);
   return candidateId;
 }
+
+const ACC_PREFIX = 'LIB1:ACC-';
+const LEGACY_ID = /^LIB1:[A-Z]+\d+-\d+$/;
+
+export type ParsedCopyId =
+  | { kind: 'accession'; accNo: number; copyId: string }
+  | { kind: 'legacy'; copyId: string };
+
+/** Canonical copy id (= QR payload) for an accession number. */
+export function copyIdFromAccNo(accNo: number): string {
+  return `${ACC_PREFIX}${accNo}`;
+}
+
+export function qrPayloadForCopy(copyId: string): string {
+  return copyId;
+}
+
+/**
+ * Tolerant scan/typed-input parser: `LIB1:ACC-19903`, `acc-19903`, `19903` and a JSON `{"id": ...}` payload
+ * give an accession; the old demo ids (`LIB1:CS01-1`) stay valid as `legacy`. Anything else is null; never throws.
+ */
+export function parseCopyId(raw: string): ParsedCopyId | null {
+  if (typeof raw !== 'string') return null;
+  let text = raw.trim();
+  if (text.length === 0 || text.length > 120) return null;
+  if (text.startsWith('{') && text.endsWith('}')) {
+    try {
+      const parsed = JSON.parse(text);
+      if (typeof parsed?.id !== 'string') return null;
+      text = parsed.id.trim();
+    } catch {
+      return null;
+    }
+  }
+  const upper = text.toUpperCase();
+  const acc = /^(?:LIB1:)?(?:ACC-)?(\d{1,7})$/.exec(upper);
+  if (acc && (acc[0].startsWith('LIB1:') || acc[0].startsWith('ACC-') || /^\d+$/.test(acc[0]))) {
+    const accNo = parseInt(acc[1], 10);
+    return accNo > 0 ? { kind: 'accession', accNo, copyId: copyIdFromAccNo(accNo) } : null;
+  }
+  if (LEGACY_ID.test(upper)) return { kind: 'legacy', copyId: upper };
+  return null;
+}
