@@ -35,7 +35,8 @@ function post(path: string, body: unknown, headers: Record<string, string> = {})
 }
 
 export interface CreateUserOpts {
-  role?: 'admin';
+  role?: 'admin' | 'editor' | 'club_owner';
+  clubId?: string;
   emailVerified?: boolean;
 }
 
@@ -61,7 +62,7 @@ export async function createUser(email: string, opts: CreateUserOpts = {}): Prom
     {
       localId: uid,
       emailVerified: opts.emailVerified !== false,
-      customAttributes: JSON.stringify(opts.role ? { role: opts.role } : {})
+      customAttributes: JSON.stringify(opts.role ? { role: opts.role, ...(opts.clubId ? { clubId: opts.clubId } : {}) } : {})
     },
     { Authorization: 'Bearer owner' }
   );
