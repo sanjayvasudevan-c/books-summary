@@ -13,7 +13,8 @@ import {
   writeBatch,
   deleteField
 } from 'firebase/firestore';
-import { db } from '../config/firebase';
+import { auth, db } from '../config/firebase';
+import { newId } from '../utils/ids';
 import {
   Book,
   BookInput,
@@ -37,6 +38,13 @@ import mockBooks from '../../assets/data/books.json';
 const BOOKS_COL = 'books';
 const REQUESTS_COL = 'activeRequests';
 const LOANS_COL = 'loans';
+const LOCKS_COL = 'borrowLocks';
+
+function requireUid(): string {
+  const uid = auth.currentUser?.uid;
+  if (!uid) throw new Error('Please sign in again.');
+  return uid;
+}
 
 let seedPromise: Promise<void> | null = null;
 
@@ -328,53 +336,60 @@ export class FirestoreLendingRepository implements ILendingRepository {
     studentName?: string
   ): Promise<ActiveRequest> {
     const identity = this.resolveStudentIdentity(studentId, studentName);
+    const studentUid = requireUid();
+    const bookRef = doc(db, BOOKS_COL, book.id);
+    const lockRef = doc(db, LOCKS_COL, book.id);
 
-    const bookSnap = await getDoc(doc(db, BOOKS_COL, book.id));
-    if (!bookSnap.exists()) {
-      throw new Error('Book copy no longer exists in catalog.');
-    }
-    const liveBook = bookSnap.data() as Book;
-    if (liveBook.status !== 'on_shelf') {
-      throw new Error('This copy is currently checked out or awaiting return verification.');
-    }
+    // One transaction: the borrowLocks/{copy} doc is the atomic "someone already asked" guard
+    // (students cannot read each other's requests, and rules forbid overwriting a lock).
+    return runTransaction(db, async (tx) => {
+      const bookSnap = await tx.get(bookRef);
+      if (!bookSnap.exists()) {
+        throw new Error('Book copy no longer exists in catalog.');
+      }
+      const liveBook = bookSnap.data() as Book;
+      if (liveBook.status !== 'on_shelf') {
+        throw new Error('This copy is currently checked out or awaiting return verification.');
+      }
 
-    const pendingSnap = await getDocs(
-      query(
-        collection(db, REQUESTS_COL),
-        where('bookId', '==', book.id),
-        where('type', '==', 'borrow'),
-        where('status', '==', 'pending')
-      )
-    );
+      const lockSnap = await tx.get(lockRef);
+      if (lockSnap.exists()) {
+        const lock = lockSnap.data() as { requestId: string; studentUid: string };
+        if (lock.studentUid !== studentUid) {
+          throw new Error('Another student already has a pending borrow request for this copy.');
+        }
+        const existing = await tx.get(doc(db, REQUESTS_COL, lock.requestId));
+        if (existing.exists() && (existing.data() as ActiveRequest).status === 'pending') {
+          return existing.data() as ActiveRequest;
+        }
+        throw new Error('This copy has a stale request lock; ask the librarian to clear it.');
+      }
 
-    const ownExisting = pendingSnap.docs
-      .map((d) => d.data() as ActiveRequest)
-      .find((r) => r.studentId === identity.studentId);
-    if (ownExisting) return ownExisting;
-
-    if (!pendingSnap.empty) {
-      throw new Error('Another student already has a pending borrow request for this copy.');
-    }
-
-    const reqId = `REQ-${Date.now().toString().slice(-6)}`;
-    const today = new Date().toISOString().split('T')[0];
-
-    const newReq: ActiveRequest = {
-      id: reqId,
-      type: 'borrow',
-      bookId: book.id,
-      bookTitle: liveBook.title,
-      bookAuthor: liveBook.author,
-      category: liveBook.category,
-      shelfId: liveBook.shelfId,
-      studentId: identity.studentId,
-      studentName: identity.studentName,
-      requestDate: today,
-      status: 'pending'
-    };
-
-    await setDoc(doc(db, REQUESTS_COL, reqId), newReq);
-    return newReq;
+      let reqId = newId('REQ');
+      let reqRef = doc(db, REQUESTS_COL, reqId);
+      for (let i = 0; i < 3 && (await tx.get(reqRef)).exists(); i++) {
+        reqId = newId('REQ');
+        reqRef = doc(db, REQUESTS_COL, reqId);
+      }
+      const today = new Date().toISOString().split('T')[0];
+      const newReq: ActiveRequest = {
+        id: reqId,
+        type: 'borrow',
+        bookId: book.id,
+        bookTitle: liveBook.title,
+        bookAuthor: liveBook.author,
+        category: liveBook.category,
+        shelfId: liveBook.shelfId,
+        studentId: identity.studentId,
+        studentUid,
+        studentName: identity.studentName,
+        requestDate: today,
+        status: 'pending'
+      };
+      tx.set(reqRef, newReq);
+      tx.set(lockRef, { requestId: reqId, studentUid, createdAt: today });
+      return newReq;
+    });
   }
 
   async approveBorrowRequest(requestId: string): Promise<StudentLoan | null> {
@@ -407,7 +422,10 @@ export class FirestoreLendingRepository implements ILendingRepository {
         year: 'numeric'
       });
       const issuedIso = issueDate.toISOString().split('T')[0];
-      const loanId = `LOAN-${Date.now().toString().slice(-6)}`;
+      let loanId = newId('LOAN');
+      for (let i = 0; i < 3 && (await tx.get(doc(db, LOANS_COL, loanId))).exists(); i++) {
+        loanId = newId('LOAN');
+      }
 
       const owner: BookOwner = {
         studentId: req.studentId,
@@ -449,6 +467,7 @@ export class FirestoreLendingRepository implements ILendingRepository {
         category: req.category,
         shelfId: req.shelfId,
         studentId: req.studentId,
+        ...(req.studentUid ? { studentUid: req.studentUid } : {}),
         studentName: req.studentName,
         issueDate: issuedIso,
         dueDate: formattedDueDate,
@@ -457,6 +476,7 @@ export class FirestoreLendingRepository implements ILendingRepository {
       };
 
       tx.set(doc(db, LOANS_COL, loanId), newLoan);
+      tx.delete(doc(db, LOCKS_COL, req.bookId));
       return newLoan;
     });
 
@@ -465,15 +485,21 @@ export class FirestoreLendingRepository implements ILendingRepository {
 
   async declineBorrowRequest(requestId: string): Promise<boolean> {
     const reqRef = doc(db, REQUESTS_COL, requestId);
-    const snap = await getDoc(reqRef);
-    if (!snap.exists()) return false;
-    await updateDoc(reqRef, { status: 'rejected' });
-    return true;
+    return runTransaction(db, async (tx) => {
+      const snap = await tx.get(reqRef);
+      if (!snap.exists()) return false;
+      const req = snap.data() as ActiveRequest;
+      // Only a pending borrow request can be declined; never flip an approved one.
+      if (req.status !== 'pending' || req.type !== 'borrow') return false;
+      tx.update(reqRef, { status: 'rejected' });
+      tx.delete(doc(db, LOCKS_COL, req.bookId));
+      return true;
+    });
   }
 
   async submitReturnRequest(loanId: string): Promise<ActiveRequest | null> {
+    const studentUid = requireUid();
     const loanRef = doc(db, LOANS_COL, loanId);
-    const reqId = `REQ-${Date.now().toString().slice(-6)}`;
     const today = new Date().toISOString().split('T')[0];
 
     const createdReq = await runTransaction(db, async (tx) => {
@@ -482,6 +508,13 @@ export class FirestoreLendingRepository implements ILendingRepository {
 
       const loan = loanSnap.data() as StudentLoan;
       if (loan.status !== 'active') return null;
+
+      let reqId = newId('REQ');
+      let reqRef = doc(db, REQUESTS_COL, reqId);
+      for (let i = 0; i < 3 && (await tx.get(reqRef)).exists(); i++) {
+        reqId = newId('REQ');
+        reqRef = doc(db, REQUESTS_COL, reqId);
+      }
 
       const bookRef = doc(db, BOOKS_COL, loan.bookId);
       tx.update(bookRef, { status: 'return_pending' });
@@ -496,6 +529,7 @@ export class FirestoreLendingRepository implements ILendingRepository {
         category: loan.category,
         shelfId: loan.shelfId,
         studentId: loan.studentId,
+        studentUid,
         studentName: loan.studentName,
         requestDate: today,
         status: 'pending',
@@ -503,7 +537,7 @@ export class FirestoreLendingRepository implements ILendingRepository {
         dueDate: loan.dueDate
       };
 
-      tx.set(doc(db, REQUESTS_COL, reqId), returnReq);
+      tx.set(reqRef, returnReq);
       return returnReq;
     });
 
@@ -596,44 +630,48 @@ export class FirestoreLendingRepository implements ILendingRepository {
     return result;
   }
 
-  async getUserActiveLoans(studentId?: string): Promise<StudentLoan[]> {
-    const sId = this.resolveStudentIdentity(studentId).studentId;
+  async getUserActiveLoans(_studentId?: string): Promise<StudentLoan[]> {
+    // The optional studentId is ignored: students may only query their own uid (rules are not filters).
+    const uid = requireUid();
     const snap = await getDocs(
-      query(collection(db, LOANS_COL), where('studentId', '==', sId), where('status', '==', 'active'))
+      query(collection(db, LOANS_COL), where('studentUid', '==', uid), where('status', '==', 'active'))
     );
     return snap.docs.map((d) => d.data() as StudentLoan);
   }
 
-  async getUserPendingReturns(studentId?: string): Promise<StudentLoan[]> {
-    const sId = this.resolveStudentIdentity(studentId).studentId;
+  async getUserPendingReturns(_studentId?: string): Promise<StudentLoan[]> {
+    // The optional studentId is ignored: students may only query their own uid (rules are not filters).
+    const uid = requireUid();
     const snap = await getDocs(
       query(
         collection(db, LOANS_COL),
-        where('studentId', '==', sId),
+        where('studentUid', '==', uid),
         where('status', '==', 'return_pending')
       )
     );
     return snap.docs.map((d) => d.data() as StudentLoan);
   }
 
-  async getUserBorrowingHistory(studentId?: string): Promise<StudentLoan[]> {
-    const sId = this.resolveStudentIdentity(studentId).studentId;
+  async getUserBorrowingHistory(_studentId?: string): Promise<StudentLoan[]> {
+    // The optional studentId is ignored: students may only query their own uid (rules are not filters).
+    const uid = requireUid();
     const snap = await getDocs(
       query(
         collection(db, LOANS_COL),
-        where('studentId', '==', sId),
+        where('studentUid', '==', uid),
         where('status', '==', 'returned')
       )
     );
     return snap.docs.map((d) => d.data() as StudentLoan);
   }
 
-  async getUserPendingBorrowRequests(studentId?: string): Promise<ActiveRequest[]> {
-    const sId = this.resolveStudentIdentity(studentId).studentId;
+  async getUserPendingBorrowRequests(_studentId?: string): Promise<ActiveRequest[]> {
+    // The optional studentId is ignored: students may only query their own uid (rules are not filters).
+    const uid = requireUid();
     const snap = await getDocs(
       query(
         collection(db, REQUESTS_COL),
-        where('studentId', '==', sId),
+        where('studentUid', '==', uid),
         where('type', '==', 'borrow'),
         where('status', '==', 'pending')
       )
@@ -642,16 +680,19 @@ export class FirestoreLendingRepository implements ILendingRepository {
   }
 
   async getRequestForBook(bookId: string): Promise<ActiveRequest | null> {
-    const currentId = this.resolveStudentIdentity().studentId;
+    // Students can only see their own requests; admins see every pending request for the copy.
+    const uid = requireUid();
+    const isAdmin = (await auth.currentUser!.getIdTokenResult()).claims.role === 'admin';
     const snap = await getDocs(
       query(
         collection(db, REQUESTS_COL),
         where('bookId', '==', bookId),
-        where('status', '==', 'pending')
+        where('status', '==', 'pending'),
+        ...(isAdmin ? [] : [where('studentUid', '==', uid)])
       )
     );
     const items = snap.docs.map((d) => d.data() as ActiveRequest);
-    return items.find((r) => r.studentId === currentId) || items[0] || null;
+    return items.find((r) => r.studentUid === uid) || items[0] || null;
   }
 
   async getPendingBorrowRequests(): Promise<ActiveRequest[]> {

@@ -63,6 +63,8 @@ export interface ActiveRequest {
   category: string;
   shelfId: string;
   studentId: string;
+  /** Firebase uid of the requesting student; rules key student access on this. Absent on legacy docs. */
+  studentUid?: string;
   studentName: string;
   requestDate: string;
   status: 'pending' | 'approved' | 'rejected';
@@ -79,6 +81,8 @@ export interface StudentLoan {
   category: string;
   shelfId: string;
   studentId: string;
+  /** Firebase uid of the borrower; rules key student access on this. Absent on legacy docs. */
+  studentUid?: string;
   studentName: string;
   issueDate: string;
   dueDate: string;

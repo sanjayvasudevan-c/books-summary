@@ -160,4 +160,63 @@ describe('lending (Firestore emulator)', () => {
     expect((await get('activeRequests', req.id)).status).toBe('rejected');
     expect((await get('books', 'LIB1:CS01-1')).status).toBe('on_shelf');
   });
+
+  it('concurrent submits from one student create exactly one request', async () => {
+    await asAlice();
+    const [r1, r2] = await Promise.all([
+      repo.submitBorrowRequest(mkBook('LIB1:CS01-1'), A.id, A.name),
+      repo.submitBorrowRequest(mkBook('LIB1:CS01-1'), A.id, A.name)
+    ]);
+    expect(r1.id).toBe(r2.id);
+    expect(await count('activeRequests')).toBe(1);
+  });
+
+  it('stamps studentUid on request, loan and return request', async () => {
+    const { uid } = await asAlice();
+    const req = await repo.submitBorrowRequest(mkBook('LIB1:CS01-1'), A.id, A.name);
+    expect(req.studentUid).toBe(uid);
+    expect((await get('activeRequests', req.id)).studentUid).toBe(uid);
+    await asAdmin();
+    const loan = await repo.approveBorrowRequest(req.id);
+    expect(loan!.studentUid).toBe(uid);
+    expect((await get('loans', loan!.loanId)).studentUid).toBe(uid);
+    await asAlice();
+    const ret = await repo.submitReturnRequest(loan!.loanId);
+    expect(ret!.studentUid).toBe(uid);
+  });
+
+  it('decline on an approved or missing request changes nothing', async () => {
+    const req = await aliceRequests();
+    await asAdmin();
+    await repo.approveBorrowRequest(req.id);
+    expect(await repo.declineBorrowRequest(req.id)).toBe(false);
+    expect((await get('activeRequests', req.id)).status).toBe('approved');
+    expect(await repo.declineBorrowRequest('REQ-NOPE')).toBe(false);
+  });
+
+  it('approve and decline release the borrow lock', async () => {
+    const req = await aliceRequests();
+    expect(await get('borrowLocks', 'LIB1:CS01-1')).toBeTruthy();
+    await asAdmin();
+    await repo.declineBorrowRequest(req.id);
+    expect(await get('borrowLocks', 'LIB1:CS01-1')).toBeUndefined();
+    await asBob();
+    const again = await repo.submitBorrowRequest(mkBook('LIB1:CS01-1'), B.id, B.name);
+    expect(again.status).toBe('pending');
+    await asAdmin();
+    await repo.approveBorrowRequest(again.id);
+    expect(await get('borrowLocks', 'LIB1:CS01-1')).toBeUndefined();
+  });
+
+  it('student queries return only the caller own loans', async () => {
+    const loan = await borrowed(); // alice's loan
+    await seed(mkBook('LIB1:CS01-2'));
+    await asBob();
+    const reqB = await repo.submitBorrowRequest(mkBook('LIB1:CS01-2'), B.id, B.name);
+    await asAdmin();
+    await repo.approveBorrowRequest(reqB.id);
+    await asAlice();
+    const mine = await repo.getUserActiveLoans(B.id); // argument for another student is ignored
+    expect(mine.map((l) => l.loanId)).toEqual([loan.loanId]);
+  });
 });
