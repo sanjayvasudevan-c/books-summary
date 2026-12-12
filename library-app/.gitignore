@@ -130,3 +130,7 @@ scratch_*
 *.tmp
 *.temp
 Screenshot*.png
+
+# Generated rules (built from *.rules.tmpl by scripts/build-rules.cjs)
+/firestore.rules
+/storage.rules

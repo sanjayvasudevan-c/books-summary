@@ -1,0 +1,17 @@
+rules_version = '2';
+// GENERATED from firestore.rules.tmpl by scripts/build-rules.cjs. Do not edit firestore.rules.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function authed() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower().endsWith('@__COLLEGE_DOMAIN__');
+    }
+    function isAdmin() { return authed() && request.auth.token.get('role', '') == 'admin'; }
+    function me() { return request.auth.uid; }
+    function onlyKeys(k) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(k); }
+
+    // Default deny: anything not matched below is closed.
+    match /{document=**} { allow read, write: if false; }
+  }
+}
