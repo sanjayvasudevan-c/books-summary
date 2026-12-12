@@ -10,7 +10,8 @@
     "web": "expo start --web",
     "test": "jest",
     "typecheck": "tsc --noEmit",
-    "test:emulator": "firebase emulators:exec --only firestore,auth --project demo-library \"jest -c jest.emulator.config.js\""
+    "test:emulator": "firebase emulators:exec --only firestore,auth --project demo-library \"jest -c jest.emulator.config.js\"",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-library \"jest -c jest.rules.config.js\""
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
