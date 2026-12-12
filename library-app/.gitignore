@@ -134,3 +134,6 @@ Screenshot*.png
 # Generated rules (built from *.rules.tmpl by scripts/build-rules.cjs)
 /firestore.rules
 /storage.rules
+
+# V2 generated catalog packs (never commit)
+/packs-out/
