@@ -44,3 +44,15 @@ export function hasMixedProject(env: FirebaseEnvValues, fallback: FirebaseWebCon
   if (!projectId || projectId === fallback.projectId) return false;
   return !clean(env.apiKey) || !clean(env.appId) || !clean(env.messagingSenderId);
 }
+
+/**
+ * Host the app uses to reach the Firebase emulators. 127.0.0.1 works for the web app and the iOS
+ * simulator; the Android emulator needs 10.0.2.2, and a real phone in Expo Go needs the computer's
+ * LAN address (for example 192.168.1.20), set through EXPO_PUBLIC_EMULATOR_HOST.
+ */
+export function resolveEmulatorHost(raw: string | undefined): string {
+  const t = typeof raw === 'string' ? raw.trim() : '';
+  if (!t) return '127.0.0.1';
+  // Host name or IP only; a scheme, port or path would break the emulator URLs.
+  return /^[A-Za-z0-9.-]+$/.test(t) ? t : '127.0.0.1';
+}

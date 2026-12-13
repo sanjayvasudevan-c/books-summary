@@ -4,7 +4,7 @@ import { Auth, getAuth, initializeAuth, connectAuthEmulator, Persistence } from 
 import { Firestore, getFirestore, initializeFirestore, connectFirestoreEmulator } from 'firebase/firestore';
 import { Analytics, getAnalytics, isSupported } from 'firebase/analytics';
 import { APP_CONFIG } from './env';
-import { FirebaseEnvValues, FirebaseWebConfig, hasMixedProject, resolveFirebaseConfig } from './firebaseEnv';
+import { FirebaseEnvValues, FirebaseWebConfig, hasMixedProject, resolveEmulatorHost, resolveFirebaseConfig } from './firebaseEnv';
 
 // Firebase web config: EXPO_PUBLIC_FIREBASE_* values from .env win; anything unset falls back to
 // the project the app shipped with (library-5f8b2). See frontend/.env.example and docs/handoff/FIREBASE.md.
@@ -77,8 +77,10 @@ try {
 // Local Firebase emulators (dev/test only; no change when EXPO_PUBLIC_USE_EMULATORS is not 'true')
 if (APP_CONFIG.USE_EMULATORS) {
   try {
-    connectFirestoreEmulator(dbInstance, '127.0.0.1', 8080);
-    connectAuthEmulator(authInstance, 'http://127.0.0.1:9099', { disableWarnings: true });
+    // Literal read so Expo inlines it; set it to the computer's LAN IP when testing in Expo Go on a phone.
+    const emulatorHost = resolveEmulatorHost(process.env.EXPO_PUBLIC_EMULATOR_HOST);
+    connectFirestoreEmulator(dbInstance, emulatorHost, 8080);
+    connectAuthEmulator(authInstance, `http://${emulatorHost}:9099`, { disableWarnings: true });
   } catch (err) {
     console.warn('Firebase emulator already connected or unavailable:', err);
   }

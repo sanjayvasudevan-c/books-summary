@@ -1,4 +1,4 @@
-import { hasMixedProject, resolveFirebaseConfig, FirebaseWebConfig } from '../firebaseEnv';
+import { hasMixedProject, resolveEmulatorHost, resolveFirebaseConfig, FirebaseWebConfig } from '../firebaseEnv';
 
 const shipped: FirebaseWebConfig = {
   apiKey: 'shipped-key',
@@ -48,5 +48,21 @@ describe('hasMixedProject', () => {
 
   it('is false once the new project has its own keys', () => {
     expect(hasMixedProject({ projectId: 'mine', apiKey: 'k', appId: 'a', messagingSenderId: 's' }, shipped)).toBe(false);
+  });
+});
+
+describe('resolveEmulatorHost', () => {
+  it('defaults to 127.0.0.1', () => {
+    expect(resolveEmulatorHost(undefined)).toBe('127.0.0.1');
+    expect(resolveEmulatorHost('  ')).toBe('127.0.0.1');
+  });
+  it('accepts a LAN IP or host name', () => {
+    expect(resolveEmulatorHost('192.168.1.20')).toBe('192.168.1.20');
+    expect(resolveEmulatorHost('10.0.2.2')).toBe('10.0.2.2');
+    expect(resolveEmulatorHost('my-laptop.local')).toBe('my-laptop.local');
+  });
+  it('ignores values with a scheme, port or path', () => {
+    expect(resolveEmulatorHost('http://192.168.1.20')).toBe('127.0.0.1');
+    expect(resolveEmulatorHost('192.168.1.20:8080')).toBe('127.0.0.1');
   });
 });

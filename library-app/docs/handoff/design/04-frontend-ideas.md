@@ -89,36 +89,53 @@ My suggestion: **A for reading surfaces (title info, search, roadmaps), B for th
 - These are mostly used on a laptop, so the web components can be used as they are: Aceternity **File Upload** for bulk import, **Multi Step Loader** for imports, Magic UI **File Tree** for packs and versions, Motion Primitives **Toolbar Expandable** for editor actions.
 - Guided reshelve: GSAP-driven path on the map from the desk to the shelf, one step at a time.
 
-## 4. How to bring each source into Expo
+## 4. How to bring each source into Expo (and Expo Go)
 
-| Source | Web build and admin | Native phone screens |
+Checked against the native modules Expo Go ships for SDK 58 (`expo/bundledNativeModules.json`). "Expo Go" means it runs in the Expo Go app with no custom build.
+
+| Source | Web build and admin | Phone screens | Runs in Expo Go? |
+|---|---|---|---|
+| React Bits | Copy with the shadcn CLI (`@react-bits/<Name>-TS-TW`) | Rebuild with Reanimated; shader backgrounds with React Native Skia | Not as is (web DOM). Rebuilt with Reanimated or Skia: yes |
+| Aceternity UI | Copy-paste (Tailwind + Motion) | Rebuild; most effects are transforms and gradients | Not as is. Rebuilt with Reanimated, expo-linear-gradient, expo-blur: yes |
+| Magic UI | shadcn registry | Rebuild; Number Ticker, Marquee, Animated List are small ports | Not as is. Rebuilt: yes |
+| Motion Primitives | Copy-paste (Motion + Tailwind) | Reanimated layout animations cover Morphing Dialog, Accordion, Sliding Number | Not as is (Motion for web). Rebuilt with Reanimated or Moti: yes |
+| 21st.dev | Copy community components | Same as above | Same as above |
+| GSAP | Yes (free, all plugins) | Only inside a WebView (the 3D map, a Tech Weekly page) | Yes inside the WebView (react-native-webview is in Expo Go); not in native screens |
+| three.js / drei | Inside the map WebView | Same WebView | Yes (the map already runs this way) |
+| React Three Fiber | Web build could render the map directly | `@react-three/fiber/native` + `expo-gl` | Yes: expo-gl is in Expo Go and R3F/drei are plain JavaScript; keep scenes simple |
+| Awwwards | Inspiration | Inspiration | n/a |
+
+**Expo Go-safe building blocks** (all ship inside Expo Go for SDK 58, so adding them needs only `npx expo install <name>`, no custom build):
+
+| Need | Use | In Expo Go |
 |---|---|---|
-| React Bits | Copy with the shadcn CLI (`@react-bits/<Name>-TS-TW`) | Recreate with Reanimated; shader backgrounds with React Native Skia |
-| Aceternity UI | Copy-paste (Tailwind + Motion) | Recreate; most effects are transforms and gradients, easy in Reanimated |
-| Magic UI | shadcn registry | Recreate; Number Ticker, Marquee, Animated List are small ports |
-| Motion Primitives | Copy-paste (Motion + Tailwind) | Reanimated layout animations cover Morphing Dialog, Accordion, Sliding Number |
-| 21st.dev | Browse and copy community components (it also hosts Aceternity, Magic UI and Motion Primitives pages) | Same as above |
-| GSAP | Yes (free, all plugins) | Only inside WebViews (the 3D map, a Tech Weekly web view) |
-| three.js / drei | Inside the map WebView | Same WebView; native R3F only if needed later |
-| React Three Fiber | Web build could render the map directly with R3F + drei | `@react-three/fiber/native` with `expo-gl`; static models work, interactive scenes take effort |
-| Awwwards | Inspiration for layout, type, motion | Same |
+| Animations, layout transitions, gestures-driven motion | react-native-reanimated (already in the app), Moti (plain JS on top of Reanimated) | Yes |
+| Gestures (swipe cards, drag) | react-native-gesture-handler | Yes (not in the app yet) |
+| Shaders, glows, particles, blur, gradient text | @shopify/react-native-skia | Yes (2.14 in Expo Go) |
+| Gradients and frosted glass | expo-linear-gradient, expo-blur | Yes |
+| Vector animations (badges, confetti) | lottie-react-native | Yes |
+| Tactile feedback on scan success | expo-haptics | Yes |
+| 3D | expo-gl + @react-three/fiber/native, or the existing three.js WebView | Yes |
+| Tilt from the phone's motion | expo-sensors (already in the app) | Yes |
+
+Avoid for Expo Go: anything that says "requires a development build" or ships its own native code outside Expo Go's list (for example react-native-mmkv, react-native-vision-camera, @react-native-firebase).
 
 ## 5. A sensible first batch (10 picks)
 
-| # | Idea | Screen | Effort |
-|---|---|---|---|
-| 1 | GSAP camera fly-to-shelf + shelf glow | Map, "Show on map" | M |
-| 2 | Morphing search bar into search sheet | Search | S |
-| 3 | Animated List results + Shine Border on exact match | Search | S |
-| 4 | Bento Explore grid with live hints | Explore | M |
-| 5 | Timeline / tracing beam roadmap | Roadmaps | M |
-| 6 | Number Ticker stats + flipping badges | Dashboard | S |
-| 7 | Paper texture + lift-and-settle title page | Title info | M |
-| 8 | Skia background per reel card type | Reels | M |
-| 9 | Due-date ring + receipt-style borrow bill | Borrow | S |
-| 10 | Night mode map with warm lights and dust | Map | M |
+| # | Idea | Screen | Effort | Expo Go way |
+|---|---|---|---|---|
+| 1 | GSAP camera fly-to-shelf + shelf glow | Map, "Show on map" | M | GSAP inside the map WebView |
+| 2 | Morphing search bar into search sheet | Search | S | Reanimated layout transition |
+| 3 | Animated List results + Shine Border on exact match | Search | S | Reanimated entering animations + Skia or gradient border |
+| 4 | Bento Explore grid with live hints | Explore | M | Plain views + Reanimated |
+| 5 | Timeline / tracing beam roadmap | Roadmaps | M | react-native-svg path + Reanimated |
+| 6 | Number Ticker stats + flipping badges | Dashboard | S | Reanimated (or Moti) + Lottie for badges |
+| 7 | Paper texture + lift-and-settle title page | Title info | M | Image texture + Reanimated springs |
+| 8 | Skia background per reel card type | Reels | M | @shopify/react-native-skia |
+| 9 | Due-date ring + receipt-style borrow bill | Borrow | S | react-native-svg + Reanimated |
+| 10 | Night mode map with warm lights and dust | Map | M | three.js inside the map WebView |
 
-S is about half a day for a coding agent, M one to two days, each including a reduced-motion fallback and a test.
+All 10 run in Expo Go. S is about half a day for a coding agent, M one to two days, each including a reduced-motion fallback and a test.
 
 ## 6. Rules to keep it fast and kind
 
