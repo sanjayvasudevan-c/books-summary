@@ -20,7 +20,7 @@ def load_script():
 
 
 def test_step_order():
-    assert STEPS == ("accounts", "catalog", "placement", "summaries", "content", "packs", "loans")
+    assert STEPS == ("accounts", "catalog", "placement", "summaries", "topics", "content", "packs", "loans")
 
 
 def test_refuses_without_emulator(monkeypatch, capsys):
@@ -72,3 +72,25 @@ def test_prod_has_no_sample_routes(monkeypatch):
     c, _ = build("prod", monkeypatch)
     assert c.post("/v1/dev/samples/step/loans", headers=H).status_code == 404
     assert c.post("/v1/dev/samples/clear", headers=H).status_code == 404
+
+
+def test_topics_then_content_has_zero_rejections(monkeypatch):
+    """In-memory twin of the emulator test: the loader's own start state (no preloaded vocabulary) must accept every lane seed."""
+    import csv
+
+    from app.cms.store import MemoryStore
+    from app.packs.publisher import MemoryPackStorage, Publisher
+    from app.samples.steps import step_content, step_topics
+
+    monkeypatch.setenv("FIRESTORE_EMULATOR_HOST", "127.0.0.1:1")
+    store = MemoryStore()
+    with open(Path(__file__).resolve().parents[3] / "data" / "titles.csv", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            store.set("titles", r["Title_ID"], {"titleId": r["Title_ID"]})
+    ctx = StepContext(store, Publisher(store, MemoryPackStorage()))
+    out = step_topics(ctx)
+    assert out["created"] == 364 and step_topics(ctx)["created"] == 0
+    content = step_content(ctx)
+    assert {t: v["rejected"] for t, v in content.items() if v["rejected"]} == {}
+    assert {"roadmap", "weeklyIssue", "reel"} <= set(content)
+    assert content["reel"]["rows"] > 0 and content["roadmap"]["rows"] > 0 and content["weeklyIssue"]["rows"] > 0

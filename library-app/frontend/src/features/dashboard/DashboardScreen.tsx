@@ -118,7 +118,7 @@ export const DashboardScreen: React.FC = () => {
       <Text className="text-xs text-slate-400">Due-date reminders and overdue notices. They always appear under Notices.</Text>
       <Text className="text-sm font-bold text-slate-900 mt-4">This month's top readers</Text>
       {board.length === 0 ? <Text className="text-sm text-slate-500">Nobody on the board yet.</Text> : board.map((e, i) => (
-        <Text key={e.uid} className="text-sm text-slate-700 mt-1">{i + 1}. {e.name} {e.dept ? `(${e.dept})` : ''} · {e.count} book(s)</Text>
+        <Text key={`${i}-${e.name}`} className="text-sm text-slate-700 mt-1">{i + 1}. {e.name} {e.dept ? `(${e.dept})` : ''} · {e.count} book(s)</Text>
       ))}
     </ScrollView>
   );

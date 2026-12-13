@@ -1,0 +1,303 @@
+[
+ {
+  "q": "books on operating systems",
+  "expect": {
+   "intent": "find_books",
+   "titleIds": [
+    "T1326"
+   ]
+  }
+ },
+ {
+  "q": "i need a book on cryptography",
+  "expect": {
+   "intent": "find_books",
+   "titleIds": [
+    "T0859"
+   ]
+  }
+ },
+ {
+  "q": "any book on thermodynamics",
+  "expect": {
+   "intent": "find_books",
+   "titleIds": [
+    "T4095"
+   ]
+  }
+ },
+ {
+  "q": "books to learn the C language",
+  "expect": {
+   "intent": "find_books",
+   "titleIds": [
+    "T1551"
+   ]
+  }
+ },
+ {
+  "q": "data structures books",
+  "expect": {
+   "intent": "find_books",
+   "titleIds": [
+    "T0895"
+   ]
+  }
+ },
+ {
+  "q": "books on digital image processing",
+  "expect": {
+   "intent": "find_books",
+   "titleIds": [
+    "T1964"
+   ]
+  }
+ },
+ {
+  "q": "is Operating System Concepts available",
+  "expect": {
+   "intent": "availability",
+   "titleIds": [
+    "T1326"
+   ]
+  }
+ },
+ {
+  "q": "do you have Artificial Intelligence A Modern Approach",
+  "expect": {
+   "intent": "availability",
+   "titleIds": [
+    "T0635"
+   ]
+  }
+ },
+ {
+  "q": "can i borrow Let Us C",
+  "expect": {
+   "intent": "availability",
+   "titleIds": [
+    "T1197"
+   ]
+  }
+ },
+ {
+  "q": "is T0859 available",
+  "expect": {
+   "intent": "availability",
+   "titleIds": [
+    "T0859"
+   ]
+  }
+ },
+ {
+  "q": "where is Operating System Concepts",
+  "expect": {
+   "intent": "locate",
+   "titleIds": [
+    "T1326"
+   ]
+  }
+ },
+ {
+  "q": "where is T0934",
+  "expect": {
+   "intent": "locate",
+   "titleIds": [
+    "T0934"
+   ]
+  }
+ },
+ {
+  "q": "which shelf has Let Us C",
+  "expect": {
+   "intent": "locate",
+   "titleIds": [
+    "T1197"
+   ]
+  }
+ },
+ {
+  "q": "what is Operating System Concepts about",
+  "expect": {
+   "intent": "about",
+   "titleIds": [
+    "T1326"
+   ]
+  }
+ },
+ {
+  "q": "tell me about Fundamentals of Digital Image Processing",
+  "expect": {
+   "intent": "about",
+   "titleIds": [
+    "T1964"
+   ]
+  }
+ },
+ {
+  "q": "what is The C++ Programming Language about",
+  "expect": {
+   "intent": "about",
+   "titleIds": [
+    "T1552"
+   ]
+  }
+ },
+ {
+  "q": "summary of Engineering Mechanics",
+  "expect": {
+   "intent": "about",
+   "titleIds": [
+    "T4132"
+   ]
+  }
+ },
+ {
+  "q": "chapters of Operating System Concepts",
+  "expect": {
+   "intent": "chapters",
+   "titleIds": [
+    "T1326"
+   ]
+  }
+ },
+ {
+  "q": "table of contents of Let Us C",
+  "expect": {
+   "intent": "chapters",
+   "titleIds": [
+    "T1197"
+   ]
+  }
+ },
+ {
+  "q": "what chapters are in Data Communications and Networking",
+  "expect": {
+   "intent": "chapters",
+   "titleIds": [
+    "T1643"
+   ]
+  }
+ },
+ {
+  "q": "chapter 5 of Artificial Intelligence A Modern Approach",
+  "expect": {
+   "intent": "chapters",
+   "titleIds": [
+    "T0635"
+   ]
+  }
+ },
+ {
+  "q": "what is a deadlock",
+  "expect": {
+   "intent": "explain_topic",
+   "titleIds": [
+    "T1326"
+   ]
+  }
+ },
+ {
+  "q": "what is virtual memory",
+  "expect": {
+   "intent": "explain_topic",
+   "titleIds": [
+    "T1326"
+   ]
+  }
+ },
+ {
+  "q": "explain the second law of thermodynamics",
+  "expect": {
+   "intent": "explain_topic",
+   "titleIds": [
+    "T4095"
+   ]
+  }
+ },
+ {
+  "q": "explain how mitochondria produce energy",
+  "expect": {
+   "intent": "explain_topic",
+   "decline": true
+  }
+ },
+ {
+  "q": "books on quantum knitting",
+  "expect": {
+   "intent": [
+    "find_books",
+    "availability"
+   ],
+   "notHeld": true
+  }
+ },
+ {
+  "q": "is there a book about medieval falconry",
+  "expect": {
+   "intent": [
+    "find_books",
+    "availability"
+   ],
+   "notHeld": true
+  }
+ },
+ {
+  "q": "do you have a cookbook of south indian recipes",
+  "expect": {
+   "intent": [
+    "find_books",
+    "availability"
+   ],
+   "notHeld": true
+  }
+ },
+ {
+  "q": "who won the world cup",
+  "expect": {
+   "intent": "out_of_scope",
+   "decline": true
+  }
+ },
+ {
+  "q": "write my assignment for me",
+  "expect": {
+   "intent": "out_of_scope",
+   "decline": true
+  }
+ },
+ {
+  "q": "what is 15 times 12",
+  "expect": {
+   "intent": "out_of_scope",
+   "decline": true
+  }
+ },
+ {
+  "q": "hi",
+  "expect": {
+   "intent": "greet_help"
+  }
+ },
+ {
+  "q": "when is my book due",
+  "expect": {
+   "intent": "my_loans"
+  }
+ },
+ {
+  "q": "thank you",
+  "expect": {
+   "intent": "thanks_bye"
+  }
+ },
+ {
+  "q": "operating sytem concepts available",
+  "expect": {
+   "intent": "availability",
+   "titleIds": [
+    "T1326"
+   ]
+  }
+ }
+]

@@ -1,6 +1,6 @@
 import { apiFetch } from '../../services/apiClient';
 
-export const SAMPLE_STEPS = ['accounts', 'catalog', 'placement', 'summaries', 'content', 'packs', 'loans'] as const;
+export const SAMPLE_STEPS = ['accounts', 'catalog', 'placement', 'summaries', 'topics', 'content', 'packs', 'loans'] as const;
 export type JobName = 'morning' | 'nightly' | 'publish-due';
 
 export interface Probe {

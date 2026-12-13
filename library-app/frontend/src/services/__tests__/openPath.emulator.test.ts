@@ -1,9 +1,10 @@
 import { execFileSync } from 'child_process';
-import { existsSync, mkdtempSync, readFileSync, readdirSync } from 'fs';
+import { mkdtempSync, readFileSync, readdirSync } from 'fs';
 import { gunzipSync } from 'zlib';
 import { tmpdir } from 'os';
 import { join, resolve } from 'path';
 import { readStats, resetReads } from '../../../tests/support/readCounter';
+import { requirePackPython } from '../../../tests/support/packPython';
 import { adminSet, clearFirestore, createUser, signInAs } from '../../../tests/support/emulatorAuth';
 
 jest.mock('firebase/firestore', () =>
@@ -15,16 +16,15 @@ import { loadCatalog, resetCatalogForTests } from '../catalogRepository';
 import { memoryPackStore } from '../packs/packStore';
 import { getAvailability, invalidateAvailability } from '../availabilityRepository';
 
-const py = process.env.PACK_PYTHON || '/tmp/claude-0/s/577446682769/scratchpad/venv/bin/python';
 const root = resolve(__dirname, '../../../..');
 const xlsx = resolve(root, '../data/CIT_Library_Organized.xlsx');
-const canBuild = existsSync(py) && existsSync(xlsx);
-const run = canBuild ? describe : describe.skip;
+// Fails loudly (does not skip) when no Python is configured: this suite is the read-budget gate for the open path.
+const py = requirePackPython(xlsx);
 
 const GZ_BUDGET = 300_000;
 const RAW_BUDGET = 1_200_000;
 
-run('open path: reads and size budget', () => {
+describe('open path: reads and size budget', () => {
   let rawText = '';
   let manifestEntry: Record<string, unknown> = {};
   let gzBytes = 0;

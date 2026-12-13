@@ -37,3 +37,18 @@ def test_other_builders_and_empty_input():
     assert weekly_rows(None) == [] and weekly_rows(doc("w", "draft", week="2026-W50")) == []
     assert weekly_rows(doc("w", week="2026-W50"))[0]["week"] == "2026-W50"
     assert build_pack("hub", []) == {"schema": 1, "kind": "hub", "rows": []}
+
+
+def test_hub_rows_never_publish_non_https_links():
+    clubs = [doc("a", slug="a", name="A", links=[{"label": "ok", "url": "https://example.org/x"}, {"label": "js", "url": "javascript:alert(1)"},
+                                                  {"label": "data", "url": "data:text/html,x"}, {"label": "http", "url": "http://example.org"},
+                                                  {"label": "bad", "url": 5}, "junk"])]
+    posts = [doc("p1", kind="podcast", clubId="a", audioUrl="intent://x#Intent;end", title="y"),
+             doc("p2", kind="podcast", clubId="a", audioUrl="https://open.spotify.com/e/1", title="y"),
+             doc("p3", kind="event", clubId="a", linkUrl="javascript:alert(1)", title="z"),
+             doc("p4", kind="event", clubId="a", title="z")]
+    rows = {r["id"]: r for r in hub_rows(clubs, posts)}
+    assert rows["a"]["links"] == [{"label": "ok", "url": "https://example.org/x"}]
+    assert rows["p1"]["audioUrl"] == "" and rows["p2"]["audioUrl"] == "https://open.spotify.com/e/1"
+    assert rows["p3"]["linkUrl"] == "" and "linkUrl" not in rows["p4"]
+    assert clubs[0]["links"][1]["url"].startswith("javascript:")  # the source docs are not mutated

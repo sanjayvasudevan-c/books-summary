@@ -10,7 +10,7 @@ const mockApi = {
 const mockAuth = { signOut: jest.fn(), signInWithEmail: jest.fn() };
 const mockManifest = { get: jest.fn() };
 jest.mock('../consoleApi', () => ({
-  SAMPLE_STEPS: ['accounts', 'catalog', 'placement', 'summaries', 'content', 'packs', 'loans'],
+  SAMPLE_STEPS: ['accounts', 'catalog', 'placement', 'summaries', 'topics', 'content', 'packs', 'loans'],
   consoleApi: {
     devHealth: (...a: unknown[]) => mockApi.devHealth(...a),
     loadStep: (...a: unknown[]) => mockApi.loadStep(...a),
@@ -67,7 +67,7 @@ describe('TestConsoleScreen', () => {
     const r = await ui();
     await fireEvent.press(r.getByTestId('load-samples'));
     await waitFor(() => expect(r.getByText('Sample data loaded.')).toBeTruthy());
-    expect(mockApi.loadStep.mock.calls.map((c) => c[0])).toEqual(['accounts', 'catalog', 'placement', 'summaries', 'content', 'packs', 'loans']);
+    expect(mockApi.loadStep.mock.calls.map((c) => c[0])).toEqual(['accounts', 'catalog', 'placement', 'summaries', 'topics', 'content', 'packs', 'loans']);
   });
 
   it('stops at the first failing step and shows the error', async () => {

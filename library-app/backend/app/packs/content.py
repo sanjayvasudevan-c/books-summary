@@ -25,12 +25,20 @@ def build_pack(kind: str, rows: list[dict]) -> dict:
 
 
 def content_rows(docs: Iterable[dict]) -> list[dict]:
-    return [strip(d, drop=("chapters",)) for d in sorted(_published(docs), key=lambda d: d["titleId"])]
+    return [strip(d, drop=("chapters", "chapterNotes")) for d in sorted(_published(docs), key=lambda d: d["titleId"])]
 
 
 def chapters_rows(docs: Iterable[dict]) -> list[dict]:
-    return [{"titleId": d["titleId"], "chapters": d["chapters"]}
-            for d in sorted(_published(docs), key=lambda d: d["titleId"]) if d.get("chapters")]
+    """One row per title with a contents list and/or chapter notes (V9a: notes ride in the lazy chapters pack)."""
+    rows = []
+    for d in sorted(_published(docs), key=lambda d: d["titleId"]):
+        if not d.get("chapters") and not d.get("chapterNotes"):
+            continue
+        row = {"titleId": d["titleId"], "chapters": d.get("chapters") or []}
+        if d.get("chapterNotes"):
+            row["chapterNotes"] = d["chapterNotes"]
+        rows.append(row)
+    return rows
 
 
 def topics_rows(docs: Iterable[dict]) -> list[dict]:
@@ -46,4 +54,4 @@ def roadmaps_rows(docs: Iterable[dict]) -> list[dict]:
 
 
 def weekly_rows(issue: dict | None) -> list[dict]:
-    return [strip(issue)] if issue and issue.get("status") == "published" else []
+    return [strip(issue, drop=("candidates", "candidatesAt"))] if issue and issue.get("status") == "published" else []

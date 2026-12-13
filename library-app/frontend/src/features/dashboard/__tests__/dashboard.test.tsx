@@ -17,7 +17,7 @@ const stats = { xp: 120, level: 2, weekStreak: 3, badges: [{ id: 'first-borrow',
 
 beforeEach(() => {
   m.getMyStats.mockResolvedValue(stats as any);
-  m.getLeaderboard.mockResolvedValue([{ uid: 'u', name: 'Asha', dept: 'CSE', count: 3, xp: 90 }]);
+  m.getLeaderboard.mockResolvedValue([{ name: 'Asha', dept: 'CSE', count: 3, xp: 90 }]);
   m.getLeaderboardOptIn.mockResolvedValue(false);
   m.setLeaderboardOptIn.mockResolvedValue();
   m.getNotificationPrefs.mockResolvedValue({ push: true, email: true });

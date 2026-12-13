@@ -62,7 +62,7 @@ def test_nightly_writes_stats_and_only_opted_in_board():
     assert run_nightly_stats(s, now) == {"students": 2, "leaderboardEntries": 1}
     assert s.get("userStats", "u2")["xp"] == 20
     board = s.get("leaderboards", "month-2026-12")["entries"]
-    assert [e["uid"] for e in board] == ["u1"]
-    assert set(board[0]) == {"uid", "name", "dept", "count", "xp"}  # nothing else leaks to other students
+    assert [e["name"] for e in board] == ["U1"]
+    assert set(board[0]) == {"name", "dept", "count", "xp"}  # no uid: nothing links the entry to an account
     run_nightly_stats(s, now)  # rerun: same result
     assert s.get("userStats", "u1")["xp"] == 20

@@ -1,0 +1,21 @@
+[
+ {
+  "name": "CIT Tech Circle",
+  "slug": "sample-tech-circle",
+  "tagline": "Builders, breakers and late-night debuggers",
+  "description": "The Tech Circle is a student club for people who like to build things and understand how they work. We run weekly labs, a podcast, repository nights and a Tech Weekly digest. Everyone from first-years upward is welcome; bring a laptop and some curiosity.",
+  "links": [
+   {
+    "label": "Club site",
+    "url": "https://example.org/tech-circle"
+   },
+   {
+    "label": "Podcast",
+    "url": "https://example.org/podcast/tech-circle"
+   }
+  ],
+  "contactEmail": "techcircle@example.org",
+  "order": 1,
+  "isMock": true
+ }
+]

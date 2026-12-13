@@ -34,8 +34,11 @@ def test_full_load_is_idempotent_and_clear_only_removes_samples(env):
     pl = run_step("placement", ctx)
     assert pl["coveragePct"] == 100.0
     assert run_step("summaries", ctx)["published"] > 0
+    assert run_step("topics", ctx)["created"] > 300
     content = run_step("content", ctx)
-    assert content["club"]["created"] == 1 and not content["reel"]["rejected"], content
+    assert content["club"]["created"] == 1, content
+    assert {t: v["rejected"] for t, v in content.items() if v["rejected"]} == {}, content
+    assert content["roadmap"]["rows"] == 3 and content["weeklyIssue"]["rows"] == 1 and content["reel"]["rows"] >= 10
     assert "hub" in store.get("meta", "manifest")["packs"]
     assert run_step("packs", ctx)["published"] >= 1
     assert run_step("loans", ctx)["created"] == 7
@@ -43,7 +46,7 @@ def test_full_load_is_idempotent_and_clear_only_removes_samples(env):
     assert {l["status"] for l in loans} == {"active", "return_pending", "returned"} and len(loans) == 6
 
     # second pass writes nothing new
-    again = {s: run_step(s, ctx) for s in ("catalog", "placement", "summaries", "content", "loans")}
+    again = {s: run_step(s, ctx) for s in ("catalog", "placement", "summaries", "topics", "content", "loans")}
     assert again["loans"]["created"] == 0
     assert all(v.get("created", 0) == 0 and v.get("updated", 0) == 0 for v in again["content"].values())
     assert again["catalog"]["applied"]["written"] == 0, again["catalog"]

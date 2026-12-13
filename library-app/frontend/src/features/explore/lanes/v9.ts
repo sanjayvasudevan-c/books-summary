@@ -1,12 +1,21 @@
+import React from 'react';
 import type { Lane } from './types';
-import { placeholder } from './placeholder';
 
-/** Lane V9 owns this file: replace the placeholder screens with the real lazy screens when they exist. */
+const AssistantScreen = React.lazy(() => import('../../assistant/AssistantScreen').then((m) => ({ default: m.AssistantScreen })));
+
+/** Lane V9 owns this file. The assistant screen is lazy: students download it only when they open the row. */
+const Screen: React.ComponentType<any> = (props) =>
+  React.createElement(
+    React.Suspense,
+    { fallback: null },
+    React.createElement(AssistantScreen, props)
+  );
+
 export const LANE: Lane = {
   rows: [
     { key: 'assistant', title: 'Ask the librarian', subtitle: 'Questions answered from the library.', testID: 'open-assistant' }
   ],
   routes: {
-    assistant: { title: 'Ask the librarian', screen: placeholder('V9', 'Ask the librarian') }
+    assistant: { title: 'Ask the librarian', screen: Screen }
   }
 };

@@ -30,7 +30,7 @@ const COVERED = new Set([
   'meta', 'config', 'availability', 'shelves',
   'titles', 'titleContent', 'topics', 'clubs', 'posts', 'reels', 'roadmaps', 'weeklyIssues',
   'reshelveTasks', 'placementRuns', 'shelfModel', 'locationEvents',
-  'feedback', 'bookRequests', 'userRoadmaps',
+  'feedback', 'bookRequests', 'userRoadmaps', 'requestVoters', 'requestOwners',
   'userStats', 'leaderboards', 'usage', 'rateLimits', 'insights', 'auditLog', 'notifications', 'mailLog'
 ]);
 
@@ -615,9 +615,11 @@ describe('feedback', () => {
 
 describe('bookRequests', () => {
   const br = (over: object = {}) => ({ title: 'Rust', requestedBy: UID.alice, voteCount: 0, status: 'open', ...over });
-  it('students read; create own open request with zero votes', async () => {
-    await assertSucceeds(set('alice', 'bookRequests/b1', br()));
+  it('students read; nobody creates from the client (API-only writes bypass no caps)', async () => {
+    await put('bookRequests/b1', br());
     await assertSucceeds(get('bob', 'bookRequests/b1'));
+    await assertFails(set('alice', 'bookRequests/b9', br()));
+    await assertFails(set('admin', 'bookRequests/b9', br()));
   });
   it('student cannot pre-load votes, set status, or create for another uid', async () => {
     await assertFails(set('alice', 'bookRequests/b2', br({ voteCount: 50 })));
@@ -639,17 +641,64 @@ describe('bookRequests', () => {
   });
 });
 
-describe('userRoadmaps', () => {
+describe('userRoadmaps (dead rule, closed)', () => {
   const P = `userRoadmaps/${UID.alice}/items/r1`;
-  it('owner writes with at most 5 custom stages', async () => {
-    await assertSucceeds(set('alice', P, { stageProgress: {}, customStages: [] }));
-    await assertFails(set('alice', P, { stageProgress: {}, customStages: [1, 2, 3, 4, 5, 6] }));
+  it('nobody reads or writes it, owner and admin included', async () => {
+    await put(P, { stageProgress: {}, customStages: [] });
+    for (const who of ['alice', 'bob', 'admin'] as Who[]) {
+      await assertFails(get(who, P));
+      await assertFails(set(who, P, { customStages: [] }));
+    }
+  });
+});
+
+describe('V8: requestVoters (server-only vote ledger)', () => {
+  it('nobody reads or writes it from a client, not even an admin', async () => {
+    await put('requestVoters/b1', { uids: { [UID.alice]: 'now' } });
+    for (const who of ['alice', 'bob', 'admin'] as Who[]) {
+      await assertFails(get(who, 'requestVoters/b1'));
+      await assertFails(set(who, 'requestVoters/b1', { uids: {} }));
+      await assertFails(del(who, 'requestVoters/b1'));
+    }
+  });
+});
+
+describe('requestOwners (server-only requester ledger)', () => {
+  it('nobody reads or writes it from a client, not even an admin or the requester', async () => {
+    await put('requestOwners/b1', { uid: UID.alice, status: 'open' });
+    for (const who of ['alice', 'bob', 'admin'] as Who[]) {
+      await assertFails(get(who, 'requestOwners/b1'));
+      await assertFails(set(who, 'requestOwners/b1', { uid: UID.bob }));
+      await assertFails(del(who, 'requestOwners/b1'));
+    }
+  });
+  it('a student cannot find a requester by querying bookRequests on requestedBy (the field is never stored)', async () => {
+    await put('bookRequests/b1', { title: 'T', normTitle: 't', voteCount: 1, status: 'open' });
+    await assertSucceeds(get('bob', 'bookRequests/b1'));
+  });
+});
+
+describe('V8: roadmap progress at users/{uid}/private/roadmapProgress', () => {
+  const P = `users/${UID.alice}/private/roadmapProgress`;
+  it('the owner merge-writes and reads a stage status', async () => {
+    await assertSucceeds(set('alice', P, { roadmaps: { devops: { progress: { git: 'done' }, lastActiveAt: 'now' } } }));
     await assertSucceeds(get('alice', P));
   });
-  it('another student and admin cannot access; others cannot write', async () => {
-    await put(P, { stageProgress: {}, customStages: [] });
-    await assertFails(get('bob', P));
-    await assertFails(set('bob', P, { customStages: [] }));
+  it('another student and an admin can neither read nor write it', async () => {
+    await put(P, { roadmaps: {} });
+    for (const who of ['bob', 'admin'] as Who[]) {
+      await assertFails(get(who, P));
+      await assertFails(set(who, P, { roadmaps: { devops: { progress: { git: 'done' } } } }));
+    }
+  });
+});
+
+describe('V8: a vote receipt does not change the count (bookRequests)', () => {
+  it('a student cannot raise voteCount of a request, only the API can', async () => {
+    await put('bookRequests/b9', { title: 'T', requestedBy: UID.alice, voteCount: 1, status: 'open' });
+    await assertFails(upd('bob', 'bookRequests/b9', { voteCount: 99 }));
+    await assertFails(upd('alice', 'bookRequests/b9', { voteCount: 99 }));
+    await assertFails(upd('admin', 'bookRequests/b9', { voteCount: 99 }));
   });
 });
 

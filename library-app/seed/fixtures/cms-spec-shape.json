@@ -400,6 +400,32 @@
       "kind": "url"
      }
     ]
+   },
+   {
+    "key": "chapterNotes",
+    "kind": "list",
+    "maxItems": 80,
+    "of": [
+     {
+      "key": "n",
+      "kind": "number",
+      "required": true,
+      "max": 200,
+      "min": 1
+     },
+     {
+      "key": "title",
+      "kind": "text",
+      "required": true,
+      "max": 200
+     },
+     {
+      "key": "summary",
+      "kind": "longtext",
+      "required": true,
+      "max": 1100
+     }
+    ]
    }
   ]
  },

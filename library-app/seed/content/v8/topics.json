@@ -1,0 +1,159 @@
+[
+ {
+  "slug": "linux-unix",
+  "name": "Linux and Unix",
+  "aliases": [
+   "linux",
+   "unix",
+   "linux kernel",
+   "kernel programming",
+   "system programming"
+  ],
+  "parent": "computer-systems",
+  "ddcPrefixes": [
+   "005.432",
+   "005.43"
+  ],
+  "freeResources": [
+   {
+    "label": "The Linux Command Line (free book)",
+    "url": "https://linuxcommand.org/tlcl.php",
+    "kind": "docs"
+   },
+   {
+    "label": "Linux Journey",
+    "url": "https://linuxjourney.com",
+    "kind": "course"
+   }
+  ],
+  "isMock": true
+ },
+ {
+  "slug": "virtualization-containers",
+  "name": "Virtualization and Containers",
+  "aliases": [
+   "docker",
+   "kubernetes",
+   "virtual machine",
+   "hypervisor",
+   "containers"
+  ],
+  "parent": "computer-systems",
+  "ddcPrefixes": [],
+  "freeResources": [
+   {
+    "label": "Docker get started",
+    "url": "https://docs.docker.com/get-started/",
+    "kind": "docs"
+   },
+   {
+    "label": "Kubernetes tutorials",
+    "url": "https://kubernetes.io/docs/tutorials/",
+    "kind": "docs"
+   }
+  ],
+  "isMock": true
+ },
+ {
+  "slug": "devops",
+  "name": "DevOps",
+  "aliases": [
+   "continuous integration",
+   "ci cd",
+   "infrastructure as code",
+   "jenkins",
+   "site reliability"
+  ],
+  "parent": "computer-systems",
+  "ddcPrefixes": [],
+  "freeResources": [
+   {
+    "label": "Terraform tutorials",
+    "url": "https://developer.hashicorp.com/terraform/tutorials",
+    "kind": "course"
+   },
+   {
+    "label": "Ansible getting started",
+    "url": "https://docs.ansible.com/ansible/latest/getting_started/index.html",
+    "kind": "docs"
+   }
+  ],
+  "isMock": true
+ },
+ {
+  "slug": "generative-ai",
+  "name": "Generative AI",
+  "aliases": [
+   "large language models",
+   "llm",
+   "prompt engineering",
+   "chatgpt",
+   "diffusion models"
+  ],
+  "parent": "artificial-intelligence-ml",
+  "ddcPrefixes": [],
+  "freeResources": [
+   {
+    "label": "Hugging Face LLM course",
+    "url": "https://huggingface.co/learn/llm-course",
+    "kind": "course"
+   },
+   {
+    "label": "Anthropic prompt engineering",
+    "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+    "kind": "docs"
+   }
+  ],
+  "isMock": true
+ },
+ {
+  "slug": "version-control-git",
+  "name": "Version Control and Git",
+  "aliases": [
+   "git",
+   "github",
+   "source control",
+   "version control"
+  ],
+  "parent": "software-engineering-area",
+  "ddcPrefixes": [],
+  "freeResources": [
+   {
+    "label": "Pro Git (free book)",
+    "url": "https://git-scm.com/book",
+    "kind": "docs"
+   },
+   {
+    "label": "GitHub Skills",
+    "url": "https://skills.github.com",
+    "kind": "course"
+   }
+  ],
+  "isMock": true
+ },
+ {
+  "slug": "frontend-frameworks",
+  "name": "Frontend Frameworks",
+  "aliases": [
+   "react",
+   "angular",
+   "vue",
+   "single page application"
+  ],
+  "parent": "web-technologies",
+  "ddcPrefixes": [],
+  "freeResources": [
+   {
+    "label": "React documentation",
+    "url": "https://react.dev/learn",
+    "kind": "docs"
+   },
+   {
+    "label": "MDN: client-side frameworks",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Frameworks_libraries",
+    "kind": "docs"
+   }
+  ],
+  "isMock": true
+ }
+]

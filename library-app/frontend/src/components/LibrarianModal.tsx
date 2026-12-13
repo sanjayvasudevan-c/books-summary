@@ -13,6 +13,9 @@ import {
 import Svg, { Path, Rect, Circle } from 'react-native-svg';
 import { Book, LayoutConfig, ShelfItem } from '../types';
 import { searchBooksBySimilarity } from '../services/searchService';
+import { AnswerView } from '../features/assistant/AnswerView';
+import { useAssistantCard } from '../features/assistant/useAssistantCard';
+import { runConfirmed } from '../services/assistantClient';
 
 interface LibrarianModalProps {
   visible: boolean;
@@ -114,6 +117,9 @@ export const LibrarianModal: React.FC<LibrarianModalProps> = ({
     }
     return searchBooksBySimilarity(dataset, searchQuery, 0.28);
   }, [books, searchQuery, selectedCategoryFilter]);
+
+  // V9: one answer card above the unchanged results list; null (nothing rendered) while EXPO_PUBLIC_ASSISTANT_IN_MODAL is off
+  const card = useAssistantCard(searchQuery);
 
   if (!visible) return null;
 
@@ -224,6 +230,21 @@ export const LibrarianModal: React.FC<LibrarianModalProps> = ({
                 </Pressable>
               </View>
             </View>
+
+            {card && activeTab === 'catalog' ? (
+              <View testID="assistant-card" className="bg-white border border-slate-200 rounded-xl p-3 mb-2">
+                <AnswerView
+                  resp={card}
+                  onAction={(a) => {
+                    if (a.type === 'open_title') {
+                      const b = books.find((x) => x.id === a.titleId);
+                      if (b) onSelectBook(b);
+                    } else if (a.type === 'ask') setSearchQuery(a.q);
+                  }}
+                  onConfirm={(a) => void runConfirmed(a).catch(() => undefined)}
+                />
+              </View>
+            ) : null}
 
             {/* TAB CONTENT */}
             {activeTab === 'catalog' ? (

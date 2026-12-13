@@ -3,15 +3,19 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync } from 'fs';
 import { tmpdir } from 'os';
 import { join, resolve } from 'path';
 import { decodeCatalogPack } from '../catalogRepository';
+import { packPython, pythonRuns, requirePackPython } from '../../../tests/support/packPython';
 import { sha256Hex } from '../packs/sha256';
 
 jest.mock('../../config/firebase', () => ({ db: {}, auth: {} }));
 jest.mock('firebase/firestore', () => ({ doc: jest.fn(), getDoc: jest.fn() }));
 
-const py = process.env.PACK_PYTHON || '/tmp/claude-0/s/577446682769/scratchpad/venv/bin/python';
+const py = packPython();
 const root = resolve(__dirname, '../../../..');
 const xlsx = resolve(root, '../data/CIT_Library_Organized.xlsx');
-const run = existsSync(py) && existsSync(xlsx) ? it : it.skip;
+// Locally a missing Python skips (with the hint below); in CI it must fail so the gate cannot go quiet.
+if (process.env.CI) requirePackPython(xlsx);
+const run = pythonRuns(py) && existsSync(xlsx) ? it : it.skip;
+if (run === it.skip) console.warn('realPack test SKIPPED: set PACK_PYTHON (or PYTHON) to a venv python with backend/requirements.txt');
 
 run('decodes the real catalog pack: 4223 titles, searches fast, hash matches', () => {
   const out = mkdtempSync(join(tmpdir(), 'pack-'));

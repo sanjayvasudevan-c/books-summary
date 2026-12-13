@@ -1,0 +1,542 @@
+[
+ {
+  "slug": "ai-engineer",
+  "title": "AI Engineer",
+  "domain": "Artificial Intelligence",
+  "level": "Intermediate",
+  "estWeeks": 24,
+  "order": 1,
+  "isMock": true,
+  "summary": "From Python and maths to machine learning, deep learning, language models and shipping a model. Books are matched from the library catalog; stages the library cannot cover show free resources and a request button.",
+  "stages": [
+   {
+    "id": "python-foundations",
+    "title": "Python foundations",
+    "description": "Learn the Python language: variables, functions, data structures, files and simple programs.",
+    "topics": [
+     "python-programming"
+    ],
+    "outcomes": [
+     "Write and debug small Python programs",
+     "Use lists, dictionaries and functions"
+    ],
+    "estHours": 30,
+    "pinnedTitleIds": [
+     "T1589",
+     "T1200"
+    ]
+   },
+   {
+    "id": "maths-for-ml",
+    "title": "Maths for ML: linear algebra, probability, statistics",
+    "description": "Linear algebra, probability and statistics for machine learning.",
+    "topics": [
+     "linear-algebra",
+     "probability-theory",
+     "statistics"
+    ],
+    "outcomes": [
+     "Work with vectors and matrices",
+     "Explain probability and statistics for ML"
+    ],
+    "estHours": 50,
+    "pinnedTitleIds": [
+     "T3411",
+     "T3489",
+     "T1521"
+    ]
+   },
+   {
+    "id": "data-structures-algorithms",
+    "title": "Data structures and algorithms",
+    "description": "Arrays, trees, graphs, sorting and the analysis of algorithms, in Python.",
+    "topics": [
+     "data-structures-algorithms",
+     "algorithm-analysis"
+    ],
+    "outcomes": [
+     "Pick a data structure for a problem",
+     "Analyse running time"
+    ],
+    "estHours": 50,
+    "pinnedTitleIds": [
+     "T0900",
+     "T1155"
+    ]
+   },
+   {
+    "id": "classical-ai",
+    "title": "Classical AI",
+    "description": "Search, knowledge, planning and reasoning: the foundations of artificial intelligence.",
+    "topics": [
+     "artificial-intelligence"
+    ],
+    "outcomes": [
+     "Explain search and reasoning"
+    ],
+    "estHours": 30,
+    "pinnedTitleIds": [
+     "T0635"
+    ]
+   },
+   {
+    "id": "machine-learning",
+    "title": "Machine learning",
+    "description": "Supervised and unsupervised learning, regression, classification and model evaluation with Python.",
+    "topics": [
+     "machine-learning"
+    ],
+    "outcomes": [
+     "Train and evaluate a classifier",
+     "Avoid overfitting"
+    ],
+    "estHours": 60,
+    "pinnedTitleIds": [
+     "T1218",
+     "T1214"
+    ]
+   },
+   {
+    "id": "deep-learning",
+    "title": "Deep learning",
+    "description": "Neural networks, convolutional and recurrent networks, training with TensorFlow or PyTorch.",
+    "topics": [
+     "deep-learning",
+     "neural-networks"
+    ],
+    "outcomes": [
+     "Train a small neural network"
+    ],
+    "estHours": 60,
+    "pinnedTitleIds": [
+     "T0944",
+     "T1192"
+    ]
+   },
+   {
+    "id": "nlp",
+    "title": "Natural language processing",
+    "description": "Text processing, language models and speech and language processing in Python.",
+    "topics": [
+     "natural-language-processing"
+    ],
+    "outcomes": [
+     "Build a text classifier"
+    ],
+    "estHours": 40,
+    "pinnedTitleIds": [
+     "T1277"
+    ]
+   },
+   {
+    "id": "llm-apps",
+    "title": "LLM apps and prompt engineering",
+    "description": "Build applications on large language models: prompting, retrieval, agents and evaluation.",
+    "topics": [
+     "generative-ai"
+    ],
+    "outcomes": [
+     "Write reliable prompts",
+     "Build a retrieval-augmented app"
+    ],
+    "freeResources": [
+     {
+      "label": "Prompt engineering guide",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+     },
+     {
+      "label": "Hugging Face LLM course",
+      "url": "https://huggingface.co/learn/llm-course"
+     },
+     {
+      "label": "Anthropic prompt docs",
+      "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+     }
+    ],
+    "estHours": 30
+   },
+   {
+    "id": "mlops",
+    "title": "MLOps and deployment",
+    "description": "Package a model with Docker and deploy it as a service.",
+    "topics": [
+     "virtualization-containers"
+    ],
+    "outcomes": [
+     "Containerise a model"
+    ],
+    "estHours": 20,
+    "pinnedTitleIds": [
+     "T1560"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "devops",
+  "title": "DevOps",
+  "domain": "Infrastructure",
+  "level": "Intermediate",
+  "estWeeks": 20,
+  "order": 2,
+  "isMock": true,
+  "summary": "Linux, networks and operating systems, then Git, containers, Kubernetes, CI/CD, cloud and infrastructure as code. Several stages show real gaps in the library.",
+  "stages": [
+   {
+    "id": "linux-shell",
+    "title": "Linux commands and the shell",
+    "description": "Everyday Linux: shell commands, editors, shell programming, file permissions and processes.",
+    "topics": [
+     "linux-unix",
+     "shell-scripting"
+    ],
+    "outcomes": [
+     "Work fluently in a Linux shell",
+     "Write a shell script"
+    ],
+    "freeResources": [
+     {
+      "label": "The Linux Command Line (book, free)",
+      "url": "https://linuxcommand.org/tlcl.php"
+     },
+     {
+      "label": "Linux Journey",
+      "url": "https://linuxjourney.com"
+     }
+    ],
+    "estHours": 30,
+    "pinnedTitleIds": [
+     "T1203",
+     "T0583",
+     "T0569"
+    ]
+   },
+   {
+    "id": "networking",
+    "title": "Networking",
+    "description": "Data communications and computer networks: TCP/IP, routing, DNS and HTTP.",
+    "topics": [
+     "computer-networks",
+     "tcp-ip"
+    ],
+    "outcomes": [
+     "Explain how a request travels across a network"
+    ],
+    "estHours": 30,
+    "pinnedTitleIds": [
+     "T1643",
+     "T0798"
+    ]
+   },
+   {
+    "id": "os-concepts",
+    "title": "Operating system concepts",
+    "description": "Processes, threads, scheduling, memory management and file systems.",
+    "topics": [
+     "operating-systems"
+    ],
+    "outcomes": [
+     "Explain processes and memory management"
+    ],
+    "estHours": 30,
+    "pinnedTitleIds": [
+     "T1326"
+    ]
+   },
+   {
+    "id": "git",
+    "title": "Git and version control",
+    "description": "Version control with Git: commits, branches, merging and collaboration on GitHub.",
+    "topics": [
+     "version-control-git"
+    ],
+    "outcomes": [
+     "Use branches and pull requests"
+    ],
+    "freeResources": [
+     {
+      "label": "Pro Git (free book)",
+      "url": "https://git-scm.com/book"
+     },
+     {
+      "label": "GitHub Skills",
+      "url": "https://skills.github.com"
+     }
+    ],
+    "estHours": 10
+   },
+   {
+    "id": "scripting",
+    "title": "Scripting and automation",
+    "description": "Automate tasks with Python and shell scripts.",
+    "topics": [
+     "python-programming",
+     "shell-scripting"
+    ],
+    "outcomes": [
+     "Automate a repetitive task"
+    ],
+    "estHours": 20,
+    "pinnedTitleIds": [
+     "T1589"
+    ]
+   },
+   {
+    "id": "containers",
+    "title": "Containers and Docker",
+    "description": "Containers and Docker: images, volumes, networking and Dockerfiles.",
+    "topics": [
+     "virtualization-containers"
+    ],
+    "outcomes": [
+     "Containerise an app with Docker"
+    ],
+    "estHours": 15,
+    "pinnedTitleIds": [
+     "T1560"
+    ]
+   },
+   {
+    "id": "kubernetes",
+    "title": "Kubernetes",
+    "description": "Run containers at scale with Kubernetes: pods, services, deployments and operators.",
+    "topics": [
+     "virtualization-containers"
+    ],
+    "outcomes": [
+     "Deploy an app on a cluster"
+    ],
+    "freeResources": [
+     {
+      "label": "Kubernetes documentation",
+      "url": "https://kubernetes.io/docs/tutorials/"
+     },
+     {
+      "label": "Kubernetes the Hard Way",
+      "url": "https://github.com/kelseyhightower/kubernetes-the-hard-way"
+     }
+    ],
+    "estHours": 30
+   },
+   {
+    "id": "ci-cd",
+    "title": "CI/CD and DevOps tools",
+    "description": "Continuous integration and delivery pipelines with DevOps tools such as Jenkins.",
+    "topics": [
+     "devops"
+    ],
+    "outcomes": [
+     "Build a pipeline that tests and deploys"
+    ],
+    "estHours": 20,
+    "pinnedTitleIds": [
+     "T0967"
+    ]
+   },
+   {
+    "id": "cloud",
+    "title": "Cloud",
+    "description": "Cloud computing platforms and distributed systems.",
+    "topics": [
+     "cloud-computing"
+    ],
+    "outcomes": [
+     "Deploy to a public cloud"
+    ],
+    "estHours": 30,
+    "pinnedTitleIds": [
+     "T0975",
+     "T0730"
+    ]
+   },
+   {
+    "id": "iac",
+    "title": "Infrastructure as code",
+    "description": "Provision infrastructure with code using Terraform and Ansible.",
+    "topics": [
+     "devops",
+     "cloud-computing"
+    ],
+    "outcomes": [
+     "Provision a server with Terraform"
+    ],
+    "freeResources": [
+     {
+      "label": "Terraform tutorials",
+      "url": "https://developer.hashicorp.com/terraform/tutorials"
+     },
+     {
+      "label": "Ansible getting started",
+      "url": "https://docs.ansible.com/ansible/latest/getting_started/index.html"
+     }
+    ],
+    "estHours": 25
+   }
+  ]
+ },
+ {
+  "slug": "full-stack",
+  "title": "Full-Stack Web",
+  "domain": "Web Development",
+  "level": "Beginner",
+  "estWeeks": 22,
+  "order": 3,
+  "isMock": true,
+  "summary": "HTML and CSS to JavaScript, backend, databases, a frontend framework, security and deployment.",
+  "stages": [
+   {
+    "id": "html-css",
+    "title": "HTML and CSS",
+    "description": "Build web pages with HTML and CSS.",
+    "topics": [
+     "html-css"
+    ],
+    "outcomes": [
+     "Build a responsive page"
+    ],
+    "estHours": 20,
+    "pinnedTitleIds": [
+     "T1077",
+     "T1079"
+    ]
+   },
+   {
+    "id": "javascript",
+    "title": "JavaScript",
+    "description": "JavaScript for the web: syntax, the DOM, events and data structures.",
+    "topics": [
+     "javascript-programming"
+    ],
+    "outcomes": [
+     "Add behaviour to a page"
+    ],
+    "estHours": 40,
+    "pinnedTitleIds": [
+     "T1229",
+     "T1181"
+    ]
+   },
+   {
+    "id": "backend",
+    "title": "Backend development",
+    "description": "Server-side web development with PHP, Node and Django.",
+    "topics": [
+     "nodejs-backend",
+     "php-programming",
+     "web-development"
+    ],
+    "outcomes": [
+     "Build a REST API"
+    ],
+    "estHours": 40,
+    "pinnedTitleIds": [
+     "T1360",
+     "T1287",
+     "T1557"
+    ]
+   },
+   {
+    "id": "databases",
+    "title": "Databases",
+    "description": "Database systems and SQL with MySQL.",
+    "topics": [
+     "database-management",
+     "sql-queries"
+    ],
+    "outcomes": [
+     "Design a schema and write queries"
+    ],
+    "estHours": 30,
+    "pinnedTitleIds": [
+     "T0934",
+     "T1275"
+    ]
+   },
+   {
+    "id": "frontend-framework",
+    "title": "Frontend frameworks: Angular",
+    "description": "Single page apps with Angular and TypeScript.",
+    "topics": [
+     "frontend-frameworks"
+    ],
+    "outcomes": [
+     "Build a single page app"
+    ],
+    "estHours": 40,
+    "pinnedTitleIds": [
+     "T1311"
+    ]
+   },
+   {
+    "id": "react",
+    "title": "React",
+    "description": "Components, hooks and state in React.",
+    "topics": [
+     "frontend-frameworks"
+    ],
+    "outcomes": [
+     "Build a component-based UI with React"
+    ],
+    "freeResources": [
+     {
+      "label": "React documentation",
+      "url": "https://react.dev/learn"
+     },
+     {
+      "label": "MDN: client-side frameworks",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Frameworks_libraries"
+     }
+    ],
+    "estHours": 30
+   },
+   {
+    "id": "web-security",
+    "title": "Web security",
+    "description": "Cryptography and network security principles for web applications.",
+    "topics": [
+     "web-security",
+     "cryptography"
+    ],
+    "outcomes": [
+     "Prevent the common web attacks"
+    ],
+    "estHours": 20,
+    "pinnedTitleIds": [
+     "T0859"
+    ]
+   },
+   {
+    "id": "software-engineering",
+    "title": "Software engineering",
+    "description": "Software engineering practice: requirements, design, testing and teamwork.",
+    "topics": [
+     "software-engineering"
+    ],
+    "outcomes": [
+     "Plan and test a small project"
+    ],
+    "estHours": 30,
+    "pinnedTitleIds": [
+     "T1507",
+     "T1492"
+    ]
+   },
+   {
+    "id": "deploy",
+    "title": "Deploy with Docker and a CI pipeline",
+    "description": "Deploy a web app with Docker and a CI pipeline.",
+    "topics": [
+     "virtualization-containers",
+     "devops"
+    ],
+    "outcomes": [
+     "Ship an app to production"
+    ],
+    "estHours": 20,
+    "pinnedTitleIds": [
+     "T1560"
+    ]
+   }
+  ]
+ }
+]

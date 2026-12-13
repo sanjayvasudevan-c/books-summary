@@ -11,7 +11,7 @@ export interface UserStats {
   topCategories: string[];
   recap: { week: string; books: number; xp: number };
 }
-export interface LeaderboardEntry { uid: string; name: string; dept: string; count: number; xp: number }
+export interface LeaderboardEntry { name: string; dept: string; count: number; xp: number }
 
 function requireUid(): string {
   const uid = auth.currentUser?.uid;

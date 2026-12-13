@@ -1,0 +1,5 @@
+# Optional assistant model path (fine-tuned MiniLM, ONNX int8). Install only in the image that ships backend/models/assistant-v1.
+# The default image (requirements.txt only) runs the BM25 + intent-classifier baseline.
+onnxruntime>=1.18
+tokenizers>=0.19
+numpy>=1.26

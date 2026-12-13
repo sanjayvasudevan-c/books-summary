@@ -102,7 +102,7 @@ def run_nightly_stats(store, now: datetime) -> dict:
         prefs = store.get(f"users/{uid}/private", "prefs") or {}
         if prefs.get("leaderboardOptIn") is True and stats["monthReturned"] > 0:
             user = store.get("users", uid) or {}
-            board.append({"uid": uid, "name": user.get("name") or "Reader", "dept": user.get("department") or "",
+            board.append({"name": user.get("name") or "Reader", "dept": user.get("department") or "",
                           "count": stats["monthReturned"], "xp": stats["xp"]})
     period = f"month-{today.strftime('%Y-%m')}"
     store.set("leaderboards", period, {"entries": leaderboard(board), "updatedAt": now.isoformat()})

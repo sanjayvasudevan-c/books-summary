@@ -158,6 +158,13 @@ def import_items(service: CmsService, type_: str, rows: list, *, mode: str = "dr
             if doc["status"] != "published" and (publish_filter is None or publish_filter(doc)):
                 todo.append(k)
         outs, affected = service._publish_docs(type_, todo, actor, "content.publish")
+        # V6 fix: an already-published doc that an import just changed must reach its pack too.
+        from app.cms.registry import packs_for
+
+        for k in res.updated:
+            doc = store.get(col, k)
+            if doc and doc["status"] == "published":
+                affected.update(packs_for(type_, {**doc, "id": k}))
         for o in outs:
             (res.published if o.ok else res.publish_failed).append(o.id if o.ok else {"key": o.id, "issues": [list(x) for x in o.issues]})
         if affected:

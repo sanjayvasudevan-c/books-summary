@@ -7,6 +7,15 @@ from app.cms.service import CmsService
 MAX_CHAPTERS = 80
 
 
+def _chapter_notes(raw) -> list[dict]:
+    """V9a: optional `chapter_notes: [{n|number, title, summary}]` -> chapterNotes (validation happens in the CMS)."""
+    out = []
+    for e in raw if isinstance(raw, list) else []:
+        if isinstance(e, dict):
+            out.append({"n": e.get("n", e.get("number")), "title": e.get("title"), "summary": e.get("summary")})
+    return out
+
+
 def books_json_to_title_content(entry: dict, title_ids: set[str] | None = None) -> tuple[dict, dict]:
     """Returns (titleContent value, report {droppedSimilar, chaptersCut})."""
     sim_raw = entry.get("similar_in_library") or []
@@ -22,6 +31,9 @@ def books_json_to_title_content(entry: dict, title_ids: set[str] | None = None) 
         "facts": entry.get("interesting_facts") or [], "similar": kept, "verification": entry.get("verification"),
         "editionNote": entry.get("edition_note"), "sources": entry.get("sources") or [],
     }
+    notes = _chapter_notes(entry.get("chapter_notes"))
+    if notes:
+        value["chapterNotes"] = notes[:MAX_CHAPTERS]
     value = {k: v for k, v in value.items() if v not in (None, "")}
     return value, {"droppedSimilar": len(sim) - len(kept), "chaptersCut": max(0, len(chapters) - MAX_CHAPTERS)}
 

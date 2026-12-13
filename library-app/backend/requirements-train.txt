@@ -1,0 +1,8 @@
+# Training / export / eval only (NOT installed in the API image). CPU is enough: 4 cores, about 25 minutes.
+# torch: the CPU wheel from https://download.pytorch.org/whl/cpu if your network allows it, else the PyPI wheel.
+-r requirements.txt
+torch>=2.3
+transformers>=4.40
+onnx>=1.16
+onnxscript>=0.1
+huggingface_hub>=0.23

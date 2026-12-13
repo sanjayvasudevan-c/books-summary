@@ -1,0 +1,33 @@
+[
+ {
+  "id": "tc-event-lab",
+  "clubId": "sample-tech-circle",
+  "title": "Thursday lab: build a two-service app",
+  "excerpt": "Bring a laptop; we build and then deliberately break a small web and database pair.",
+  "eventAt": "2027-03-11T15:30:00+05:30",
+  "venue": "Seminar Hall B, CSE block",
+  "linkUrl": "https://example.org/events/tech-circle-lab",
+  "topics": [
+   "virtualization-containers"
+  ],
+  "linkedTitleIds": [
+   "T1560"
+  ],
+  "isMock": true
+ },
+ {
+  "id": "tc-event-repo-night",
+  "clubId": "sample-tech-circle",
+  "title": "Repository night: fix a broken Git history",
+  "excerpt": "Pair up and repair deliberately damaged repositories; snacks provided.",
+  "eventAt": "2027-04-08T17:00:00+05:30",
+  "venue": "Library discussion room",
+  "topics": [
+   "version-control-git"
+  ],
+  "linkedTitleIds": [
+   "T0967"
+  ],
+  "isMock": true
+ }
+]

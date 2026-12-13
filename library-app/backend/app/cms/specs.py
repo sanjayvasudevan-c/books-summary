@@ -95,11 +95,28 @@ event = ContentSpec("event", "posts", "id", [
 # ---- titleContent ----
 
 
+MAX_NOTE_WORDS = 150  # V9a: a chapter note is at most 150 words
+
+
 def _tc_extra(value: dict, ctx: Ctx) -> list[Issue]:
+    out: list[Issue] = []
     sim = value.get("similar")
-    if not isinstance(sim, list) or not isinstance(value.get("titleId"), str):
-        return []
-    return [(f"similar.{i}", "bad_ref") for i, s in enumerate(sim) if s == value["titleId"]]
+    if isinstance(sim, list) and isinstance(value.get("titleId"), str):
+        out += [(f"similar.{i}", "bad_ref") for i, s in enumerate(sim) if s == value["titleId"]]
+    notes = value.get("chapterNotes")
+    if isinstance(notes, list):
+        seen: set = set()
+        for i, note in enumerate(notes):
+            if not isinstance(note, dict):
+                continue
+            if isinstance(note.get("summary"), str) and len(note["summary"].split()) > MAX_NOTE_WORDS:
+                out.append((f"chapterNotes.{i}.summary", "too_long"))
+            n = note.get("n")
+            if isinstance(n, (int, float)) and not isinstance(n, bool):
+                if n in seen:
+                    out.append((f"chapterNotes.{i}.n", "duplicate"))
+                seen.add(n)
+    return out
 
 
 title_content = ContentSpec("titleContent", "titleContent", "titleId", [
@@ -113,6 +130,10 @@ title_content = ContentSpec("titleContent", "titleContent", "titleId", [
     F("similar", "titleRefs", maxItems=8),
     F("verification", "select", required=True, options=["verified", "partial", "unverified"]),
     txt("editionNote", 600), F("sources", "list", maxItems=8, of=[F("", "url")]),
+    # V9a: optional per-chapter notes (empty today); filled later by a CMS import.
+    F("chapterNotes", "list", maxItems=80, of=[
+        F("n", "number", required=True, min=1, max=200), txt("title", 200, True),
+        F("summary", "longtext", required=True, max=1100)]),
 ], extra=_tc_extra, title_key="titleId")
 
 # ---- reel ----

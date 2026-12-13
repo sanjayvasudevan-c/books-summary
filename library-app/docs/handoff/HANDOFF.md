@@ -45,10 +45,10 @@ Real catalog data: `data/CIT_Library_Organized.xlsx` (4,223 titles, 22,840 copie
 | V3 | Shelf memory and smart placement (allocator, first-placement CSV, reshelve/add-book integration, learned model, shelf audit) | DONE, pushed (14 tasks, HEAD 2eca5c0). Real-register placement on the emulator: 100% of 22,840 copies placed, but 14.1% spill to another section because the assumed 17-bay geometry is too small (suggested bays: ME 26, CE 23, EC 20, CS 13 each, PH 14, REF 11). Geometry and the department table are defaults awaiting the owner (`seed/shelf-config.json`). |
 | V4 | Admin content engine (generic CMS), books.json content import, topics and tagging, club accounts, settings | DONE, pushed (19 tasks, HEAD recorded in `ledgers/V4.md`). One field-spec engine shared by TS and Python (same fixtures), roles `editor`/`club_owner`, publish/unpublish/schedule/rollback (last 5), CSV/JSON/books.json/register import, sample removal, 364-topic vocabulary with a rule tagger (file-only hook for a later model batch), settings, team, packs screens. Real data: catalog pack 461,551 B raw / 136,109 B gz (was 123,888 gz, +9.9% for the topics column), content 122,651 gz, chapters 16,859 gz, topics 6,467 gz; 115 of 116 books.json entries imported (49 published, 66 approved from review, 1 not in catalog); 3,683 of 4,223 titles tagged. App entry chunk +5,036 B (+0.22%), CMS screens are a separate 113,674 B lazy chunk. Only visible change: one "Content & settings" row in the admin profile tab (2 snapshots grew by that row, 0 deletions). |
 | V5 | Explore entry, search (on-device pack search), title info screen | MERGED (integration phase, partial). Explore, on-device MiniSearch over the catalog pack, title info with summary, topics and chapters from the V4 content/chapters/topics packs (coverage line when absent), lazy-loaded. Missing: ISBN search (needs an isbn13 pack column), topic aliases, chapter/stage/post/reel search, search-miss insights, similar rail, slot highlight on the map. See `ledgers/V5.md` and `ledgers/INTEGRATION.md`. |
-| V6 | Club hub (articles, podcasts, events) and Tech Weekly (weekly draft, admin publishes), with mock seed | TODO |
-| V7 | Reels with soft ambient sound, with 5 to 10 mock reels | TODO |
-| V8 | Roadmaps with book suggestions, gap detection, custom stages, book requests, 3 mock roadmaps | TODO |
-| V9 | Assistant v2 (cheap model first, escalate on hard questions, citation guard, no chat storage) | TODO |
+| V6 | Club hub (articles, podcasts, events) and Tech Weekly (weekly draft, admin publishes), with mock seed | MERGED on `claude/integration-lanes` (lane gates before merge: Jest 618, pytest 469; merged-branch gates in `ledgers/INTEGRATION-LANES.md`). Mock note writer only; the weekly job (`/internal/jobs/weekly`) is built. See `ledgers/V6.md` |
+| V7 | Reels with soft ambient sound, with 5 to 10 mock reels | MERGED on `claude/integration-lanes` (was `claude/v7-finish`). Student pager with 10 card types, sessions of 10, quiet hours, muted sound, no XP for views, 10 mock reels from books.json, 4 generated loops with an emulator upload script, "Generate from book" helper, reel search kind. `seed/content/v0-standins` no longer exists. Not done: `GenerateFromBook` is mounted nowhere (V7 follow-up), reel search kind has no caller yet. See `ledgers/V7.md`. |
+| V8 | Roadmaps with book suggestions, gap detection, custom stages, book requests, 3 mock roadmaps | MERGED on `claude/integration-lanes` (was `claude/v8-finish`). Suggest engine, 3 mock roadmaps (real Title_IDs), nightly recompute, custom-stage and requests/insights API with abuse caps, student Roadmaps and My requests screens (lazy), admin Book requests and Insights screens, roadmap stages searchable, `requestVoters` rule, `bookRequests (status, voteCount desc)` index. bookRequests are created only through `POST /v1/requests` (client create rule closed on `claude/integration-fixes`). Gaps: requester uid linkage (see `ledgers/INTEGRATION-LANES.md` M2), lane search kinds are not rendered until the search upgrade. See `ledgers/V8.md`. |
+| V9 | Local assistant: extractive, key-free, no chat storage (design `04-v9-local-assistant.md`, revision section 10) | MERGED on `claude/integration-lanes` (was `claude/v9-local-bot`). BM25 + pure-Python intent baseline gated in CI (123 golden questions); fine-tuned MiniLM (ONNX int8) pipeline written but weights NOT TRAINED here (Hugging Face weight download refused by the sandbox network). See `ledgers/V9.md`. |
 | V10 | Fun dashboard (XP, weekly streaks, badges, recap, opt-in top-readers board) | MERGED, loans-only subset (integration phase). Level, streak, badges, last-week recap, opt-in board, nightly stats job, push/email preference switches. Missing: XP from reviews, stages and reels, streak freeze, goals, recap push, polyglot by topic. See `ledgers/V10.md`. |
 | V11 | Library ops: renew once, due and overdue reminders, push, email | MERGED (integration phase). Renew is one Firestore transaction (concurrent-renew emulator test), loan rules editable in Content, Settings, morning/nightly scheduler jobs (3 budgeted jobs, publish-due folded in), in-app notices, push token registration, push/email switches. Not done: `eas init` + FCM + dev build, Brevo account, deploying the `notifications(uid, createdAt desc)` index, deep link on push tap. See `ledgers/V11.md` and `ledgers/INTEGRATION.md`. |
 | Test console + sample data | One dev-only screen to try every feature on emulator data | DONE (see `ledgers/CONSOLE.md`). Opened by one "Try features" button on the student map and one "Test console" row in the admin profile tab, only when `EXPO_PUBLIC_TEST_CONSOLE=true` in a development/preview `__DEV__` build (`app.config.ts` refuses to build production with it). Identity switcher (5 seeded accounts), load/clear sample data (real catalog, placement, books.json summaries, mock CMS content, demo loans in every state), run morning/nightly/publish-due, registry-generated feature list with Open buttons, health checks. Backend routes `/v1/dev/*` exist only with `APP_ENV=dev` + emulator + admin. |
@@ -68,7 +68,7 @@ docs/handoff/
   design/02-knowledge-hub.md      knowledge hub vision (reels, roadmaps, search, assistant...)
   design/03-integration-v2-MASTER.md   FINAL merged design and phase list  <- read this
   plans/P0.md, V1.md, V2.md, V3.md, V4.md, INTEGRATION.md, CONSOLE.md    the task-by-task plans that were executed (use as the template)
-  ledgers/V1.md, V2.md, V3.md, V4.md, V5.md, V10.md, V11.md, INTEGRATION.md, CONSOLE.md     what was actually done per task, rulings, measured numbers, caveats
+  ledgers/V1.md, V2.md, V3.md, V4.md, V5.md, V6.md, V7.md, V8.md, V9.md, V10.md, V11.md, INTEGRATION.md, INTEGRATION-LANES.md (V6 to V9 merge, review, fixes), CONSOLE.md     what was actually done per task, rulings, measured numbers, caveats
   projection.md                   timeline, human-only work, running cost, risks, what to cut
 frontend/                         Expo app (src/screens, src/components, src/services, src/config, src/types)
 backend/                          FastAPI (app/), scripts/ (import_catalog, seed_placement, set_admin, seed_emulator), tests/
@@ -88,7 +88,7 @@ npm test                 # jest unit and snapshot tests (9 admin snapshots must 
 npm run typecheck        # tsc --noEmit
 npm run test:rules       # Firestore rules on the emulator
 npm run test:rules:storage
-npm run test:emulator    # lending / shelf / catalog transactions on the emulator (--runInBand)
+npm run test:emulator    # lending / shelf / catalog transactions + the read-budget gate (--runInBand). Needs PACK_PYTHON=<venv python> (or PYTHON); the read-budget suite FAILS, not skips, without it
 npm run test:import:emulator   # needs PYTHON=<path to a venv python> if `python` is not on PATH
 ```
 
@@ -132,7 +132,7 @@ Mock content for later phases is added in `seed/content/` (section 7a) and appea
 - **Rules are generated** from `firestore.rules.tmpl` and `storage.rules.tmpl` with the college domain from `COLLEGE_DOMAIN`. Every collection needs allow and deny tests, and the guard test fails if a rules block has none.
 - **Content is admin-only in Firestore and students read published packs.** One generic CMS engine (field spec to form, client plus server validation, preview, publish/unpublish, schedule, rollback to last 5 versions, CSV/JSON bulk import, one-click removal of sample content).
 - **Shelf allocation is deterministic and explainable**, with memory (copy and title location history, learned department pattern, call-number ranges). Rule changes are only suggested to the admin, never auto-applied. Reference copies and full slots are hard limits.
-- **Assistant:** cheap model first (Haiku), Opus only if flagged hard and within budget; drops any citation not in the retrieved context; general explanations in a separately labelled box; no chats stored.
+- **Assistant (V9):** key-free and extractive (BM25 plus an intent baseline, no LLM call, no API key); drops any citation not in the retrieved context; availability answers state the catalog count, not live loans; no chats stored. An LLM is only an optional, later `ModelPort` and needs an owner decision first.
 - **Reels:** healthy-use limits (sessions of 10, at most 3 a day, quiet hours), XP for actions never for views, soft synthesized ambient loops (about 100 KB each, muted by default, generated by our own script).
 
 ## 6a. Defaults awaiting the owner (change only when the owner answers)
@@ -141,7 +141,7 @@ Mock content for later phases is added in `seed/content/` (section 7a) and appea
 - Department-to-section table is the design's proposal.
 - Bulk textbooks (for example T4046 195 copies, T4134 190 copies): placed in their department section, split across slots, behind a flag for a separate textbook bank.
 - Open owner questions: real shelf geometry; textbook placement; department table confirmation; unsigned pack URLs acceptable?; auto-publish only `verified` books.json entries?; does iOS ship ($99 per year)?
-- Assistant budget: projection suggests about 50 USD a month and escalating to Sonnet rather than Opus. Not yet decided.
+- Assistant: V9 needs no API budget. Only if the owner later wants an optional LLM `ModelPort` does a monthly budget need deciding (the old 50 USD projection assumed an API assistant).
 
 ## 7. How to work (the loop that has been used)
 
@@ -199,3 +199,9 @@ Working rules: the plan and ledger are your own; push only your own branch; use 
 - Only 116 of 4,222 titles have summaries. Reels, roadmaps and chapter search need about 600 to 1,000 summarised titles to feel real. The projection estimates about 35 USD with a cheap web-grounded model; never let an ungrounded model write chapter lists.
 - The projection found the assistant costs about 3x the original estimate per question and recommends a monthly cap, plus avoiding a nightly job that scans every book. Read `projection.md` section on cost before building V9 and V11.
 - Human-only work that agents cannot do: Firebase project and first deploy, shelf survey, printing and sticking 22,840 QR labels, summary review, store accounts, device testing, security review. Estimates are in `projection.md`.
+
+## 10. V9 local assistant (lane notes)
+
+The assistant answers only from the published packs: `POST /v1/assistant/ask` (`backend/app/api/v1/lanes/v9.py`, code in `backend/app/assistant/`). No API key, no external call, nothing stored.
+Two model paths behind one API: the baseline (BM25 + pure-Python intent classifier, always available, what CI tests) and the optional fine-tuned small transformer (ONNX int8, files in `backend/models/`, not in git; build with `backend/scripts/assistant/build_model.sh`, publish per `infra/README.md`). Missing files fall back to the baseline. The LibrarianModal answer card is behind `EXPO_PUBLIC_ASSISTANT_IN_MODAL` (default off) until the owner approves. Confirmed chips (request a book, add a stage) call the V8 endpoints, which are not in this lane. Read `ledgers/V9.md` for measured numbers and what is NOT RUN.
+

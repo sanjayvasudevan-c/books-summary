@@ -11,6 +11,8 @@ jest.mock('firebase/firestore', () => ({ doc: jest.fn(), getDoc: jest.fn() }));
 jest.mock('../../../hooks/useCatalog', () => ({ useCatalog: () => ({ catalog: null, loading: false, error: null }) }));
 
 // jest cannot run import(): the lazy wrapper is swapped for the same screen rendered directly (same limitation as lazyBoundaries).
+// V6 screens are lazy (tested in features/hub/__tests__); here they are empty stand-ins.
+jest.mock('../../hub/lazyScreens', () => ({ lazyScreen: () => () => null }));
 jest.mock('../lanes/placeholder', () => ({
   placeholder: (phase: string, name: string) => () => {
     const { ComingIn } = require('../ComingIn');
@@ -29,17 +31,11 @@ describe('explore lanes', () => {
     expect(screen.getByTestId('open-search')).toBeTruthy();
   });
 
-  it.each([
-    ['open-reels', 'V7'],
-    ['open-roadmaps', 'V8'],
-    ['open-clubs', 'V6'],
-    ['open-techweekly', 'V6'],
-    ['open-requests', 'V8'],
-    ['open-assistant', 'V9']
-  ])('%s opens the placeholder "Coming in phase %s"', async (id, phase) => {
-    await render(<ExploreStack onExit={jest.fn()} onShowOnMap={jest.fn()} />);
-    await fireEvent.press(screen.getByTestId(id));
-    expect(await screen.findByText(`Coming in phase ${phase}`)).toBeTruthy();
+  it('V8 routes are lazy real screens, not placeholders (jest cannot run import(), so this checks the source)', () => {
+    const src = read('lanes/v8.ts');
+    expect(src).toMatch(/React\.lazy\(\(\) => import\('\.\.\/\.\.\/roadmaps\/RoadmapsHost'\)/);
+    expect(src).toMatch(/React\.lazy\(\(\) => import\('\.\.\/\.\.\/requests\/MyRequestsScreen'\)/);
+    expect(src).not.toMatch(/placeholder\(/);
   });
 
   it('every explore route key has a console registry row (drift guard)', () => {
@@ -49,6 +45,7 @@ describe('explore lanes', () => {
     }
   });
 
+  // open-assistant is a real screen since V9 (see features/assistant/__tests__)
   it('the placeholder loads ComingIn lazily', () => {
     expect(read('lanes/placeholder.tsx')).toMatch(/React\.lazy\(\(\) => import\('\.\.\/ComingIn'\)/);
   });

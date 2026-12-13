@@ -110,3 +110,8 @@ export const PreviewModal: React.FC<PreviewModalProps> = ({ visible, type, value
     </Modal>
   );
 };
+
+// --- V7 begin --- (append-only: lane V7 swaps the reel preview for the real student card)
+import { ReelPreview } from '../../reels/ReelPreview';
+PREVIEWS.reel = ReelPreview;
+// --- V7 end ---

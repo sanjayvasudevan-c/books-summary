@@ -1,0 +1,190 @@
+[
+  {
+    "id": "v7-reel-01",
+    "type": "hook",
+    "layout": "gradient",
+    "palette": "sky",
+    "headline": "The 'hello, world' you typed on day one started in this thin book.",
+    "body": "Written by the man who invented C. Read it in a weekend.",
+    "titleId": "T1551",
+    "ctaKind": "title",
+    "ctaId": "T1551",
+    "sourceNote": "Hook from the library summary of The C Programming Language",
+    "topics": [
+      "c-programming"
+    ],
+    "ambient": "soft-pad",
+    "durationHintSec": 8,
+    "isMock": true
+  },
+  {
+    "id": "v7-reel-02",
+    "type": "fact",
+    "layout": "gradient",
+    "palette": "amber",
+    "headline": "Why is Operating System Concepts called the dinosaur book?",
+    "body": "Its covers have featured dinosaurs for many editions, so students everywhere just say 'the dinosaur book'.",
+    "titleId": "T1326",
+    "ctaKind": "title",
+    "ctaId": "T1326",
+    "sourceNote": "Fact from the library summary of Operating System Concepts",
+    "topics": [
+      "operating-systems"
+    ],
+    "ambient": "warm-drone",
+    "durationHintSec": 8,
+    "isMock": true
+  },
+  {
+    "id": "v7-reel-03",
+    "type": "concept",
+    "layout": "split",
+    "palette": "violet",
+    "headline": "ACID, told as a bank transfer",
+    "body": "Every UPI payment and every Instagram like is a database transaction that must never half-happen.",
+    "bullets": [
+      "Atomic: the money leaves A and reaches B, or neither happens",
+      "Consistent: the books still balance afterwards",
+      "Isolated and durable: nobody sees half a transfer, and a power cut cannot undo it"
+    ],
+    "titleId": "T0934",
+    "ctaKind": "title",
+    "ctaId": "T0934",
+    "sourceNote": "Concept from the library summary of Database System Concepts",
+    "topics": [
+      "database-management"
+    ],
+    "ambient": "soft-pad",
+    "durationHintSec": 15,
+    "isMock": true
+  },
+  {
+    "id": "v7-reel-04",
+    "type": "quiz",
+    "layout": "gradient",
+    "palette": "rose",
+    "headline": "A secret agreed in public",
+    "front": "How can two strangers agree on a secret while everyone is listening?",
+    "back": "Diffie-Hellman: swap mixed public values, add your private secret, and both reach the same key.",
+    "titleId": "T0859",
+    "ctaKind": "title",
+    "ctaId": "T0859",
+    "sourceNote": "Concept from the library summary of Cryptography and Network Security",
+    "topics": [
+      "cryptography"
+    ],
+    "ambient": "night-bells",
+    "durationHintSec": 12,
+    "isMock": true
+  },
+  {
+    "id": "v7-reel-05",
+    "type": "stat",
+    "layout": "stat",
+    "palette": "emerald",
+    "headline": "Steam hits its critical point",
+    "statValue": "374 °C",
+    "statUnit": "221 bar",
+    "statCaption": "Above this, liquid water and steam become one fluid",
+    "body": "195 copies of the steam table booklet: one is waiting for you.",
+    "titleId": "T4046",
+    "ctaKind": "title",
+    "ctaId": "T4046",
+    "sourceNote": "Numbers from the library summary of the Steam Table booklet",
+    "topics": [
+      "thermodynamics"
+    ],
+    "ambient": "rain-hush",
+    "durationHintSec": 8,
+    "isMock": true
+  },
+  {
+    "id": "v7-reel-06",
+    "type": "analogy",
+    "layout": "gradient",
+    "palette": "sky",
+    "headline": "Envelopes inside envelopes",
+    "body": "Your data goes in a TCP envelope, then an IP envelope, then an Ethernet envelope. Each machine opens only the layer meant for it.",
+    "titleId": "T1643",
+    "ctaKind": "title",
+    "ctaId": "T1643",
+    "sourceNote": "Analogy from the library summary of Data Communications and Networking",
+    "topics": [
+      "computer-networks"
+    ],
+    "ambient": "soft-pad",
+    "durationHintSec": 12,
+    "isMock": true
+  },
+  {
+    "id": "v7-reel-07",
+    "type": "myth",
+    "layout": "split",
+    "palette": "violet",
+    "headline": "The central limit theorem",
+    "myth": "You need normal data before you can use the normal curve.",
+    "fact": "Average enough samples of almost any data and the averages turn bell-shaped.",
+    "titleId": "T3489",
+    "ctaKind": "title",
+    "ctaId": "T3489",
+    "sourceNote": "Concept from the library summary of Probability and Statistics for Engineers",
+    "topics": [
+      "statistics"
+    ],
+    "ambient": "warm-drone",
+    "durationHintSec": 12,
+    "isMock": true
+  },
+  {
+    "id": "v7-reel-08",
+    "type": "where",
+    "layout": "cover",
+    "palette": "amber",
+    "headline": "Where AI's playbook begins",
+    "body": "Before ChatGPT, there was a search tree, a heuristic and a very patient agent.",
+    "titleId": "T0635",
+    "ctaKind": "title",
+    "ctaId": "T0635",
+    "sourceNote": "Hook from the library summary of Artificial Intelligence: A Modern Approach",
+    "topics": [
+      "artificial-intelligence"
+    ],
+    "ambient": "night-bells",
+    "durationHintSec": 8,
+    "isMock": true
+  },
+  {
+    "id": "v7-reel-09",
+    "type": "roadmap",
+    "layout": "gradient",
+    "palette": "emerald",
+    "headline": "DevOps step: Linux commands and the shell",
+    "body": "3 books here (2 are dated), 2 free guides.",
+    "ctaKind": "stage",
+    "ctaId": "devops/linux-shell",
+    "sourceNote": "From the DevOps roadmap",
+    "topics": [
+      "linux-unix"
+    ],
+    "ambient": "rain-hush",
+    "durationHintSec": 8,
+    "isMock": true
+  },
+  {
+    "id": "v7-reel-10",
+    "type": "club",
+    "layout": "gradient",
+    "palette": "rose",
+    "headline": "Club spotlight: why your first internship project feels hard",
+    "body": "Three seniors talk about the gap between lab work and a real codebase. Episode 1 of the Tech Circle podcast.",
+    "ctaKind": "post",
+    "ctaId": "tc-pod-ep1",
+    "sourceNote": "CIT Tech Circle podcast",
+    "topics": [
+      "software-engineering"
+    ],
+    "ambient": "soft-pad",
+    "durationHintSec": 8,
+    "isMock": true
+  }
+]

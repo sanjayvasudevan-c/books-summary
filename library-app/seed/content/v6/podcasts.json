@@ -1,0 +1,34 @@
+[
+ {
+  "id": "tc-pod-ep1",
+  "clubId": "sample-tech-circle",
+  "title": "Episode 1: Why your first internship project feels hard",
+  "excerpt": "Three seniors talk about the gap between lab work and a real codebase.",
+  "showNotes": "# Episode 1\n\nThree seniors share what surprised them in their first internship project.\n\n## In this episode\n\n- The gap between a lab exercise and a codebase with a history\n- Asking questions without feeling silly\n- A **simple routine** for the first two weeks\n\n## Take-aways\n\n1. Run it before you read it.\n2. Follow one feature from start to end.\n3. Keep a notes file of every term you did not know.\n\nThese notes are our own summary; listen to the episode for the full conversation.",
+  "audioUrl": "https://example.org/podcast/tech-circle/ep1",
+  "durationMin": 28,
+  "topics": [
+   "software-engineering"
+  ],
+  "linkedTitleIds": [
+   "T1507"
+  ],
+  "isMock": true
+ },
+ {
+  "id": "tc-pod-ep2",
+  "clubId": "sample-tech-circle",
+  "title": "Episode 2: Containers without the jargon",
+  "excerpt": "A plain-language tour of images, containers and why teams like them.",
+  "showNotes": "# Episode 2\n\nA beginner-friendly conversation about containers, recorded after the Thursday lab.\n\n## Topics covered\n\n- What an image is and what a container is\n- Why a rebuild can be fast\n- Three security habits worth learning early\n\nSee also the article *Your first week with containers* in this club.\n\nThese notes are our own summary; the audio is hosted on the external service linked above.",
+  "audioUrl": "https://example.org/podcast/tech-circle/ep2",
+  "durationMin": 34,
+  "topics": [
+   "virtualization-containers"
+  ],
+  "linkedTitleIds": [
+   "T1560"
+  ],
+  "isMock": true
+ }
+]

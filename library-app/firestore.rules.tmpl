@@ -185,17 +185,17 @@ service cloud.firestore {
     }
     match /bookRequests/{b} {
       allow read: if authed();
-      allow create: if authed() && request.resource.data.requestedBy == me()
-        && request.resource.data.voteCount == 0 && request.resource.data.status == 'open';
+      // Created only by POST /v1/requests (title checks, rate and open caps, dedupe), never from the client.
+      allow create: if false;
       allow update: if isAdmin() && onlyKeys(['status', 'adminNote']);
       match /votes/{u} {
         allow read: if authed() && u == me();
         allow create, delete: if authed() && u == me();
       }
     }
+    // Dead since V8 (progress lives in users/{uid}/private/roadmapProgress). Closed, not removed, so the deny test stays.
     match /userRoadmaps/{u}/items/{r} {
-      allow read, delete: if authed() && u == me();
-      allow create, update: if authed() && u == me() && request.resource.data.customStages.size() <= 5;
+      allow read, write: if false;
     }
 
     // ---- server-written (Admin SDK bypasses rules) ----
@@ -209,8 +209,19 @@ service cloud.firestore {
     // --- V6 begin --- (append-only: lane V6 adds its match blocks here)
     // --- V6 end ---
     // --- V7 begin --- (append-only: lane V7 adds its match blocks here)
+    // V7 needs no new match block, on purpose (every path it uses is already covered and tested):
+    //   users/{u}/private/activity and /prefs  -> the owner-only `private/{d}` block under `users`
+    //   config/ambient (registered loops)      -> `config/{d}`: read authed, write admin only
+    //   reels (cards, drafts, scheduling)      -> `reels/{x}`: editors and admins only, never students; students read the published `reels` pack
+    //   Storage `ambient/**`                   -> storage.rules.tmpl (admin write, audio/mp4 under 300 KB)
     // --- V7 end ---
     // --- V8 begin --- (append-only: lane V8 adds its match blocks here)
+    // Server-only ledger of who voted on a book request (the API counts votes from it, so deleting the student-readable
+    // bookRequests/{id}/votes/{uid} receipt cannot buy a second vote). Roadmap progress and custom stages live in
+    // users/{uid}/private/roadmapProgress (owner-only by the users block); suggestions are written by the API only.
+    match /requestVoters/{x} { allow read, write: if false; }
+    // Who asked for each book ({uid, status, createdAt}). The student-readable bookRequests doc never names the requester.
+    match /requestOwners/{x} { allow read, write: if false; }
     // --- V8 end ---
     // --- V9 begin --- (append-only: lane V9 adds its match blocks here)
     // --- V9 end ---

@@ -20,7 +20,7 @@ from app.samples.content import SeedError, load_content
 from app.samples.loans import ensure_sample_loans
 
 SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
-STEPS = ("accounts", "catalog", "placement", "summaries", "content", "packs", "loans")
+STEPS = ("accounts", "catalog", "placement", "summaries", "topics", "content", "packs", "loans")
 
 
 @dataclass
@@ -109,6 +109,19 @@ def step_summaries(ctx: StepContext) -> dict:
             "rejected": len(res.rejected), "skipped": len(res.skipped)}
 
 
+def step_topics(ctx: StepContext) -> dict:
+    """The 364-topic vocabulary (what seed_content.py preloads), so lane seeds that reference topic slugs are not rejected bad_ref."""
+    import csv
+
+    created = 0
+    with open(SCRIPTS.parent.parent / "seed" / "topics" / "topics.csv", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            if ctx.store.get("topics", r["slug"]) is None:
+                ctx.store.set("topics", r["slug"], {"slug": r["slug"], "name": r["name"], "status": "published", "version": 1})
+                created += 1
+    return {"created": created}
+
+
 def step_content(ctx: StepContext) -> dict:
     return load_content(_service(ctx), apply=True)
 
@@ -128,7 +141,7 @@ def step_loans(ctx: StepContext) -> dict:
 
 
 _STEP_FN = {"accounts": step_accounts, "catalog": step_catalog, "placement": step_placement, "summaries": step_summaries,
-            "content": step_content, "packs": step_packs, "loans": step_loans}
+            "topics": step_topics, "content": step_content, "packs": step_packs, "loans": step_loans}
 
 
 def run_step(name: str, ctx: StepContext) -> dict:

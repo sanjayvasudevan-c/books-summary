@@ -1,0 +1,156 @@
+[
+ {
+  "week": "2026-W50",
+  "title": "Tech Weekly: sample issue",
+  "intro": "Sample issue with made-up links. Five reads and five repositories picked for students, each with a two-line note on why it matters.",
+  "items": [
+   {
+    "kind": "news",
+    "title": "Container security checklist for small teams",
+    "url": "https://example.org/weekly/w50/container-security",
+    "source": "Sample Security Weekly",
+    "note": "Five checks to run before shipping a container. Handy if you are packaging your final-year project.",
+    "topics": [
+     "virtualization-containers",
+     "cyber-security"
+    ],
+    "linkedTitleIds": [
+     "T1560"
+    ]
+   },
+   {
+    "kind": "news",
+    "title": "Free beginner course: Git from the ground up",
+    "url": "https://example.org/weekly/w50/git-course",
+    "source": "Sample Learn",
+    "note": "A free, self-paced Git course with exercises. Good revision before group project season.",
+    "topics": [
+     "version-control-git"
+    ],
+    "linkedTitleIds": [
+     "T0967"
+    ]
+   },
+   {
+    "kind": "news",
+    "title": "Reading stack traces without panic",
+    "url": "https://example.org/weekly/w50/stack-traces",
+    "source": "Sample Dev Blog",
+    "note": "Shows how to find the one useful line in a long error. Saves time in every lab.",
+    "topics": [
+     "python-programming"
+    ],
+    "linkedTitleIds": [
+     "T1589"
+    ]
+   },
+   {
+    "kind": "news",
+    "title": "Why a SQL query gets slow: three quick checks",
+    "url": "https://example.org/weekly/w50/slow-sql",
+    "source": "Sample Data Digest",
+    "note": "Index, filter and join checks in plain words. Useful before your DBMS practical.",
+    "topics": [
+     "sql-queries"
+    ],
+    "linkedTitleIds": [
+     "T0934"
+    ]
+   },
+   {
+    "kind": "news",
+    "title": "Open source internships to watch this season",
+    "url": "https://example.org/weekly/w50/oss-internships",
+    "source": "Sample Careers",
+    "note": "A list of programmes that accept first-time contributors. Start a profile now and apply early.",
+    "topics": [
+     "software-engineering"
+    ],
+    "linkedTitleIds": [
+     "T1507"
+    ]
+   },
+   {
+    "kind": "repo",
+    "title": "example-org/learn-docker-by-doing",
+    "url": "https://example.org/weekly/w50/repos/learn-docker",
+    "source": "GitHub (sample)",
+    "note": "Hands-on container exercises, each with a check script. Pair it with the Tech Circle lab.",
+    "topics": [
+     "virtualization-containers"
+    ],
+    "linkedTitleIds": [
+     "T1560"
+    ],
+    "repoStars": 4200,
+    "repoLanguage": "Shell",
+    "repoLicense": "MIT"
+   },
+   {
+    "kind": "repo",
+    "title": "example-org/python-project-ideas",
+    "url": "https://example.org/weekly/w50/repos/python-ideas",
+    "source": "GitHub (sample)",
+    "note": "Fifty small Python projects ranked by difficulty. Pick one for your portfolio.",
+    "topics": [
+     "python-programming"
+    ],
+    "linkedTitleIds": [
+     "T1589"
+    ],
+    "repoStars": 2600,
+    "repoLanguage": "Python",
+    "repoLicense": "Apache-2.0"
+   },
+   {
+    "kind": "repo",
+    "title": "example-org/algorithms-visualised",
+    "url": "https://example.org/weekly/w50/repos/algo-visual",
+    "source": "GitHub (sample)",
+    "note": "Step-by-step animations of classic algorithms. Great for exam revision.",
+    "topics": [
+     "data-structures-algorithms"
+    ],
+    "linkedTitleIds": [
+     "T0900"
+    ],
+    "repoStars": 3100,
+    "repoLanguage": "JavaScript",
+    "repoLicense": "MIT"
+   },
+   {
+    "kind": "repo",
+    "title": "example-org/sql-practice-sets",
+    "url": "https://example.org/weekly/w50/repos/sql-sets",
+    "source": "GitHub (sample)",
+    "note": "Graded SQL exercises with solutions to compare against. Free to reuse in study groups.",
+    "topics": [
+     "sql-queries"
+    ],
+    "linkedTitleIds": [
+     "T1275"
+    ],
+    "repoStars": 900,
+    "repoLanguage": "SQL",
+    "repoLicense": "CC0-1.0"
+   },
+   {
+    "kind": "repo",
+    "title": "example-org/ml-from-scratch",
+    "url": "https://example.org/weekly/w50/repos/ml-scratch",
+    "source": "GitHub (sample)",
+    "note": "Core machine learning methods written in short readable code. Read it next to your textbook.",
+    "topics": [
+     "machine-learning"
+    ],
+    "linkedTitleIds": [
+     "T1218"
+    ],
+    "repoStars": 5200,
+    "repoLanguage": "Python",
+    "repoLicense": "MIT"
+   }
+  ],
+  "isMock": true
+ }
+]
